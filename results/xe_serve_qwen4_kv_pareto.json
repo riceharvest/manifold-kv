@@ -1,0 +1,123 @@
+{
+  "meta": {
+    "engine": "SergiioB/xe-serve (v0.10.0 + ManifoldKV)",
+    "model": "SergiioB/Qwen4-35B-A3B-XeBit4.9 + ngram_int8_row128.bin",
+    "gpu": "Intel Arc Pro B70 (bmg_g31, 30.30 GiB VRAM)",
+    "dataset": "WikiText-2 test (wiki.test.raw)",
+    "S": 2, "L": 4096, "V": 248320, "total_tokens": 8192,
+    "dense_tokens": 4102, "sparse_tokens": 4090, "qsa_sparse_boundary": 2051
+  },
+  "modes": [
+    {
+      "mode": "bf16", "family": "xe-serve", "bytes_per_head": 512,
+      "bits_per_elem_eff": 16.000, "kv_kib_per_tok": 20.000, "compression_vs_bf16": 1.000,
+      "max_ctx_10gib_pool": 510434,
+      "kl_vs_bf16_mean": 0.000000, "kl_vs_bf16_median": 0.000000, "kl_vs_bf16_p95": 0.000000,
+      "kl_vs_bf16_dense": 0.000000, "kl_vs_bf16_sparse": 0.000000,
+      "top1_vs_bf16_pct": 100.00, "top5_vs_bf16_pct": 100.00, "top10_vs_bf16_pct": 100.00,
+      "ppl": 7.1421, "delta_ppl": 0.0000,
+      "kl_int8_to_mode": 0.016768, "kl_mode_to_int8": 0.016895, "jsd_vs_int8": 0.004041, "top1_vs_int8_pct": 94.76,
+      "kl_int4_to_mode": 0.027038, "kl_mode_to_int4": 0.027768, "jsd_vs_int4": 0.006457, "top1_vs_int4_pct": 93.20,
+      "kl_ratio_int4_over_mode": null, "kl_ratio_int8_over_mode": null
+    },
+    {
+      "mode": "int8", "family": "xe-serve", "bytes_per_head": 260,
+      "bits_per_elem_eff": 8.125, "kv_kib_per_tok": 10.156, "compression_vs_bf16": 1.969,
+      "max_ctx_10gib_pool": 976482,
+      "kl_vs_bf16_mean": 0.016895, "kl_vs_bf16_median": 0.005288, "kl_vs_bf16_p95": 0.065369,
+      "kl_vs_bf16_dense": 0.017618, "kl_vs_bf16_sparse": 0.016169,
+      "top1_vs_bf16_pct": 94.76, "top5_vs_bf16_pct": 99.95, "top10_vs_bf16_pct": 100.00,
+      "ppl": 7.1467, "delta_ppl": 0.0047,
+      "kl_int8_to_mode": 0.000000, "kl_mode_to_int8": 0.000000, "jsd_vs_int8": 0.000000, "top1_vs_int8_pct": 100.00,
+      "kl_int4_to_mode": 0.027146, "kl_mode_to_int4": 0.027933, "jsd_vs_int4": 0.006491, "top1_vs_int4_pct": 93.10,
+      "kl_ratio_int4_over_mode": 1.644, "kl_ratio_int8_over_mode": 1.000
+    },
+    {
+      "mode": "manifold_5b", "family": "ManifoldKV", "bytes_per_head": 164,
+      "bits_per_elem_eff": 5.125, "kv_kib_per_tok": 6.406, "compression_vs_bf16": 3.122,
+      "max_ctx_10gib_pool": 1497261,
+      "kl_vs_bf16_mean": 0.020280, "kl_vs_bf16_median": 0.006528, "kl_vs_bf16_p95": 0.076625,
+      "kl_vs_bf16_dense": 0.021667, "kl_vs_bf16_sparse": 0.018889,
+      "top1_vs_bf16_pct": 94.42, "top5_vs_bf16_pct": 99.91, "top10_vs_bf16_pct": 99.98,
+      "ppl": 7.1201, "delta_ppl": -0.0219,
+      "kl_int8_to_mode": 0.020223, "kl_mode_to_int8": 0.019870, "jsd_vs_int8": 0.004745, "top1_vs_int8_pct": 94.40,
+      "kl_int4_to_mode": 0.029226, "kl_mode_to_int4": 0.029115, "jsd_vs_int4": 0.006821, "top1_vs_int4_pct": 93.33,
+      "kl_ratio_int4_over_mode": 1.369, "kl_ratio_int8_over_mode": 0.833
+    },
+    {
+      "mode": "int4", "family": "xe-serve", "bytes_per_head": 144,
+      "bits_per_elem_eff": 4.500, "kv_kib_per_tok": 5.625, "compression_vs_bf16": 3.556,
+      "max_ctx_10gib_pool": 1684432,
+      "kl_vs_bf16_mean": 0.027768, "kl_vs_bf16_median": 0.009467, "kl_vs_bf16_p95": 0.106469,
+      "kl_vs_bf16_dense": 0.029183, "kl_vs_bf16_sparse": 0.026349,
+      "top1_vs_bf16_pct": 93.20, "top5_vs_bf16_pct": 99.88, "top10_vs_bf16_pct": 99.99,
+      "ppl": 7.1694, "delta_ppl": 0.0273,
+      "kl_int8_to_mode": 0.027933, "kl_mode_to_int8": 0.027146, "jsd_vs_int8": 0.006491, "top1_vs_int8_pct": 93.10,
+      "kl_int4_to_mode": 0.000000, "kl_mode_to_int4": 0.000000, "jsd_vs_int4": 0.000000, "top1_vs_int4_pct": 100.00,
+      "kl_ratio_int4_over_mode": 1.000, "kl_ratio_int8_over_mode": 0.608
+    },
+    {
+      "mode": "manifold_4b", "family": "ManifoldKV", "bytes_per_head": 132,
+      "bits_per_elem_eff": 4.125, "kv_kib_per_tok": 5.156, "compression_vs_bf16": 3.879,
+      "max_ctx_10gib_pool": 1820994,
+      "kl_vs_bf16_mean": 0.024964, "kl_vs_bf16_median": 0.008471, "kl_vs_bf16_p95": 0.093361,
+      "kl_vs_bf16_dense": 0.026800, "kl_vs_bf16_sparse": 0.023124,
+      "top1_vs_bf16_pct": 93.35, "top5_vs_bf16_pct": 99.88, "top10_vs_bf16_pct": 99.94,
+      "ppl": 7.1473, "delta_ppl": 0.0052,
+      "kl_int8_to_mode": 0.025580, "kl_mode_to_int8": 0.025438, "jsd_vs_int8": 0.006026, "top1_vs_int8_pct": 93.38,
+      "kl_int4_to_mode": 0.032668, "kl_mode_to_int4": 0.033307, "jsd_vs_int4": 0.007682, "top1_vs_int4_pct": 92.75,
+      "kl_ratio_int4_over_mode": 1.112, "kl_ratio_int8_over_mode": 0.677
+    },
+    {
+      "mode": "manifold_3b", "family": "ManifoldKV", "bytes_per_head": 100,
+      "bits_per_elem_eff": 3.125, "kv_kib_per_tok": 3.906, "compression_vs_bf16": 5.120,
+      "max_ctx_10gib_pool": 2323337,
+      "kl_vs_bf16_mean": 0.038655, "kl_vs_bf16_median": 0.013953, "kl_vs_bf16_p95": 0.147542,
+      "kl_vs_bf16_dense": 0.041504, "kl_vs_bf16_sparse": 0.035797,
+      "top1_vs_bf16_pct": 91.42, "top5_vs_bf16_pct": 99.79, "top10_vs_bf16_pct": 99.96,
+      "ppl": 7.1943, "delta_ppl": 0.0523,
+      "kl_int8_to_mode": 0.039426, "kl_mode_to_int8": 0.039447, "jsd_vs_int8": 0.009148, "top1_vs_int8_pct": 91.21,
+      "kl_int4_to_mode": 0.042889, "kl_mode_to_int4": 0.043893, "jsd_vs_int4": 0.009993, "top1_vs_int4_pct": 91.20,
+      "kl_ratio_int4_over_mode": 0.718, "kl_ratio_int8_over_mode": 0.437
+    },
+    {
+      "mode": "manifold_2b", "family": "ManifoldKV", "bytes_per_head": 68,
+      "bits_per_elem_eff": 2.125, "kv_kib_per_tok": 2.656, "compression_vs_bf16": 7.529,
+      "max_ctx_10gib_pool": 3208418,
+      "kl_vs_bf16_mean": 0.086733, "kl_vs_bf16_median": 0.032240, "kl_vs_bf16_p95": 0.338891,
+      "kl_vs_bf16_dense": 0.089810, "kl_vs_bf16_sparse": 0.083647,
+      "top1_vs_bf16_pct": 87.24, "top5_vs_bf16_pct": 99.30, "top10_vs_bf16_pct": 99.79,
+      "ppl": 7.2783, "delta_ppl": 0.1362,
+      "kl_int8_to_mode": 0.086246, "kl_mode_to_int8": 0.089313, "jsd_vs_int8": 0.019230, "top1_vs_int8_pct": 87.05,
+      "kl_int4_to_mode": 0.088531, "kl_mode_to_int4": 0.093278, "jsd_vs_int4": 0.019879, "top1_vs_int4_pct": 87.16,
+      "kl_ratio_int4_over_mode": 0.320, "kl_ratio_int8_over_mode": 0.195
+    }
+  ],
+  "pairwise_kl": {
+    "bf16": {"bf16": 0.000000, "int8": 0.016895, "manifold_5b": 0.020280, "int4": 0.027768, "manifold_4b": 0.024964, "manifold_3b": 0.038655, "manifold_2b": 0.086733},
+    "int8": {"bf16": 0.016768, "int8": 0.000000, "manifold_5b": 0.020223, "int4": 0.027933, "manifold_4b": 0.025580, "manifold_3b": 0.039426, "manifold_2b": 0.086246},
+    "manifold_5b": {"bf16": 0.020069, "int8": 0.019870, "manifold_5b": 0.000000, "int4": 0.029115, "manifold_4b": 0.026624, "manifold_3b": 0.039026, "manifold_2b": 0.085382},
+    "int4": {"bf16": 0.027038, "int8": 0.027146, "manifold_5b": 0.029226, "int4": 0.000000, "manifold_4b": 0.032668, "manifold_3b": 0.042889, "manifold_2b": 0.088531},
+    "manifold_4b": {"bf16": 0.024820, "int8": 0.025438, "manifold_5b": 0.026570, "int4": 0.033307, "manifold_4b": 0.000000, "manifold_3b": 0.040886, "manifold_2b": 0.086754},
+    "manifold_3b": {"bf16": 0.039091, "int8": 0.039447, "manifold_5b": 0.040214, "int4": 0.043893, "manifold_4b": 0.041347, "manifold_3b": 0.000000, "manifold_2b": 0.082451},
+    "manifold_2b": {"bf16": 0.090702, "int8": 0.089313, "manifold_5b": 0.088603, "int4": 0.093278, "manifold_4b": 0.089529, "manifold_3b": 0.084443, "manifold_2b": 0.000000}
+  },
+  "pairwise_jsd": {
+    "bf16": {"bf16": 0.000000, "int8": 0.004041, "manifold_5b": 0.004788, "int4": 0.006457, "manifold_4b": 0.005906, "manifold_3b": 0.009019, "manifold_2b": 0.019451},
+    "int8": {"bf16": 0.004041, "int8": 0.000000, "manifold_5b": 0.004745, "int4": 0.006491, "manifold_4b": 0.006026, "manifold_3b": 0.009148, "manifold_2b": 0.019230},
+    "manifold_5b": {"bf16": 0.004788, "int8": 0.004745, "manifold_5b": 0.000000, "int4": 0.006821, "manifold_4b": 0.006288, "manifold_3b": 0.009187, "manifold_2b": 0.019093},
+    "int4": {"bf16": 0.006457, "int8": 0.006491, "manifold_5b": 0.006821, "int4": 0.000000, "manifold_4b": 0.007682, "manifold_3b": 0.009993, "manifold_2b": 0.019879},
+    "manifold_4b": {"bf16": 0.005906, "int8": 0.006026, "manifold_5b": 0.006288, "int4": 0.007682, "manifold_4b": 0.000000, "manifold_3b": 0.009502, "manifold_2b": 0.019233},
+    "manifold_3b": {"bf16": 0.009019, "int8": 0.009148, "manifold_5b": 0.009187, "int4": 0.009993, "manifold_4b": 0.009502, "manifold_3b": 0.000000, "manifold_2b": 0.018176},
+    "manifold_2b": {"bf16": 0.019451, "int8": 0.019230, "manifold_5b": 0.019093, "int4": 0.019879, "manifold_4b": 0.019233, "manifold_3b": 0.018176, "manifold_2b": 0.000000}
+  },
+  "pairwise_top1_pct": {
+    "bf16": {"bf16": 100.00, "int8": 94.76, "manifold_5b": 94.42, "int4": 93.20, "manifold_4b": 93.35, "manifold_3b": 91.42, "manifold_2b": 87.24},
+    "int8": {"bf16": 94.76, "int8": 100.00, "manifold_5b": 94.40, "int4": 93.10, "manifold_4b": 93.38, "manifold_3b": 91.21, "manifold_2b": 87.05},
+    "manifold_5b": {"bf16": 94.42, "int8": 94.40, "manifold_5b": 100.00, "int4": 93.33, "manifold_4b": 93.49, "manifold_3b": 91.78, "manifold_2b": 87.33},
+    "int4": {"bf16": 93.20, "int8": 93.10, "manifold_5b": 93.33, "int4": 100.00, "manifold_4b": 92.75, "manifold_3b": 91.20, "manifold_2b": 87.16},
+    "manifold_4b": {"bf16": 93.35, "int8": 93.38, "manifold_5b": 93.49, "int4": 92.75, "manifold_4b": 100.00, "manifold_3b": 91.63, "manifold_2b": 87.39},
+    "manifold_3b": {"bf16": 91.42, "int8": 91.21, "manifold_5b": 91.78, "int4": 91.20, "manifold_4b": 91.63, "manifold_3b": 100.00, "manifold_2b": 87.96},
+    "manifold_2b": {"bf16": 87.24, "int8": 87.05, "manifold_5b": 87.33, "int4": 87.16, "manifold_4b": 87.39, "manifold_3b": 87.96, "manifold_2b": 100.00}
+  }
+}
