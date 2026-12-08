@@ -1,12 +1,25 @@
 # ManifoldKV: Training-Free 2–5 Bit KV-Cache Compression via Gated FP16 Block DC Centering and Cauchy–Schwarz Geometry
 
 [![Paper PDF](https://img.shields.io/badge/Paper-PDF-b31b1b.svg)](paper/main.pdf)
-[![vLLM v1 Backend](https://img.shields.io/badge/vLLM%20v1-In--Tree%20Backend-0072B2.svg)](https://github.com/riceharvest/vllm/tree/feat/manifold-kv)
-[![Tests](https://img.shields.io/badge/Tests-85%2F85%20CUDA%20%26%20XPU-009E73.svg)](https://github.com/riceharvest/vllm/blob/feat/manifold-kv/tests/v1/attention/test_manifold_attn.py)
+[![vLLM PR](https://img.shields.io/badge/vLLM-PR%20%2372859-0072B2.svg)](https://github.com/vllm-project/vllm/pull/72859)
+[![SGLang PR](https://img.shields.io/badge/SGLang-PR%20%2356384-1f77b4.svg)](https://github.com/sgl-project/sglang/pull/56384)
+[![llama.cpp PR](https://img.shields.io/badge/llama.cpp-PR%20%2334119-2ca02c.svg)](https://github.com/ggml-org/llama.cpp/pull/34119)
 [![Lean 4](https://img.shields.io/badge/Lean%204-Formally%20Verified-6f42c1.svg)](lean/ManifoldKV.lean)
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 
-**ManifoldKV** is a training-free, zero-calibration **2–5 bit paged KV-cache compressor** and **in-tree vLLM v1 attention backend** (`manifold_2b2b`, `manifold_4b4b`, `manifold_5b5b_fp16`) where offline evaluation and production vLLM execute the **exact same bit-exact post-RoPE wire format** (`B=64` sub-blocks, `64`-token exact BF16 recent tail backed directly by vLLM's `BlockPool`, exact BF16 sinks `0–3`).
+**ManifoldKV** is a training-free, zero-calibration **2–5 bit paged KV-cache compressor** (`6.74×`–`2.98×` compression) that beats OCP `MXFP4` and Blackwell `NVFP4` on 180/180 documents at 4-bit, beats per-token `FP8` on 5/6 models at 5-bit, matches BF16 identically on 13-task `RULER 32K` at 4-bit, and runs **faster than BF16 FlashAttention-2** across all three bit-widths in production vLLM serving (`manifold_2b2b`, `manifold_4b4b`, `manifold_5b5b_fp16`). Offline evaluation and production serving execute the exact same bit-exact post-RoPE wire format (`B=64` sub-blocks, `64`-token exact BF16 recent tail backed directly by vLLM's `BlockPool`, exact BF16 sinks `0–3`).
+
+---
+
+## Upstream Inference Engine PRs
+
+| Engine | PR / Issue | Formats & Scope | Verified Hardware |
+| :--- | :--- | :--- | :--- |
+| **vLLM** | [vllm-project/vllm#72859](https://github.com/vllm-project/vllm/pull/72859) | In-tree V1 attention backend (`manifold_2b2b`, `manifold_4b4b`, `manifold_5b5b_fp16`), Triton fused scatter/decode, `BlockPool`-backed tails, exact BF16 sinks `0–3` | RTX 3060 (`sm_86`) & Intel Arc Pro B70 XPU (`85/85` tests) |
+| **SGLang** | [sgl-project/sglang#56384](https://github.com/sgl-project/sglang/pull/56384) | RadixAttention backend (`manifold_2b2b`, `manifold_4b4b`, `manifold_5b5b_fp16`), Triton kernels, CUDA-graph capture/replay safe, docs | RTX 3060 (`sm_86`) |
+| **llama.cpp** | [ggml-org/llama.cpp#34119](https://github.com/ggml-org/llama.cpp/pull/34119) | `GGML_TYPE_MKV2` (2.25 bpw) & `GGML_TYPE_MKV4` (4.25 bpw), `-ctk`/`-ctv`, unbiased key compensation (CPU PR; CUDA follow-up on [`feat/manifold-kv-cuda`](https://github.com/riceharvest/llama.cpp/tree/feat/manifold-kv-cuda)) | x86_64 CPU (+ RTX 3060 `sm_86` on CUDA branch) |
+| **Strata** | [Niko1221/Strata#8855](https://github.com/Niko1221/Strata/pull/8855) | `--kv manifold_{2b,3b,4b,5b}` (FWHT-256 + Lloyd-Max) + exact 4-token FP16 sinks across CPU, CUDA, and SYCL | x86_64 CPU, RTX 3060 (`sm_86`), Intel Arc Pro B70 SYCL |
+| **TensorFold** | [ashhart/TensorFold#7178](https://github.com/ashhart/TensorFold/pull/7178) ([RFC #7177](https://github.com/ashhart/TensorFold/issues/7177)) | Draft Layer 1 primitives: Zig core reference/layout (`kv_manifold.zig`) + CUDA header (`kv_manifold.cuh`) for `2b/3b/4b/5b` + 4-token FP16 sinks | Zig 0.17.0 host suite & RTX 3060 (`sm_86`) |
 
 ---
 
@@ -100,7 +113,7 @@
 
 ## Quickstart (vLLM v1)
 
-Install or check out the in-tree vLLM v1 branch [`riceharvest/vllm@feat/manifold-kv`](https://github.com/riceharvest/vllm/tree/feat/manifold-kv), then pass `--kv-cache-dtype`:
+Install or check out the in-tree vLLM v1 PR ([`vllm-project/vllm#72859`](https://github.com/vllm-project/vllm/pull/72859) / [`riceharvest/vllm@feat/manifold-kv`](https://github.com/riceharvest/vllm/tree/feat/manifold-kv)), then pass `--kv-cache-dtype`:
 
 ```bash
 # Lossless 4-bit (3.66× KV compression, +12%–22% faster than BF16 FA2 on RTX 3060)
