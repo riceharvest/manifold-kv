@@ -1,0 +1,48 @@
+# Scratch audit & log files
+AUDIT_OPUS55*
+*.log
+*.tmp
+
+# Lean 4 build & Mathlib cache (5+ GB)
+lean/.lake/
+
+# Large binary intermediate packs & old exploratory artifacts
+results/*.pt
+results/*.png
+results/r1_*
+results/r2_*
+results/r3_*
+results/r4_*
+results/r5_*
+results/paper_v1_*
+
+# Legacy Nov 28 standalone prototype (superseded by in-tree vLLM v1 branch)
+vllm_pr/
+
+# Legacy Dec 3 draft figures (superseded by fig1..fig4 in paper/main.tex)
+paper/figs/fig2_pareto_4models.*
+paper/figs/fig3_causal_ablations.*
+paper/figs/fig4_head_saturation.*
+paper/figs/fig5_32k_and_stress.*
+paper/tables/
+
+# LaTeX build intermediates
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.fdb_latexmk
+paper/*.fls
+paper/*.out
+paper/*.synctex.gz
+paper/*.toc
+
+# Python & pytest caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+.venv/

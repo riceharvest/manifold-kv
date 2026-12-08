@@ -1,0 +1,69 @@
+{
+  "runs": {
+    "auto_seqs256": {
+      "vllm_file": "/mnt/ssd/vllm-manifold-kv/vllm/__init__.py",
+      "model": "/mnt/ssd/models/Qwen3-4B-Instruct-2507",
+      "kv_cache_dtype": "auto",
+      "max_num_seqs": 256,
+      "load_s": 145.61,
+      "capacity": {
+        "block_size": 64,
+        "num_gpu_blocks": 1694,
+        "raw_kv_tokens": 108416
+      },
+      "accuracy_full_vocab": {}
+    },
+    "kivi_2b2b_seqs256": {
+      "vllm_file": "/mnt/ssd/vllm-manifold-kv/vllm/__init__.py",
+      "model": "/mnt/ssd/models/Qwen3-4B-Instruct-2507",
+      "kv_cache_dtype": "kivi_2b2b",
+      "max_num_seqs": 256,
+      "load_s": 202.63,
+      "capacity": {
+        "block_size": 64,
+        "num_gpu_blocks": 10432,
+        "raw_kv_tokens": 667648
+      },
+      "accuracy_full_vocab": {}
+    },
+    "manifold_5b5b_fp16_seqs256": {
+      "vllm_file": "/mnt/ssd/vllm-manifold-kv/vllm/__init__.py",
+      "model": "/mnt/ssd/models/Qwen3-4B-Instruct-2507",
+      "kv_cache_dtype": "manifold_5b5b_fp16",
+      "max_num_seqs": 256,
+      "load_s": 309.67,
+      "capacity": {
+        "block_size": 64,
+        "num_gpu_blocks": 4802,
+        "raw_kv_tokens": 307328
+      },
+      "accuracy_full_vocab": {}
+    },
+    "manifold_4b4b_seqs256": {
+      "vllm_file": "/mnt/ssd/vllm-manifold-kv/vllm/__init__.py",
+      "model": "/mnt/ssd/models/Qwen3-4B-Instruct-2507",
+      "kv_cache_dtype": "manifold_4b4b",
+      "max_num_seqs": 256,
+      "load_s": 284.65,
+      "capacity": {
+        "block_size": 64,
+        "num_gpu_blocks": 5937,
+        "raw_kv_tokens": 379968
+      },
+      "accuracy_full_vocab": {}
+    },
+    "manifold_2b2b_seqs256": {
+      "vllm_file": "/mnt/ssd/vllm-manifold-kv/vllm/__init__.py",
+      "model": "/mnt/ssd/models/Qwen3-4B-Instruct-2507",
+      "kv_cache_dtype": "manifold_2b2b",
+      "max_num_seqs": 256,
+      "load_s": 278.61,
+      "capacity": {
+        "block_size": 64,
+        "num_gpu_blocks": 10994,
+        "raw_kv_tokens": 703616
+      },
+      "accuracy_full_vocab": {}
+    }
+  }
+}

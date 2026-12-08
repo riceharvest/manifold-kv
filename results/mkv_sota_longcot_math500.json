@@ -1,0 +1,612 @@
+{
+  "model": "Qwen/Qwen3-8B",
+  "dataset": "MATH-500",
+  "n": 24,
+  "max_length": 40960,
+  "results": {
+    "stock_bf16": {
+      "correct": 20,
+      "total": 24,
+      "acc": 83.33333333333333,
+      "avg_gen_toks": 5223.666666666667,
+      "avg_flushed_blks": 0.0,
+      "items": [
+        {
+          "idx": 0,
+          "gold": "\\left( 3, \\frac{\\pi}{2} \\right)",
+          "pred": "(3\\frac{\\pi}{2})",
+          "ok": 1,
+          "n_gen": 2163,
+          "flushed_blks": 0
+        },
+        {
+          "idx": 1,
+          "gold": "p - q",
+          "pred": "p-q",
+          "ok": 1,
+          "n_gen": 5753,
+          "flushed_blks": 0
+        },
+        {
+          "idx": 2,
+          "gold": "\\frac{14}{3}",
+          "pred": "\\dfrac{14}{3}",
+          "ok": 0,
+          "n_gen": 1814,
+          "flushed_blks": 0
+        },
+        {
+          "idx": 3,
+          "gold": "9",
+          "pred": "9",
+          "ok": 1,
+          "n_gen": 1786,
+          "flushed_blks": 0
+        },
+        {
+          "idx": 4,
+          "gold": "\\text{Evelyn}",
+          "pred": "Evelyn",
+          "ok": 1,
+          "n_gen": 4276,
+          "flushed_blks": 0
+        },
+        {
+          "idx": 5,
+          "gold": "42",
+          "pred": "42",
+          "ok": 1,
+          "n_gen": 2231,
+          "flushed_blks": 0
+        },
+        {
+          "idx": 6,
+          "gold": "27",
+          "pred": "27",
+          "ok": 1,
+          "n_gen": 4052,
+          "flushed_blks": 0
+        },
+        {
+          "idx": 7,
+          "gold": "90^\\circ",
+          "pred": "90",
+          "ok": 0,
+          "n_gen": 4403,
+          "flushed_blks": 0
+        },
+        {
+          "idx": 8,
+          "gold": "3\\sqrt{13}",
+          "pred": "3\\sqrt{13}",
+          "ok": 1,
+          "n_gen": 1882,
+          "flushed_blks": 0
+        },
+        {
+          "idx": 9,
+          "gold": "4",
+          "pred": "4",
+          "ok": 1,
+          "n_gen": 15760,
+          "flushed_blks": 0
+        },
+        {
+          "idx": 10,
+          "gold": "2220",
+          "pred": "2220",
+          "ok": 1,
+          "n_gen": 8498,
+          "flushed_blks": 0
+        },
+        {
+          "idx": 11,
+          "gold": "\\frac{3}{56}",
+          "pred": "\\dfrac{721}{9}",
+          "ok": 0,
+          "n_gen": 6078,
+          "flushed_blks": 0
+        },
+        {
+          "idx": 12,
+          "gold": "284",
+          "pred": "284",
+          "ok": 1,
+          "n_gen": 3573,
+          "flushed_blks": 0
+        },
+        {
+          "idx": 13,
+          "gold": "5",
+          "pred": "5",
+          "ok": 1,
+          "n_gen": 2801,
+          "flushed_blks": 0
+        },
+        {
+          "idx": 14,
+          "gold": "\\sqrt{51}",
+          "pred": "\\sqrt{51}",
+          "ok": 1,
+          "n_gen": 2468,
+          "flushed_blks": 0
+        },
+        {
+          "idx": 15,
+          "gold": "6 - 5i",
+          "pred": "6-5i",
+          "ok": 1,
+          "n_gen": 4712,
+          "flushed_blks": 0
+        },
+        {
+          "idx": 16,
+          "gold": "-50",
+          "pred": "-50",
+          "ok": 1,
+          "n_gen": 3869,
+          "flushed_blks": 0
+        },
+        {
+          "idx": 17,
+          "gold": "\\pi",
+          "pred": "\\pi",
+          "ok": 1,
+          "n_gen": 11584,
+          "flushed_blks": 0
+        },
+        {
+          "idx": 18,
+          "gold": "28",
+          "pred": "28",
+          "ok": 1,
+          "n_gen": 14914,
+          "flushed_blks": 0
+        },
+        {
+          "idx": 19,
+          "gold": "3",
+          "pred": "3",
+          "ok": 1,
+          "n_gen": 6962,
+          "flushed_blks": 0
+        },
+        {
+          "idx": 20,
+          "gold": "6+9i",
+          "pred": "6+9i",
+          "ok": 1,
+          "n_gen": 2267,
+          "flushed_blks": 0
+        },
+        {
+          "idx": 21,
+          "gold": "13535",
+          "pred": "13535",
+          "ok": 1,
+          "n_gen": 8344,
+          "flushed_blks": 0
+        },
+        {
+          "idx": 22,
+          "gold": "5",
+          "pred": "5",
+          "ok": 1,
+          "n_gen": 3015,
+          "flushed_blks": 0
+        },
+        {
+          "idx": 23,
+          "gold": "x=5",
+          "pred": "5",
+          "ok": 0,
+          "n_gen": 2163,
+          "flushed_blks": 0
+        }
+      ]
+    },
+    "tq_mse_nc_skipfl_2b2b_online": {
+      "correct": 18,
+      "total": 24,
+      "acc": 75.0,
+      "avg_gen_toks": 6062.583333333333,
+      "avg_flushed_blks": 49.5,
+      "items": [
+        {
+          "idx": 0,
+          "gold": "\\left( 3, \\frac{\\pi}{2} \\right)",
+          "pred": "(3\\frac{\\pi}{2})",
+          "ok": 1,
+          "n_gen": 2424,
+          "flushed_blks": 64
+        },
+        {
+          "idx": 1,
+          "gold": "p - q",
+          "pred": "p-q",
+          "ok": 1,
+          "n_gen": 16541,
+          "flushed_blks": 64
+        },
+        {
+          "idx": 2,
+          "gold": "\\frac{14}{3}",
+          "pred": "\\dfrac{14}{3}",
+          "ok": 0,
+          "n_gen": 1879,
+          "flushed_blks": 64
+        },
+        {
+          "idx": 3,
+          "gold": "9",
+          "pred": "9",
+          "ok": 1,
+          "n_gen": 3215,
+          "flushed_blks": 64
+        },
+        {
+          "idx": 4,
+          "gold": "\\text{Evelyn}",
+          "pred": "Evelyn",
+          "ok": 1,
+          "n_gen": 6313,
+          "flushed_blks": 25
+        },
+        {
+          "idx": 5,
+          "gold": "42",
+          "pred": "42",
+          "ok": 1,
+          "n_gen": 2421,
+          "flushed_blks": 25
+        },
+        {
+          "idx": 6,
+          "gold": "27",
+          "pred": "27",
+          "ok": 1,
+          "n_gen": 4263,
+          "flushed_blks": 25
+        },
+        {
+          "idx": 7,
+          "gold": "90^\\circ",
+          "pred": "90",
+          "ok": 0,
+          "n_gen": 3905,
+          "flushed_blks": 25
+        },
+        {
+          "idx": 8,
+          "gold": "3\\sqrt{13}",
+          "pred": "3\\sqrt{13}",
+          "ok": 1,
+          "n_gen": 3310,
+          "flushed_blks": 98
+        },
+        {
+          "idx": 9,
+          "gold": "4",
+          "pred": "7",
+          "ok": 0,
+          "n_gen": 25252,
+          "flushed_blks": 98
+        },
+        {
+          "idx": 10,
+          "gold": "2220",
+          "pred": "2220",
+          "ok": 1,
+          "n_gen": 6144,
+          "flushed_blks": 98
+        },
+        {
+          "idx": 11,
+          "gold": "\\frac{3}{56}",
+          "pred": "\\dfrac{721}{9}",
+          "ok": 0,
+          "n_gen": 8973,
+          "flushed_blks": 98
+        },
+        {
+          "idx": 12,
+          "gold": "284",
+          "pred": "284",
+          "ok": 1,
+          "n_gen": 4146,
+          "flushed_blks": 21
+        },
+        {
+          "idx": 13,
+          "gold": "5",
+          "pred": "5",
+          "ok": 1,
+          "n_gen": 1316,
+          "flushed_blks": 21
+        },
+        {
+          "idx": 14,
+          "gold": "\\sqrt{51}",
+          "pred": "\\sqrt{51}",
+          "ok": 1,
+          "n_gen": 2359,
+          "flushed_blks": 21
+        },
+        {
+          "idx": 15,
+          "gold": "6 - 5i",
+          "pred": "6-5i",
+          "ok": 1,
+          "n_gen": 5327,
+          "flushed_blks": 21
+        },
+        {
+          "idx": 16,
+          "gold": "-50",
+          "pred": "-50",
+          "ok": 1,
+          "n_gen": 3463,
+          "flushed_blks": 60
+        },
+        {
+          "idx": 17,
+          "gold": "\\pi",
+          "pred": "\\pi",
+          "ok": 1,
+          "n_gen": 9479,
+          "flushed_blks": 60
+        },
+        {
+          "idx": 18,
+          "gold": "28",
+          "pred": "56",
+          "ok": 0,
+          "n_gen": 15414,
+          "flushed_blks": 60
+        },
+        {
+          "idx": 19,
+          "gold": "3",
+          "pred": "3",
+          "ok": 1,
+          "n_gen": 5816,
+          "flushed_blks": 60
+        },
+        {
+          "idx": 20,
+          "gold": "6+9i",
+          "pred": "6+9i",
+          "ok": 1,
+          "n_gen": 2202,
+          "flushed_blks": 29
+        },
+        {
+          "idx": 21,
+          "gold": "13535",
+          "pred": "13535",
+          "ok": 1,
+          "n_gen": 7419,
+          "flushed_blks": 29
+        },
+        {
+          "idx": 22,
+          "gold": "5",
+          "pred": "5",
+          "ok": 1,
+          "n_gen": 2080,
+          "flushed_blks": 29
+        },
+        {
+          "idx": 23,
+          "gold": "x=5",
+          "pred": "5",
+          "ok": 0,
+          "n_gen": 1841,
+          "flushed_blks": 29
+        }
+      ]
+    },
+    "mkv_v2_2b2b_online": {
+      "correct": 20,
+      "total": 24,
+      "acc": 83.33333333333333,
+      "avg_gen_toks": 6801.583333333333,
+      "avg_flushed_blks": 51.666666666666664,
+      "items": [
+        {
+          "idx": 0,
+          "gold": "\\left( 3, \\frac{\\pi}{2} \\right)",
+          "pred": "(3\\frac{\\pi}{2})",
+          "ok": 1,
+          "n_gen": 2207,
+          "flushed_blks": 26
+        },
+        {
+          "idx": 1,
+          "gold": "p - q",
+          "pred": "p-q",
+          "ok": 1,
+          "n_gen": 6898,
+          "flushed_blks": 26
+        },
+        {
+          "idx": 2,
+          "gold": "\\frac{14}{3}",
+          "pred": "\\frac{14}{3}",
+          "ok": 1,
+          "n_gen": 2105,
+          "flushed_blks": 26
+        },
+        {
+          "idx": 3,
+          "gold": "9",
+          "pred": "9",
+          "ok": 1,
+          "n_gen": 2772,
+          "flushed_blks": 26
+        },
+        {
+          "idx": 4,
+          "gold": "\\text{Evelyn}",
+          "pred": "Evelyn",
+          "ok": 1,
+          "n_gen": 3849,
+          "flushed_blks": 21
+        },
+        {
+          "idx": 5,
+          "gold": "42",
+          "pred": "42",
+          "ok": 1,
+          "n_gen": 1994,
+          "flushed_blks": 21
+        },
+        {
+          "idx": 6,
+          "gold": "27",
+          "pred": "27",
+          "ok": 1,
+          "n_gen": 5204,
+          "flushed_blks": 21
+        },
+        {
+          "idx": 7,
+          "gold": "90^\\circ",
+          "pred": "90",
+          "ok": 0,
+          "n_gen": 4795,
+          "flushed_blks": 21
+        },
+        {
+          "idx": 8,
+          "gold": "3\\sqrt{13}",
+          "pred": "3\\sqrt{13}",
+          "ok": 1,
+          "n_gen": 2128,
+          "flushed_blks": 159
+        },
+        {
+          "idx": 9,
+          "gold": "4",
+          "pred": "1",
+          "ok": 0,
+          "n_gen": 40788,
+          "flushed_blks": 159
+        },
+        {
+          "idx": 10,
+          "gold": "2220",
+          "pred": "2220",
+          "ok": 1,
+          "n_gen": 9850,
+          "flushed_blks": 159
+        },
+        {
+          "idx": 11,
+          "gold": "\\frac{3}{56}",
+          "pred": "\\dfrac{3}{56}",
+          "ok": 0,
+          "n_gen": 11325,
+          "flushed_blks": 159
+        },
+        {
+          "idx": 12,
+          "gold": "284",
+          "pred": "284",
+          "ok": 1,
+          "n_gen": 5396,
+          "flushed_blks": 21
+        },
+        {
+          "idx": 13,
+          "gold": "5",
+          "pred": "5",
+          "ok": 1,
+          "n_gen": 1127,
+          "flushed_blks": 21
+        },
+        {
+          "idx": 14,
+          "gold": "\\sqrt{51}",
+          "pred": "\\sqrt{51}",
+          "ok": 1,
+          "n_gen": 3812,
+          "flushed_blks": 21
+        },
+        {
+          "idx": 15,
+          "gold": "6 - 5i",
+          "pred": "6-5i",
+          "ok": 1,
+          "n_gen": 4849,
+          "flushed_blks": 21
+        },
+        {
+          "idx": 16,
+          "gold": "-50",
+          "pred": "-50",
+          "ok": 1,
+          "n_gen": 4902,
+          "flushed_blks": 48
+        },
+        {
+          "idx": 17,
+          "gold": "\\pi",
+          "pred": "\\pi",
+          "ok": 1,
+          "n_gen": 11391,
+          "flushed_blks": 48
+        },
+        {
+          "idx": 18,
+          "gold": "28",
+          "pred": "28",
+          "ok": 1,
+          "n_gen": 12433,
+          "flushed_blks": 48
+        },
+        {
+          "idx": 19,
+          "gold": "3",
+          "pred": "3",
+          "ok": 1,
+          "n_gen": 7750,
+          "flushed_blks": 48
+        },
+        {
+          "idx": 20,
+          "gold": "6+9i",
+          "pred": "6+9i",
+          "ok": 1,
+          "n_gen": 2025,
+          "flushed_blks": 35
+        },
+        {
+          "idx": 21,
+          "gold": "13535",
+          "pred": "13535",
+          "ok": 1,
+          "n_gen": 9046,
+          "flushed_blks": 35
+        },
+        {
+          "idx": 22,
+          "gold": "5",
+          "pred": "5",
+          "ok": 1,
+          "n_gen": 3438,
+          "flushed_blks": 35
+        },
+        {
+          "idx": 23,
+          "gold": "x=5",
+          "pred": "5",
+          "ok": 0,
+          "n_gen": 3154,
+          "flushed_blks": 35
+        }
+      ]
+    }
+  },
+  "elapsed_s": 13264.674562215805
+}

@@ -1,0 +1,158 @@
+{
+  "runs": {
+    "auto": {
+      "vllm_file": "/mnt/ssd/vllm-manifold-kv/vllm/__init__.py",
+      "model": "unsloth/Meta-Llama-3.1-8B-Instruct",
+      "kv_cache_dtype": "auto",
+      "max_num_seqs": 8,
+      "load_s": 102.14,
+      "capacity": {
+        "block_size": 64,
+        "num_gpu_blocks": 1292,
+        "raw_kv_tokens": 82688
+      },
+      "accuracy_full_vocab": {
+        "scored_tokens_pos_ge_512": 4315,
+        "vocab_size": 128256,
+        "ppl_pos_ge_512": 6.8673,
+        "delta_ppl_vs_auto": 0.0,
+        "mean_abs_dnll": 0.0,
+        "mean_full_kl_vs_auto": 0.0,
+        "median_full_kl_vs_auto": 0.0,
+        "same_top1_pct": 100.0
+      }
+    },
+    "fp8": {
+      "vllm_file": "/mnt/ssd/vllm-manifold-kv/vllm/__init__.py",
+      "model": "unsloth/Meta-Llama-3.1-8B-Instruct",
+      "kv_cache_dtype": "fp8",
+      "max_num_seqs": 8,
+      "load_s": 90.71,
+      "capacity": {
+        "block_size": 64,
+        "num_gpu_blocks": 2585,
+        "raw_kv_tokens": 165440
+      },
+      "accuracy_full_vocab": {
+        "scored_tokens_pos_ge_512": 4315,
+        "vocab_size": 128256,
+        "ppl_pos_ge_512": 6.8883,
+        "delta_ppl_vs_auto": 0.021,
+        "mean_abs_dnll": 0.04732,
+        "mean_full_kl_vs_auto": 0.003044,
+        "median_full_kl_vs_auto": 0.001965,
+        "same_top1_pct": 97.43
+      }
+    },
+    "turboquant_4bit_nc": {
+      "vllm_file": "/mnt/ssd/vllm-manifold-kv/vllm/__init__.py",
+      "model": "unsloth/Meta-Llama-3.1-8B-Instruct",
+      "kv_cache_dtype": "turboquant_4bit_nc",
+      "max_num_seqs": 8,
+      "load_s": 86.79,
+      "capacity": {
+        "block_size": 128,
+        "num_gpu_blocks": 1822,
+        "raw_kv_tokens": 233216
+      },
+      "accuracy_full_vocab": {
+        "scored_tokens_pos_ge_512": 4315,
+        "vocab_size": 128256,
+        "ppl_pos_ge_512": 6.8842,
+        "delta_ppl_vs_auto": 0.0169,
+        "mean_abs_dnll": 0.04699,
+        "mean_full_kl_vs_auto": 0.003112,
+        "median_full_kl_vs_auto": 0.001867,
+        "same_top1_pct": 97.8
+      }
+    },
+    "kivi_2b2b": {
+      "vllm_file": "/mnt/ssd/vllm-manifold-kv/vllm/__init__.py",
+      "model": "unsloth/Meta-Llama-3.1-8B-Instruct",
+      "kv_cache_dtype": "kivi_2b2b",
+      "max_num_seqs": 8,
+      "load_s": 95.52,
+      "capacity": {
+        "block_size": 64,
+        "num_gpu_blocks": 8007,
+        "raw_kv_tokens": 512448
+      },
+      "accuracy_full_vocab": {
+        "scored_tokens_pos_ge_512": 4315,
+        "vocab_size": 128256,
+        "ppl_pos_ge_512": 7.41,
+        "delta_ppl_vs_auto": 0.5427,
+        "mean_abs_dnll": 0.21418,
+        "mean_full_kl_vs_auto": 0.068136,
+        "median_full_kl_vs_auto": 0.026607,
+        "same_top1_pct": 90.1
+      }
+    },
+    "manifold_5b5b_fp16": {
+      "vllm_file": "/mnt/ssd/vllm-manifold-kv/vllm/__init__.py",
+      "model": "unsloth/Meta-Llama-3.1-8B-Instruct",
+      "kv_cache_dtype": "manifold_5b5b_fp16",
+      "max_num_seqs": 8,
+      "load_s": 94.17,
+      "capacity": {
+        "block_size": 64,
+        "num_gpu_blocks": 3700,
+        "raw_kv_tokens": 236800
+      },
+      "accuracy_full_vocab": {
+        "scored_tokens_pos_ge_512": 4315,
+        "vocab_size": 128256,
+        "ppl_pos_ge_512": 6.872,
+        "delta_ppl_vs_auto": 0.0047,
+        "mean_abs_dnll": 0.02005,
+        "mean_full_kl_vs_auto": 0.000684,
+        "median_full_kl_vs_auto": 0.000347,
+        "same_top1_pct": 99.12
+      }
+    },
+    "manifold_4b4b": {
+      "vllm_file": "/mnt/ssd/vllm-manifold-kv/vllm/__init__.py",
+      "model": "unsloth/Meta-Llama-3.1-8B-Instruct",
+      "kv_cache_dtype": "manifold_4b4b",
+      "max_num_seqs": 8,
+      "load_s": 89.52,
+      "capacity": {
+        "block_size": 64,
+        "num_gpu_blocks": 4545,
+        "raw_kv_tokens": 290880
+      },
+      "accuracy_full_vocab": {
+        "scored_tokens_pos_ge_512": 4315,
+        "vocab_size": 128256,
+        "ppl_pos_ge_512": 6.8727,
+        "delta_ppl_vs_auto": 0.0054,
+        "mean_abs_dnll": 0.02565,
+        "mean_full_kl_vs_auto": 0.001062,
+        "median_full_kl_vs_auto": 0.000586,
+        "same_top1_pct": 98.56
+      }
+    },
+    "manifold_2b2b": {
+      "vllm_file": "/mnt/ssd/vllm-manifold-kv/vllm/__init__.py",
+      "model": "unsloth/Meta-Llama-3.1-8B-Instruct",
+      "kv_cache_dtype": "manifold_2b2b",
+      "max_num_seqs": 8,
+      "load_s": 90.03,
+      "capacity": {
+        "block_size": 64,
+        "num_gpu_blocks": 8428,
+        "raw_kv_tokens": 539392
+      },
+      "accuracy_full_vocab": {
+        "scored_tokens_pos_ge_512": 4315,
+        "vocab_size": 128256,
+        "ppl_pos_ge_512": 6.9529,
+        "delta_ppl_vs_auto": 0.0856,
+        "mean_abs_dnll": 0.06978,
+        "mean_full_kl_vs_auto": 0.00929,
+        "median_full_kl_vs_auto": 0.003341,
+        "same_top1_pct": 96.59
+      }
+    }
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "qwen38_27b_q4km": {
+    "model": "/mnt/ssd/models/qwen38-27b/Qwen3.8-27B-UD-Q4_K_M.gguf",
+    "corpus": "/home/dario/b70_prep/bolt/data/wiki.test.raw",
+    "backend": "Vulkan1 weights (-ngl 99) + matched CPU FlashAttention KV (-nkvo -fa on on ALL types)",
+    "ctx": 512,
+    "chunks": 12,
+    "results": {
+      "f16": {
+        "ppl": 7.3028,
+        "ppl_stderr": 0.32419,
+        "elapsed_s": 55.37,
+        "bpw": 16.0,
+        "ratio_vs_f16": 1.0
+      },
+      "f8_e4m3": {
+        "ppl": 7.296942,
+        "ppl_stderr": 0.323932,
+        "delta_ppl": -0.0059,
+        "delta_ppl_stderr": 0.006697,
+        "mean_kld": 0.000802,
+        "mean_kld_stderr": 2.4e-05,
+        "median_kld": 0.00052,
+        "max_kld": 0.023544,
+        "same_top1_pct": 98.268,
+        "elapsed_s": 90.52,
+        "bpw": 8.0,
+        "ratio_vs_f16": 2.0
+      },
+      "q8_0": {
+        "ppl": 7.305827,
+        "ppl_stderr": 0.324324,
+        "delta_ppl": 0.003,
+        "delta_ppl_stderr": 0.004834,
+        "mean_kld": 0.000319,
+        "mean_kld_stderr": 7e-06,
+        "median_kld": 0.000229,
+        "max_kld": 0.006297,
+        "same_top1_pct": 98.464,
+        "elapsed_s": 26.22,
+        "bpw": 8.5,
+        "ratio_vs_f16": 1.88
+      },
+      "q5_0": {
+        "ppl": 7.314682,
+        "ppl_stderr": 0.324988,
+        "delta_ppl": 0.0119,
+        "delta_ppl_stderr": 0.007225,
+        "mean_kld": 0.001068,
+        "mean_kld_stderr": 3.6e-05,
+        "median_kld": 0.000741,
+        "max_kld": 0.076054,
+        "same_top1_pct": 98.137,
+        "elapsed_s": 29.15,
+        "bpw": 5.5,
+        "ratio_vs_f16": 2.91
+      },
+      "q4_0": {
+        "ppl": 7.318973,
+        "ppl_stderr": 0.324944,
+        "delta_ppl": 0.0162,
+        "delta_ppl_stderr": 0.011187,
+        "mean_kld": 0.002494,
+        "mean_kld_stderr": 6.1e-05,
+        "median_kld": 0.001656,
+        "max_kld": 0.05646,
+        "same_top1_pct": 96.961,
+        "elapsed_s": 23.95,
+        "bpw": 4.5,
+        "ratio_vs_f16": 3.56
+      },
+      "manifold_5b": {
+        "ppl": 7.309303,
+        "ppl_stderr": 0.324658,
+        "delta_ppl": 0.0065,
+        "delta_ppl_stderr": 0.007951,
+        "mean_kld": 0.00119,
+        "mean_kld_stderr": 4e-05,
+        "median_kld": 0.000834,
+        "max_kld": 0.07763,
+        "same_top1_pct": 97.386,
+        "elapsed_s": 100.0,
+        "bpw": 5.5,
+        "ratio_vs_f16": 2.91
+      },
+      "manifold_2b": {
+        "ppl": 7.517831,
+        "ppl_stderr": 0.333767,
+        "delta_ppl": 0.215,
+        "delta_ppl_stderr": 0.043816,
+        "mean_kld": 0.0416,
+        "mean_kld_stderr": 0.001822,
+        "median_kld": 0.024087,
+        "max_kld": 3.290744,
+        "same_top1_pct": 90.065,
+        "elapsed_s": 125.87,
+        "bpw": 2.125,
+        "ratio_vs_f16": 7.53
+      }
+    }
+  }
+}

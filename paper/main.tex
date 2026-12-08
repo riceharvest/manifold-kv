@@ -1,0 +1,647 @@
+\documentclass[10pt]{article}
+
+\usepackage[margin=0.8in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}[proposition]
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{multirow}
+\usepackage{hyperref}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{caption}
+\emergencystretch=1.5em
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.10}
+\renewcommand{\floatpagefraction}{0.75}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=green!45!black,
+  urlcolor=blue!60!black
+}
+\captionsetup{font=small,labelfont=bf}
+
+\newcommand{\mkv}{\textsc{ManifoldKV}}
+\newcommand{\knorm}{\texttt{k\_norm}}
+\newcommand{\vnorm}{\texttt{v\_norm}}
+\newcommand{\rmsnorm}{\mathrm{rms}}
+
+\title{\textbf{ManifoldKV: Training-Free 2--5 Bit KV-Cache Compression via Gated FP16 Block DC Centering and Cauchy--Schwarz Geometry}}
+
+\author{
+  Dario Albers \\
+  \small\url{https://github.com/riceharvest/manifold-kv} \\
+  \small\url{https://github.com/riceharvest/vllm/tree/feat/manifold-kv}
+}
+
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Long-context Large Language Model (LLM) serving on VRAM-constrained GPUs is bounded by KV-cache capacity and decode memory bandwidth.
+We present \textbf{\mkv{}}, a training-free, zero-calibration $2$--$5$\,bit paged KV-cache compressor and in-tree vLLM v1 backend evaluated under a single bit-exact post-RoPE wire format ($B{=}64$ sub-blocks, $64$-token exact BF16 recent tail, exact BF16 sinks $0$--$3$, $76/140/172$\,B per KV head at $D{=}128$):
+(1)~per-sub-block $\mathrm{FP16}$ rotated DC centering with a 0-byte per-token sign-bit DC gate packed into bit~15 of the $\mathrm{FP16}$ scale (the primary accuracy driver over rotated baselines);
+(2)~0-byte fused post-RoPE Cauchy--Schwarz preconditioning ($d_c^\star \in [0.25, 4.0]$) paired with a single frozen Haar-orthogonal rotation $Q \in O(D)$ for zero per-token key unrotation and single-$Q^\top$ value decode;
+(3)~parameter-free finite-$D$ Key projection scaling $s_t^\star = \|y_t\|_2^2 / \langle q_t, y_t\rangle$ (a lightweight refinement over constant-$\delta_b$ Bussgang that adapts per token without fixed $\delta_b$ constants) and coherence-aware Value-OLS ($c^\star{=}1$ at $\rho_\eta{=}\rho_V$ under deterministic $Q$); and
+(4)~fused Triton sub-block DC store, L1-cached FP16 codebook-gather split-K decode with fused Split-K combine, and zero-separate-VRAM \texttt{BlockPool}-backed tail slots checked out directly from vLLM's unified block pool ($0.00\,$GiB separate tail VRAM, full scheduler preemption safety, passing \textbf{80/80} CUDA and \textbf{80/80} XPU tests).
+
+Across six native-BF16 models ($180$ held-out 8K documents; four 100\%-dense Transformers including \texttt{Meta-Llama-3.1-8B} and \texttt{Qwen3-8B}, plus two hybrids) against \textbf{8 zero-handicap baselines} (including unbiased equal-byte \texttt{TQ+DC+CS+\_nc}, MLSys'26 mixed-precision \texttt{Kitty}, exact level-$\ell$ Lloyd--Max \texttt{PolarQuant+DC+CS}, and verbatim \texttt{cat538/SKVQ+CS}), bit-exact 2-bit \mkv{} ($6.74\times$/$6.92\times$) wins \textbf{46/48} mean-KL comparisons ($45/48$ Holm-significant, trailing only $+16\%$-byte \texttt{Kitty} on \texttt{Qwen3-4B/8B}) and beats \texttt{MXFP4}/\texttt{NVFP4} on \textbf{180/180} documents at 4 bits; 5-architecture ablations confirm the 0-byte gate $g_t$ cuts 2-bit KL by $-25.8\%$ to $-30.1\%$ on QK-norm \texttt{Qwen3} and verify Value coherence across both hybrids.
+Inside production vLLM v1 across \texttt{Qwen3-4B}, dense 8B \texttt{Meta-Llama-3.1-8B}, and QKV-biased \texttt{Qwen2.5-1.5B} (where native \texttt{fp8} collapses to $2.20\%$ on \texttt{MATH-500}, $\text{KL}{=}1.685$), \mkv{} achieves $2.89\times$--$7.33\times$ lower full-vocab KL than \texttt{kivi\_2b2b}, formal $\pm 2.0$-pt TOST equivalence on 8-task \texttt{LongBench} at \texttt{4b/4b} and \texttt{5b/5b} ($p_{\text{TOST}} \le 2.6{\times}10^{-7}$), and strong long-context retrieval on the \textbf{full 13-task official RULER 32K suite} ($n{=}260$/arm, strictly symmetric Holm): \texttt{4b/4b} matches BF16 identically ($84.74\%$), and \texttt{2b/2b} ($84.11\%$) beats \texttt{kivi\_2b2b} ($78.49\%$) by $+5.62$\,pts \texttt{All13} ($p_{\text{H2}}{=}3.9{\times}10^{-4}$; $+35.0$\,pts on dense-UUID \texttt{niah\_mk3}).
+On an exclusive 12\,GB RTX~3060 (\texttt{gpu\_mem}${=}0.85$, where BF16 \texttt{auto} fits $B{=}4, 8\text{K}$), \textbf{all three modes (\texttt{2b}, \texttt{4b}, and \texttt{5b}) beat BF16 FlashAttention-2 on 9/9 CUDA-graph shapes ($1.02\times$--$2.32\times$) and on every matched serving batch}, peaking at $186.7\,$tok/s (\texttt{4b}) and $199.8\,$tok/s (\texttt{2b}, parity with fused \texttt{kivi\_2b2b}'s $199.6\,$tok/s at $+5.2\%$ higher capacity).
+On a 34\,GB Intel Arc Pro B70, \texttt{BlockPool}-backed tails preserve $100\%$ of the unreserved KV pool at default $\texttt{max\_num\_seqs}{=}256$ ($\texttt{gpu\_mem}{=}0.90$, $6.62\times$ idle / $5.59\times$ net active at $B{=}256$ under simultaneous and preemption stress), and unlock $B{=}5$ simultaneous 128K dense requests ($655\text{K}$ active KV where BF16 OOMs and \texttt{fp8} caps at $B{=}2$) and $B{=}16$ simultaneous 128K hybrid requests ($2.10\,$M active KV) at $21.4\,$tok/s.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+Serving long-context Large Language Models (LLMs) on memory-constrained single-GPU and workstation hardware ($12$--$34\,$GB VRAM) faces two coupled bottlenecks: KV-cache capacity (which caps concurrent sequences before out-of-memory failures) and memory-bandwidth-bound autoregressive decode.
+While recent frontier architectures such as DeepSeek-V4.1-Flash~\cite{deepseek2026v41flash} co-design low-bit KV caching during pretraining, widely deployed open checkpoints---\texttt{Llama-3.1}~\cite{grattafiori2024llama3}, \texttt{Qwen3}~\cite{yang2025qwen3}, \texttt{Qwen3.5}~\cite{qwen2026qwen35}, \texttt{Qwen2.5}, and \texttt{LFM3}~\cite{liquid2026lfm3}---require training-free, zero-calibration compressors that integrate cleanly into paged serving engines such as vLLM without degrading prefill latency or generative fidelity.
+
+Existing training-free KV quantizers face four geometric and systems obstacles in the $2$--$5$\,bit regime:
+(i)~on QK-norm Transformers~\cite{henry2020qknorm}, post-norm keys lie on an anisotropic ellipsoid $\mathcal{E}_g = \{g_k \odot u : \|u\|_{\rmsnorm} = 1\}$; unpreconditioned post-RoPE rotation (\texttt{TurboQuant-MSE}~\cite{zandieh2026turboquant}) smears high-gain outlier channels across all coordinates and collapses dense \texttt{Qwen3-4B}, while pre-RoPE quantization sacrifices zero-unrotation decode;
+(ii)~keys and values within contiguous token blocks share a large static channel mean $\mu_b$ (up to $\pm 316$ on \texttt{Qwen2.5} \texttt{k\_proj.bias}, collapsing even native vLLM \texttt{fp8} to $\text{KL} = 1.685$ and $2.20\%$ \texttt{MATH-500}), yet quantizing the rotated mean in FP8 leaves ULP-16 rounding residuals that break 2-bit encoding, and unconditional centering inflates rare needle tokens;
+(iii)~symmetric scaling applies the wrong bias--variance tradeoff to either Keys or Values: OLS shrinks attended key logits by $\cos^2\theta \approx 1{-}\delta_b$, whereas debiased scaling on Values inflates peaked-attention MSE by $(1{-}\delta_b)^{-1}$ ($+13.3\%$ at 2 bits), and 1-bit QJL sketches~\cite{zandieh2025qjl} sacrifice an entire scalar bit;
+(iv)~inside paged serving engines, single-token autoregressive decode leaves newly generated tokens uncentered unless buffered in a collision-free exact recent-token tail backed by the scheduler's own block pool (preventing out-of-band VRAM bloat or runtime OOMs under preemption) and flushed with block DC upon sub-block completion or preemption.
+
+We introduce \textbf{\mkv{}}, a zero-calibration $2$--$5$\,bit online paged KV compressor and in-tree vLLM v1 backend where offline evaluation and production vLLM execute the \textbf{exact same bit-exact post-RoPE wire format} ($B{=}64$, $64$-token exact BF16 tail, exact sinks $0$--$3$):
+\begin{enumerate}
+  \item \textbf{Sub-block FP16 rotated DC centering with 0-byte sign-bit gating (primary accuracy gain):} Storing one native $\mathrm{FP16}$ rotated mean $\tilde{\mu}_b$ per 64-token sub-block ($+4\,$B/tok/head at $D{=}128$: $76/140/172\,$B at $2/4/5$\,bits, still more compact than \texttt{KIVI-2b}'s $80\,$B) removes shared DC energy without FP8 quantization artifacts or software bit-unpacking overhead. The unused IEEE-754 sign bit of the positive $\mathrm{FP16}$ per-token scale $\hat{s}_t$ encodes a 0-byte per-token DC gate directly in the preconditioned rotated frame $\tilde{x}_t$ ($g_t = \mathbf{1}[\|\tilde{x}_t-\tilde{\mu}_b\|_2^2 < \|\tilde{x}_t\|_2^2]$, Eq.~\eqref{eq:haardc}), cutting 2-bit KL by $-25.8\%$ to $-30.1\%$ on QK-norm \texttt{Qwen3} under both Bussgang and exact $s_t^\star$ while acting as a zero-overhead safety net on uniformly biased models.
+  \item \textbf{0-byte fused post-RoPE Cauchy--Schwarz preconditioning:} Folding $d_c^\star = \operatorname{clip}(\sqrt{\bar{g}_{k,c}/\bar{g}_{q,c}}, 0.25, 4.0)$ once at model load into static $R_k = \operatorname{diag}(d^{\star -1})Q$ and $R_q = \operatorname{diag}(d^\star)Q$ (with a single frozen Haar-orthogonal matrix $Q \in O(D)$) preserves exact inner products $\langle q R_q, k R_k\rangle = \langle q, k\rangle$ for every RoPE angle and NoPE coordinate with zero extra bytes, zero per-token key unrotation, and single-$Q^\top$ value decode.
+  \item \textbf{Parameter-free Key-$s_t^\star$ refinement + coherence-aware Value-OLS:} Once FP16 DC, CS, and $g_t$ are active, replacing TurboQuant's constant-$\delta_b$ Bussgang scale $s_{\text{OLS}}/(1{-}\delta_b)$ with guarded per-token finite-$D$ projection scaling $s_t^\star = \|y_t\|_2^2 / \langle q_t, y_t\rangle$ on Keys is a modest, parameter-free refinement at 2 bits ($-0.4\%$ to $-2.8\%$ KL on 5/6 models, tie on \texttt{Qwen3-4B}) that avoids fixed-$\delta_b$ miscalibration on non-Gaussian residuals (e.g., $-22.1\%$ KL at 3 bits on \texttt{Qwen3-4B}), paired with MSE-optimal OLS scaling on Values (which matches the $\rho_\eta \approx \rho_V$ optimum on dense Transformers, Proposition~\ref{prop:manifold}(3)).
+  \item \textbf{Complete in-tree vLLM v1 backend with \texttt{BlockPool}-backed tails:} Planar 64-token sub-blocks, fused Triton sub-block DC scatter, exact BF16 sinks $0$--$3$, L1-cached FP16 codebook-gather split-K decode with fused Triton Split-K reduction, and \textbf{zero-separate-VRAM \texttt{BlockPool}-backed tail slots}---where each active request checks out $k_{\text{tail}} \in \{4, 8\}$ blocks directly from vLLM's pre-allocated unified \texttt{BlockPool} (counted in scheduler admission/preemption checks, zero out-of-band \texttt{torch.empty} allocations, $0.00\,$GiB separate tail VRAM, preserving $100\%$ of $\texttt{max\_num\_seqs}{=}8$ capacity at default $\texttt{max\_num\_seqs}{=}256$)---pass \textbf{80/80} CUDA and \textbf{80/80} XPU automated tests.
+\end{enumerate}
+
+\paragraph{Scope, hardware boundaries, and honest limitations.}
+To keep every claim auditable, we state all boundaries and tradeoffs upfront:
+(i)~\emph{Hardware scope:} Local benchmarks run on memory-constrained single-GPU and workstation hardware---a 12\,GB NVIDIA RTX~3060 (Ampere SM86, GDDR6, W8A16 Marlin weights on 4B, no native FP8 Tensor Cores) and a 34\,GB Intel Arc Pro B70 workstation GPU. Datacenter Hopper/Blackwell HBM3e evaluation against native FP8 FlashAttention-3 is outside our local hardware budget and left to future work.
+(ii)~\emph{Tail-slot block accounting and hybrid slab sizing:} Backing each active request's 64-token BF16 tail directly from vLLM's unified \texttt{BlockPool} ($k_{\text{tail}}{=}8$ blocks at 2b, $k_{\text{tail}}{=}4$ at 4b/5b for $D{=}128$, $B{=}64$) eliminates all separate tail VRAM ($0.00\,$GiB) and all runtime out-of-band OOM hazards under preemption, at the exact cost of $k_{\text{tail}}$ blocks per active running request ($9.00\,$MiB/active seq on 36-layer \texttt{Qwen3-4B}, $8.00\,$MiB on 32-layer \texttt{Llama-3.1-8B})---verified end-to-end with real executed $B{=}256$ simultaneous and oversubscribed preemption waves at $\texttt{gpu\_mem}{=}0.90$. Scaling to 80-layer 70B models at $512+$ concurrent active sequences still motivates FP8 tail buffering ($\sim 5.4\,$GB vs.\ $10.7\,$GB BF16, identical to \texttt{KIVI}'s 64-token residual buffer). On hybrid Gated-DeltaNet models, vLLM's upstream unified-page slab aligns attention pages to Mamba state bytes, inflating \texttt{block\_size} to $3{,}840$--$5{,}760$ tokens at 2 bits; this suits long-context ($L \ge 8\text{K}$) serving but wastes page capacity on short prompts until upstream vLLM decouples attention and Mamba pools.
+(iii)~\emph{Accuracy--speed and baseline tradeoffs:} Under zero-handicap 2-bit offline evaluation, dynamic mixed-precision \texttt{Kitty}~\cite{su2025kitty} (boosting 12.5\% of key channels to 4 bits at $+16\%$ extra KV bytes, $5.82\times$ vs.\ \mkv{}'s $6.74\times$) achieves $10\%$--$20\%$ lower raw KL than uniform 2-bit \mkv{} on QK-norm \texttt{Qwen3-4B/8B} ($0.02203$ vs.\ $0.02754$; $0.02189$ vs.\ $0.02413$); while \mkv{} beats \texttt{Kitty} by $1.28\times$--$1.58\times$ at fewer bytes on the other four models, no single realizable deployed \mkv{} mode dominates \texttt{Kitty} in both compression and KL simultaneously on \texttt{Qwen3-4B/8B} (offline 3-bit \mkv{} at $4.74\times$ uses more bytes than \texttt{Kitty} and is not deployed in vLLM). At 2 bits inside vLLM, \texttt{manifold\_2b2b} trades a modest downstream gap vs.\ BF16 on \texttt{Qwen3-4B} ($-2.20$\,pts \texttt{MATH-500}, $-1.12$\,pts \texttt{LongBench}, failing $\pm 2.0$-pt TOST) and \texttt{Qwen2.5-1.5B} ($-5.00$\,pts \texttt{MATH-500}) for $6.2\times$--$6.6\times$ capacity and $1.35\times$--$2.32\times$ CUDA-graph per-layer decode speedups over FA2. Replacing register-mux trees with L1-cached FP16 codebook gathers makes \textbf{all three modes (\texttt{2b}, \texttt{4b}, and \texttt{5b})} beat BF16 FA2 on 9/9 CUDA-graph shapes (Table~\ref{tab:fa2_real}), while Intel XPU Triton-to-SPIR-V decode remains slower than native SYCL FlashAttention on dense 36-layer models despite a $2.25\times$ XPU kernel speedup (default 128-GRF + \texttt{TILE\_T=32}).
+
+\section{Method: Bit-Exact Deployed Post-RoPE \mkv{}}
+\label{sec:method}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figs/fig1_method_manifold.pdf}
+  \caption{\textbf{(a) Exact key projection hyperplane vs.\ value OLS:} OLS contracts $\langle \hat{y}_t, y_t\rangle$ by $\cos^2\theta \approx 1{-}\delta_b$ (optimal for peaked-attention Value MSE, but induces attended-logit shrinkage on Keys); exact projection scaling $s_t^\star = \|y_t\|_2^2 / \langle q_t, y_t\rangle$ places $\hat{y}_t^\star$ on the hyperplane $\langle \hat{y}_t^\star, y_t\rangle = \|y_t\|_2^2$ with $(\hat{y}_t^\star - y_t) \perp y_t$ at 0 extra bits. \textbf{(b) Bit-exact deployed post-RoPE pipeline (identical in offline evaluation and vLLM v1):} frozen Haar $Q \in O(D)$, $[0.25,4.0]$-clamped post-RoPE CS, FP16 sub-block DC ($B{=}64$) with 0-byte sign-bit gate, Key-$s_t^\star$ / Value-OLS packing ($2$--$5$ bits), fused Triton DC store, and zero-unrotation split-K decode with a 64-token exact BF16 tail.}
+  \label{fig:method}
+\end{figure}
+
+Every offline evaluation and production vLLM run executes the \textbf{identical bit-exact post-RoPE wire format}: paged sub-blocks $X \in \mathbb{R}^{B \times D}$ of size $B{=}64$ ($D \in \{128, 256\}$), an exact BF16 recent-token tail of $\text{LAG}{=}64$ tokens (flushing each completed 64-token decode sub-block with full DC centering), and exact BF16 attention sinks at positions $0$--$3$ excluded from block-0 DC statistics~\cite{xiao2024streamingllm,sun2024massive,liu2024intactkv}.
+
+\subsection{0-Byte Fused Post-RoPE Cauchy--Schwarz Geometry}
+\label{sec:method_cs}
+On QK-norm architectures~\cite{henry2020qknorm}, keys and queries obey $k = g_k \odot u$ and $q = g_q \odot u_q$ with $\|u\|_{\rmsnorm} = \|u_q\|_{\rmsnorm} = 1$ (where $g_k, g_q$ denote effective RMSNorm gains, handling both $w$ and $1{+}w$ parameterizations such as \texttt{Qwen3.5}).
+Operating \textbf{post-RoPE} avoids per-token key unrotation during decode. We define the positive RoPE-pair diagonal preconditioner
+\begin{equation}
+  d_c^\star = \operatorname{clip}\!\left(\sqrt{\frac{\bar{g}_{k,c}}{\bar{g}_{q,c}}},\; 0.25,\; 4.0\right), \qquad
+  \bar{g}_{k,c} = \begin{cases}\sqrt{\frac{1}{2}(g_{k,c}^2 + g_{k,c'}^2)} & c < D_{\text{rot}}, \\ |g_{k,c}| & c \ge D_{\text{rot}},\end{cases}
+  \label{eq:postrope_d}
+\end{equation}
+where $c' = (c + D_{\text{rot}}/2) \bmod D_{\text{rot}}$, $\bar{g}_{q,c}$ is defined identically, and $d_c^\star \equiv 1$ on non-QK-norm models (\texttt{Llama-3.1}, \texttt{Qwen2.5}). The $[0.25, 4.0]$ clamp caps the preconditioner condition number at $16\times$ to protect 7-mantissa-bit BF16 tail buffers. Folding $d^\star$ once at model load into two static per-layer $D{\times}D$ matrices using a single deterministic frozen Haar-orthogonal matrix $Q \in O(D)$ (generated once via float64 QR decomposition of a fixed seeded Gaussian matrix with positive diagonal $R$ signs),
+\begin{equation}
+  R_k = \operatorname{diag}(d^{\star -1})\, Q, \qquad
+  R_q = \operatorname{diag}(d^\star)\, Q, \qquad
+  \langle q R_q,\, k R_k\rangle = \langle q, k\rangle,
+  \label{eq:fused_rk_rq}
+\end{equation}
+commutes with every 2D RoPE rotation (since $d_c^\star = d_{c'}^\star$) and preserves exact dot products pointwise for every rotary angle and NoPE coordinate at \textbf{0 extra bytes, 0 extra kernel launches, and 0 per-token key unrotation}.
+
+\subsection{FP16 Rotated Block DC, Sign-Bit Gate, and Key-$s_t^\star$ / Value-OLS Scaling}
+\label{sec:method_dc}
+Within each 64-token sub-block $\mathcal{I}_b$ (excluding exact sinks $0$--$3$ on block~0), let $\tilde{x}_t = x_t R_k$ for keys and $\tilde{x}_t = x_t Q$ for values. We compute the rotated block mean directly in the shared orthogonal frame and store it in native \textbf{FP16}:
+\begin{equation}
+  \tilde{\mu}_b = \mathrm{FP16}\!\left(\frac{1}{|\mathcal{I}_b|}\sum_{t \in \mathcal{I}_b} \tilde{x}_t\right), \qquad
+  g_t = \mathbf{1}\!\left[\|\tilde{x}_t - \tilde{\mu}_b\|_2^2 < \|\tilde{x}_t\|_2^2\right], \qquad
+  y_t = \tilde{x}_t - g_t \tilde{\mu}_b.
+  \label{eq:haardc}
+\end{equation}
+Storing $\tilde{\mu}_b$ in FP16 costs $2D/B$ bytes per head per K/V tensor ($+4\,$B/tok/head total at $B{=}64, D{=}128$). Unlike FP8 E4M3FN ($\text{ULP}{=}16$ at $\pm 190$), FP16 represents extreme static biases such as \texttt{Qwen2.5-1.5B} Layer~0's \texttt{k\_proj.bias} ($\max = 316.0$) with $\text{ULP} = 0.25$ ($64\times$ finer), eliminating 2-bit bias collapse while also speeding up Triton decode by removing software FP8 bit-unpacking. Because $\tilde{\mu}_b$ is stored explicitly and $Q \in O(D)$ is isotropic, each token requires only a single positive $\mathrm{FP16}$ scale $\hat{s}_t$ ($2\,$B/tok/head) whose unused IEEE-754 sign bit packs $g_t$ at \textbf{0 extra bytes} via \texttt{int16} bitcast \texttt{(bits \& 0x7FFF) | (g << 15)} (guarding against \texttt{-0.0}).
+
+Given Gaussian Lloyd--Max~\cite{max1960quantizing,lloyd1982least} centroids $q_t = \mathcal{Q}_b(y_t / \mathrm{rms}(y_t))$ for $b \in \{2, 3, 4, 5\}$ bits, \mkv{} applies \textbf{Key-$s_t^\star$ / Value-OLS scaling} (motivated theoretically in Proposition~\ref{prop:manifold}(3)):
+\begin{equation}
+  s_t^{K,\star} = \begin{cases}
+    \operatorname{clip}\!\left(\dfrac{\|y_t^K\|_2^2}{\max(\langle q_t^K, y_t^K\rangle,\; \varepsilon)},\; 0,\; s_{\max}\right) & \|y_t^K\|_2^2 > \varepsilon, \\[6pt]
+    0 & \text{otherwise},
+  \end{cases}
+  \qquad
+  s_t^{V,\text{OLS}} = \frac{\langle q_t^V, y_t^V\rangle}{\max(\|q_t^V\|_2^2,\; \varepsilon)},
+  \label{eq:proj_exact}
+\end{equation}
+with $\varepsilon = 10^{-12}$, $s_{\max} = 65504$ (finite FP16 max), and $\hat{y}_t = \hat{s}_t q_t$. Codes pack without bit waste into planar head-major \texttt{uint8} buffers ($\frac{D}{8}b\,$B/head: eight 3-bit codes in 3 bytes; 5-bit codes in $4{+}1$ sign-magnitude planar layout \texttt{mag4} + \texttt{sgn1}).
+At $B{=}64$, exact wire-format bytes per KV head are $2\cdot\frac{D}{8}b + 4 + \frac{4D}{B}$:
+\begin{itemize}
+  \item \textbf{$D{=}128$ (dense 1.5B--8B, \texttt{LFM3}):} \texttt{2b/2b} $= 76\,$B ($6.74\times$, smaller than \texttt{KIVI-2b}'s $80\,$B $= 6.40\times$), \texttt{3b/3b} $= 108\,$B ($4.74\times$), \texttt{4b/4b} $= 140\,$B ($3.66\times$), \texttt{5b/5b} $= 172\,$B ($2.98\times$).
+  \item \textbf{$D{=}256$ (\texttt{Qwen3.5-4B}):} \texttt{2b/2b} $= 148\,$B ($6.92\times$), \texttt{3b/3b} $= 212\,$B ($4.83\times$), \texttt{4b/4b} $= 276\,$B ($3.71\times$), \texttt{5b/5b} $= 340\,$B ($3.01\times$).
+\end{itemize}
+
+\section{Theoretical Analysis}
+\label{sec:theory}
+
+We analyze the exact geometry and bias--variance tradeoffs of Eqs.~\eqref{eq:postrope_d}--\eqref{eq:proj_exact}. The exact real-arithmetic algebraic identities and deterministic inequalities below are checked in a companion Lean~4 script (\path{lean/ManifoldKV.lean}); distributional and finite-precision assumptions (isotropy under frozen $Q$, uniform RoPE phase, FP16 rounding, and softmax noise) are not formalized and are validated empirically in Sections~\ref{sec:results}--\ref{sec:systems}.
+
+\begin{proposition}[Projection Scaling Bias--Variance Tradeoff, Cauchy--Schwarz Geometry, and Value-Coherence Optimality]
+\label{prop:manifold}
+Let $k = g_k \odot u$ and $q = g_q \odot u_q$ with $\|u\|_{\rmsnorm} = \|u_q\|_{\rmsnorm} = 1$, and let $\mathcal{Q}_b$ be the $b$-bit Gaussian Lloyd--Max quantizer with distortion $\delta_b = \mathbb{E}[(Z - \mathcal{Q}_b(Z))^2]$ for $Z\sim\mathcal{N}(0,1)$ ($\delta_1{=}0.3634$, $\delta_2{=}0.1175$, $\delta_3{=}0.0345$, $\delta_4{=}0.0095$, $\delta_5{=}0.002505$).
+\begin{enumerate}
+  \item \emph{Exact finite-$D$ projection vs.\ orthogonal variance and 1-bit worst-case spike bound:}
+  For any non-zero rotated key residual $y_t \in \mathbb{R}^D$ and code vector $q_t$ with $\langle q_t, y_t\rangle > 0$, define $s_t^\star = \|y_t\|_2^2 / \langle q_t, y_t\rangle$ and $\hat{y}_t^\star = s_t^\star q_t$. Over exact $\mathbb{R}$ (prior to FP16 scale clamping/rounding),
+  \begin{equation}
+    \langle \hat{y}_t^\star,\, y_t\rangle = \|y_t\|_2^2, \qquad
+    (\hat{y}_t^\star - y_t) \perp y_t, \qquad
+    \|\hat{y}_t^\star\|_2^2 = \frac{\|y_t\|_2^2}{\cos^2\angle(q_t, y_t)} \ge \|y_t\|_2^2.
+    \label{eq:proj_exact_thm}
+  \end{equation}
+  Relative to OLS ($\hat{y}_t^{\text{OLS}} = \frac{\langle q_t, y_t\rangle}{\|q_t\|_2^2}q_t$), $s_t^\star$ eliminates parallel inner-product shrinkage ($\cos^2\theta \approx 1{-}\delta_b$) while inflating logit variance along orthogonal non-attended queries $q_\perp \perp y_t$ by $(1{-}\delta_b)^{-2}$ in the isotropic Gaussian limit ($2.47\times$ at $b{=}1$, $1.28\times$ at $b{=}2$, $1.07\times$ at $b{=}3$, $1.02\times$ at $b{=}4$).
+  At $b{=}1$, where $q_t = \sqrt{2/\pi}\operatorname{sign}(y_t)$, the exact per-token norm-squared inflation is
+  \begin{equation}
+    \frac{1}{\cos^2\angle(q_t, y_t)} = \frac{D\,\|y_t\|_2^2}{\|y_t\|_1^2} \in [1,\, D],
+    \label{eq:onebit_bound}
+  \end{equation}
+  so even with Haar mixing, residual heavy tails or sparse coordinates can inflate individual 1-bit key norms by far more than the Gaussian expectation $\pi/2$ (up to $\sqrt{D}$). Consequently, 1-bit $s_t^\star$ vs.\ 1-bit OLS is architecture-dependent (improving \texttt{Llama-3.1-8B} and \texttt{LFM3}, but degrading \texttt{Qwen2.5-1.5B} and \texttt{Qwen3-4B} Top-1; Section~\ref{sec:res_abl}), whereas for $b \ge 2$ the multi-level dynamic range bounds $\cos^{-2}\theta_t$ tightly and $s_t^\star$ lowers KL $1.77\times$--$3.08\times$ on every model tested.
+  \item \emph{Cauchy--Schwarz optimality and 0-byte post-RoPE invariance:}
+  (a)~Prior to RoPE, under isotropic unit-variance channels ($\mathbb{E}[u_j^2] = 1$) and isotropic rotated quantization noise variance $\frac{\delta_b}{D}\sum_j w_j^2$, quantizing $z = w \odot u$ and restoring linearly $\hat{k}_c = (g_{k,c}/w_c)\hat{z}_c$ incurs expected squared logit error
+  \begin{equation}
+    \mathbb{E}\!\left[\langle q, \hat{k} - k\rangle^2\right]
+    = \frac{\delta_b}{D}\!\left(\sum_{j=1}^D w_j^2\right)\!\left(\sum_{c=1}^D \frac{g_{k,c}^2 \bar{g}_{q,c}^2}{w_c^2}\right)
+    \;\ge\; \frac{\delta_b}{D}\!\left(\sum_{c=1}^D |g_{k,c}\, \bar{g}_{q,c}|\right)^2,
+    \label{eq:cauchy_schwarz}
+  \end{equation}
+  with equality iff $w_c^\star \propto \sqrt{|g_{k,c}\,\bar{g}_{q,c}|}$.
+  (b)~On any 2D RoPE pair $(c, c')$ with angle $\theta$ ($\sin\theta \neq 0$), $\operatorname{diag}(d_c, d_{c'})$ commutes with $R(\theta)$ iff $d_c = d_{c'}$. For \emph{any} nonzero diagonal $d$ (including $[0.25,4.0]$-clamped and NoPE channels) and any orthogonal $Q \in O(D)$, $R_k = \operatorname{diag}(d^{-1})Q$ and $R_q = \operatorname{diag}(d)Q$ satisfy $\langle q R_q,\, k R_k\rangle = \langle q, k\rangle$ identically while minimizing post-RoPE rotated logit variance (under uniform RoPE phase) at $d_c^\star \propto \sqrt{\bar{g}_{k,c}/\bar{g}_{q,c}}$.
+  \item \emph{Cross-token value-coherence optimality (including noise covariance under deterministic $Q$):}
+  Under the asymptotic Gaussian Bussgang channel approximation (which finite-$D$ OLS tracks closely for $D \ge 128$), write $\widehat{\Delta v}_j^{\text{OLS}} = (1{-}\delta_b)\Delta v_j + \eta_j$ with $\mathbb{E}[\langle \Delta v_i, \eta_j\rangle]=0$, $\mathbb{E}\|\eta_j\|_2^2 = \delta_b(1{-}\delta_b)\mathbb{E}\|\Delta v_j\|_2^2$, and $\Delta o = \sum_j p_j \Delta v_j$. Retaining the full cross-token quantization-noise covariance $\sum_{i \neq j} p_i p_j \mathbb{E}[\langle \eta_i, \eta_j\rangle]$ (without assuming $\eta_i \perp \eta_j$ under deterministic frozen $Q \in O(D)$), rescaling Values by $c > 0$ yields exact residual attention-output MSE
+  \begin{equation}
+    \mathbb{E}\|c\,\widehat{\Delta o}^{\text{OLS}} - \Delta o\|_2^2
+    = \bigl(1 - c(1{-}\delta_b)\bigr)^2 \mathbb{E}\|\Delta o\|_2^2
+    + c^2 \left[\sum_j p_j^2 \mathbb{E}\|\eta_j\|_2^2 + \sum_{i \neq j} p_i p_j\,\mathbb{E}[\langle \eta_i, \eta_j\rangle]\right].
+    \label{eq:unbiased_v}
+  \end{equation}
+  Define the \textbf{signal coherence ratio} $\rho_V$ and the \textbf{quantization-noise coherence ratio} $\rho_\eta$:
+  \begin{align}
+    \rho_V &\;:=\; \frac{\mathbb{E}\|\Delta o\|_2^2}{\sum_j p_j^2 \mathbb{E}\|\Delta v_j\|_2^2}
+    \;=\; 1 + \frac{\sum_{i \neq j} p_i p_j\,\mathbb{E}[\langle \Delta v_i, \Delta v_j\rangle]}{\sum_j p_j^2 \mathbb{E}\|\Delta v_j\|_2^2}, \nonumber\\
+    \rho_\eta &\;:=\; \frac{\mathbb{E}\!\left\|\sum_j p_j \eta_j\right\|_2^2}{\sum_j p_j^2 \mathbb{E}\|\eta_j\|_2^2}
+    \;=\; 1 + \frac{\sum_{i \neq j} p_i p_j\,\mathbb{E}[\langle \eta_i, \eta_j\rangle]}{\sum_j p_j^2 \mathbb{E}\|\eta_j\|_2^2} \;\ge\; 0.
+    \label{eq:rho_v}
+  \end{align}
+  Differentiating Eq.~\eqref{eq:unbiased_v} with respect to $c$ gives the exact closed-form MSE-optimal scale (mechanically verified in \path{lean/ManifoldKV.lean})
+  \begin{equation}
+    c^\star \;=\; \frac{1}{1 - \delta_b + \delta_b (\rho_\eta / \rho_V)}.
+    \label{eq:c_star_v}
+  \end{equation}
+  Eq.~\eqref{eq:c_star_v} resolves deterministic frozen-$Q$ behavior across two regimes:
+  \begin{itemize}
+    \item \textbf{Identical tokens under deterministic $Q$, uncorrelated residuals, or peaked attention ($\rho_\eta = \rho_V$):} If all attended tokens are identical ($\Delta v_i \equiv \Delta v$), deterministic $Q$ maps them to identical residuals ($\eta_i \equiv \eta$), forcing $\rho_\eta = \rho_V$ and $\mathbf{c^\star = 1}$ identically. Likewise, whenever 64-token DC decorrelates residuals ($\rho_V \approx 1, \rho_\eta \approx 1$) or attention is peaked ($\sum_j p_j^2 \to 1$), $\mathbf{c^\star = 1}$ (\textbf{pure OLS}, $\mathrm{MSE} = \delta_b\mathbb{E}\|\Delta o\|_2^2$), and applying $c = (1{-}\delta_b)^{-1}$ inflates Value MSE by $(1{-}\delta_b)^{-1}$ ($\mathbf{+13.3\%}$ at $b{=}2$).
+    \item \textbf{Distinct tokens sharing a low-rank cross-block drift ($\rho_V > \rho_\eta$):} When diffuse attention aggregates \emph{distinct} tokens ($\Delta v_i \neq \Delta v_j$) that share a low-rank positive drift not removed by local 64-token DC while differing in orthogonal high-frequency components, the nonlinear quantizer $\mathcal{Q}_b$ decorrelates $\eta_i, \eta_j$ faster than $\Delta v_i, \Delta v_j$, giving $\rho_\eta < \rho_V$ and $c^\star > 1$.
+  \end{itemize}
+  Furthermore, negating per-token signs $\xi_i \mapsto -\xi_i$ cancels identically for every odd-symmetric quantizer ($\eta_i(-\xi_i) = +\eta_i(\xi_i)$), and per-token rotations break Eq.~\eqref{eq:had_decode}'s single-$Q^\top$ decode. We deploy a single frozen Haar $Q \in O(D)$ with Key-$s_t^\star$ and Value-OLS (which matches the $\rho_\eta \approx \rho_V$ optimum on dense Transformers, while Table~\ref{tab:theory_abl} shows \emph{both} sparse-global hybrid architectures---\texttt{LFM3-1.7B} and \texttt{Qwen3.5-4B}---lie in the $\rho_V > \rho_\eta$ regime where Value-$s_t^\star$ lowers KL by $-11.6\%$ to $-15.4\%$).
+\end{enumerate}
+\end{proposition}
+
+\begin{proposition}[Expected Sign-Bit Gated DC Dominance, Half-Space Cross-Term, and QJL Variance Ratio]
+\label{prop:dc}
+Let $X = \{x_t\}_{t=1}^B \subset \mathbb{R}^D$ be a KV sub-block with FP16 rotated mean $\tilde{\mu}_b$ and DC energy fraction $\rho_{\text{DC}} = \|\tilde{\mu}_b\|_2^2 / E_{\text{tot}} \in [0, 1)$.
+\begin{enumerate}
+  \item \emph{0-byte sign-bit DC gating (in expected isotropic distortion):}
+  Encoding $g_t = \mathbf{1}[\|\tilde{x}_t - \tilde{\mu}_b\|_2^2 < \|\tilde{x}_t\|_2^2]$ in bit~15 of positive $\mathrm{FP16}$ $\hat{s}_t$ (0 extra bytes) minimizes the residual norm squared pointwise: $\|y_t\|_2^2 = \|\tilde{x}_t - g_t\tilde{\mu}_b\|_2^2 = \min(\|\tilde{x}_t-\tilde{\mu}_b\|_2^2, \|\tilde{x}_t\|_2^2)$. Under an isotropic distortion model with relative MSE factor $\kappa_b$ ($\kappa_b = \delta_b$ for Value OLS; $\kappa_b = \mathbb{E}[\tan^2\angle(q_t,y_t)] \ge \frac{\delta_b}{1-\delta_b}$ for Key $s_t^\star$ by Jensen's inequality), the \emph{expected} quantization MSE satisfies
+  \begin{equation}
+    \mathbb{E}\|\tilde{x}_t - \widehat{\tilde{x}}_t^{\text{gated}}\|_2^2
+    = \kappa_b \min\!\left(\|\tilde{x}_t - \tilde{\mu}_b\|_2^2,\; \|\tilde{x}_t\|_2^2\right)
+    \;\le\; \min\!\left(\mathbb{E}[\mathrm{MSE}_{\text{DC}}(t)],\; \mathbb{E}[\mathrm{MSE}_{\text{no-DC}}(t)]\right).
+    \label{eq:dc_gain}
+  \end{equation}
+  (Under a single deterministic frozen $Q \in O(D)$, Eq.~\eqref{eq:dc_gain} holds in expectation over isotropic residuals rather than pointwise for every realization.) Moreover, reconstructing $\widehat{\tilde{x}}_t = \hat{y}_t + g_t\tilde{\mu}_b$ yields total squared error $\|\hat{y}_t - y_t\|_2^2$, while the cross-term $g_t\langle \tilde{\mu}_b, \hat{y}_t - y_t\rangle$ in $\|\widehat{\tilde{x}}_t\|_2^2 - \|\tilde{x}_t\|_2^2$ is conditioned on the half-space $g_t{=}1 \iff \langle y_t, \tilde{\mu}_b\rangle > -\frac{1}{2}\|\tilde{\mu}_b\|_2^2$. Decomposing $\tilde{\mu}_b = \alpha_t y_t + \tilde{\mu}_{b,\perp}$ with $\tilde{\mu}_{b,\perp} \perp y_t$, error orthogonality $(\hat{y}_t^\star - y_t) \perp y_t$ eliminates the parallel $y_t$-component identically; the orthogonal component $\langle \tilde{\mu}_{b,\perp}, \hat{y}_t^\star - y_t\rangle$ has zero expectation under rotational symmetry in $y_t^\perp$ (for Haar-random $Q$), and under frozen $Q$ its residual effect is verified empirically in Table~\ref{tab:theory_abl}.
+  \item \emph{0-bit projection Keys vs.\ 1-bit QJL variance (matched geometry):}
+  On an identical centered, Haar-rotated, and CS-preconditioned residual of energy $E_r = (1{-}\rho_{\text{DC}})E$, \texttt{TurboQuant-Prod} spends $(b{-}1)$ bits on MSE quantization and $1$ bit on a Gaussian QJL sketch, incurring inner-product variance in $[\frac{\pi/2 - 1}{D}\|q\|_2^2 \delta_{b-1} E_r,\; \frac{\pi}{2D}\|q\|_2^2 \delta_{b-1} E_r]$. Keeping all $b$ bits in Lloyd--Max with 0-bit projection scaling yields orthogonal variance $\kappa_b \frac{\|q\|_2^2 E_r}{D}$ (at finite $D{=}128$, unit-RMS normalization gives $\kappa_b^{(128)} = 0.1306/0.0348/0.00926$ for $b{=}2,3,4$), giving the QJL variance penalty ratio
+  \begin{equation}
+    \frac{\mathrm{Var}_{\text{QJL}}}{\mathrm{Var}_{\text{proj}}} \;\ge\; \frac{0.571\,\delta_{b-1}}{\kappa_b} \in [1.56,\, 2.06]
+    \quad \text{(orthogonal case: } \tfrac{\pi}{2}\tfrac{\delta_{b-1}}{\kappa_b} \in [4.29,\, 5.66]\text{; } D{=}128\text{: } [4.37,\, 5.86]\text{)}
+    \label{eq:qjl_ratio}
+  \end{equation}
+  for $b \in \{2,3,4\}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proposition}[Sink-Isolation Block Distortion and Single-Matrix Haar Decode]
+\label{prop:sink_had}
+\begin{enumerate}
+  \item \emph{Block-0 sink distortion:} If position~0 carries a massive activation $\|x_0\|_2 = \gamma\sqrt{D}$ ($\gamma \gg \|\mu_0^{\text{clean}}\|_2/\sqrt{D}$)~\cite{sun2024massive}, including $x_0$ in block-0's mean inflates remaining tokens' residual variance by $\approx \gamma^2 D/B^2$ while quantizing $x_0$ directly adds $\mathcal{O}(\kappa_b \gamma^2 D/B)$ to block-0 MSE. Storing positions $0$--$3$ in exact BF16 and masking them from block-0 statistics eliminates both at fixed cost $16D\,$B/head/sequence.
+  \item \emph{Single-matrix orthogonal value accumulation:}
+  Because the frozen Haar matrix $Q \in O(D)$ is shared across all tokens, for sign-bit gated quantized values $\hat{v}_j = (\hat{y}_j^V + g_j^V \tilde{\mu}_b^V) Q^\top$ (with FP16 rotated DC mean $\tilde{\mu}_b^V$ stored in the vLLM planar cache),
+  \begin{equation}
+    \sum_{b=0}^{M-1} \sum_{j \in \mathcal{I}_b} p_j \hat{v}_j
+    \;=\; \left(\sum_{b=0}^{M-1} \left[\sum_{j \in \mathcal{I}_b} p_j \hat{y}_j^V + \Bigl(\sum_{j \in \mathcal{I}_b} p_j g_j^V\Bigr)\tilde{\mu}_b^V\right]\right) Q^\top,
+    \label{eq:had_decode}
+  \end{equation}
+  reducing per-decode-step value unrotation from $\mathcal{O}(T D^2)$ to a single $\mathcal{O}(D^2)$ transform per sequence. Combined with fused post-RoPE $R_k, R_q$ (Eq.~\eqref{eq:fused_rk_rq}), keys require \textbf{zero per-token unrotation} during decode.
+\end{enumerate}
+\end{proposition}
+
+\section{Experimental Setup}
+\label{sec:setup}
+
+\paragraph{Six-model bit-exact wire-format offline benchmark (4 dense incl.\ two 8B + 2 hybrids).}
+All offline rate--distortion evaluations run the \textbf{exact bit-exact vLLM wire format} ($B{=}64$ sub-blocks, $\text{LAG}{=}64$ exact BF16 tail, exact sinks $0$--$3$, $[0.25,4.0]$-clamped post-RoPE CS, frozen Haar $Q \in O(D)$, FP16 rotated DC $\tilde{\mu}_b$, 0-byte sign-bit gate $g_t$, Key-$s_t^\star$ / Value-OLS scaling) in native BF16 across \textbf{six architectures} and $n{=}30$ held-out 8K-token documents per model ($180$ documents total, 5 per domain across \texttt{prose}, \texttt{encyclopedia}, \texttt{papers}, \texttt{legal}, \texttt{source\_code}, and \texttt{chat}):
+(1)~\path{Meta-Llama-3.1-8B-Instruct}~\cite{grattafiori2024llama3} ($32$ \textbf{100\% dense} non-QK-norm layers, $H_{\text{kv}}{=}8, D{=}128$);
+(2)~\path{Qwen/Qwen3-8B}~\cite{yang2025qwen3} ($36$ \textbf{100\% dense} QK-norm layers, $H_{\text{kv}}{=}8, D{=}128$);
+(3)~\path{Qwen/Qwen3-4B-Instruct-2507}~\cite{yang2025qwen3} ($36$ \textbf{100\% dense} QK-norm layers, $H_{\text{kv}}{=}8, D{=}128$);
+(4)~\path{Qwen/Qwen2.5-1.5B-Instruct} ($28$ \textbf{100\% dense} non-QK-norm layers with extreme static \texttt{k\_proj.bias}, $H_{\text{kv}}{=}2, D{=}128$);
+(5)~\path{LiquidAI/LFM3-1.7B-Base}~\cite{liquid2026lfm3} (hybrid ShortConv + SWA + $6$ QK-norm global layers, $H_{\text{kv}}{=}4, D{=}128$, partial RoPE $0.5$); and
+(6)~\path{Qwen/Qwen3.5-4B}~\cite{qwen2026qwen35} (hybrid $24$ Gated-DeltaNet + $8$ QK-norm global layers, $H_{\text{kv}}{=}4, D{=}256$, partial RoPE $0.25$).
+
+\paragraph{Metrics, zero-handicap baselines, and symmetric statistical rigor.}
+We score the final $2{,}048$ tokens of each 8K document against the identical streaming SDPA BF16 reference using \textbf{full-vocabulary forward KL} $\mathrm{KL}(p_{\text{stock}} \| p_{\text{quant}})$, median KL, $\Delta\mathrm{CE}$, and bounded \textbf{Top-1 token agreement (\%)}.
+Every offline baseline shares identical streaming semantics ($B{=}64$, $\text{LAG}{=}64$, exact sinks $0$--$3$) with \textbf{zero handicaps}:
+(1)~fair CS-preconditioned \texttt{TurboQuant-MSE+CS}~\cite{zandieh2026turboquant} (with Key-Bussgang norm correction \texttt{\_nc});
+(2)~equal-byte zero-handicap \texttt{TQ+DC+CS+\_nc} (dense Haar + FP16 block DC + CS + Key-Bussgang $s_{\text{OLS}}/(1{-}\delta_2)$ + Value OLS);
+(3)~fair centered+CS \texttt{TurboQuant-Prod}~\cite{zandieh2025qjl,zandieh2026turboquant};
+(4)~\texttt{KIVI} ($G_K{=}G_V{=}64$)~\cite{liu2024kivi};
+(5)~\texttt{KVQuant-no-Fisher} (non-uniform Lloyd--Max + $1\%$ exact FP16 sparse outliers)~\cite{hooper2024kvquant};
+(6)~\texttt{Kitty}~\cite{su2025kitty} (dynamic top-12.5\% high-range key channels boosted to 4 bits with $+CS$, $\sim 2.25$ eff.\ bits, $+16\%$ extra KV bytes vs.\ \mkv{});
+(7)~\texttt{PolarQuant+DC+CS}~\cite{han2025polarquant} (exact analytical level-$\ell$ Lloyd--Max polar angle codebooks for $p_\ell(\theta) \propto (\sin\theta\cos\theta)^{2^{\ell-1}-1}$ + FP16 block DC + CS);
+(8)~verbatim \texttt{cat538/SKVQ}~\cite{duanmu2024skvq} with CS (\texttt{SKVQ+CS}: running both official cross-head K-Means channel-similarity reordering + optimal clipping and official \texttt{KIVI\_mode=True} pre-RoPE per-channel clipped Keys + K-Means clipped Values, reporting the stronger lower-KL mode per model, which is \texttt{KIVI\_mode=True} on 6/6 models);
+plus hardware formats OCP \texttt{MXFP4} ($3.76\times$), Blackwell \texttt{NVFP4} ($3.56\times$), and per-token-scaled \texttt{FP8 E4M3} ($1.97\times$). To confirm that \texttt{Qwen2.5-1.5B}'s bias collapse is not a mixed-precision tail artifact, we additionally verify uniform $\text{LAG}{=}0, \text{NSINK}{=}0$ \texttt{FP8}, \texttt{MXFP4}, and \texttt{NVFP4}.
+For hypothesis testing, we report 95\% bootstrap CIs in Figures~\ref{fig:pareto}--\ref{fig:ablations}, exact two-sided paired Wilcoxon tests with pre-specified 8-baseline Holm--Bonferroni $p_{\text{Holm},8}$ in Table~\ref{tab:v2_summary}, strictly \textbf{symmetric} exact two-sided McNemar $p_{\text{raw}}$ and Holm-corrected $p_{\text{Holm}}$ alongside paired 95\% CIs for \emph{both} \texttt{vs.\ auto} and \texttt{vs.\ competitors} on \texttt{MATH-500} (omitting underpowered $\pm 2.0\%$ TOST at $n{=}500$ where paired $\mathrm{SE} \approx 1.0\%$--$2.2\%$), and formal two-sided TOST ($\Delta = \pm 2.0$\,pts) strictly on well-powered 8-task \texttt{LongBench} ($n{=}800$, paired $\mathrm{SE} \approx 0.28$--$0.86$\,pts).
+
+\section{Experimental Results}
+\label{sec:results}
+
+\subsection{Six-Model Zero-Handicap Wire-Format Rate--Distortion Evaluation}
+\label{sec:res_v2}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figs/fig2_v2_pareto.pdf}
+  \caption{\textbf{Bit-exact vLLM wire-format rate--distortion comparison across all six native-BF16 models ($n{=}30$ 8K-token docs/model, 180 docs total, 95\% bootstrap CIs, $B{=}64$, $\text{LAG}{=}64$).} All 8 baselines are zero-handicap (including unbiased \texttt{TQ+DC+CS+\_nc}, \texttt{Kitty} MLSys'26, exact level-$\ell$ Lloyd--Max \texttt{PolarQuant+DC+CS}, and verbatim \texttt{cat538/SKVQ+CS}). Bit-exact \mkv{} (\texttt{2b} deployed; \texttt{3b} offline-only; \texttt{4b/5b} deployed) wins $46/48$ mean-KL comparisons ($45/48$ Holm-significant) and beats \texttt{MXFP4}/\texttt{NVFP4} on $180/180$ docs at 4 bits.}
+  \label{fig:pareto}
+\end{figure}
+
+Table~\ref{tab:v2_summary} and Figure~\ref{fig:pareto} report the complete 6-model, 180-document zero-handicap evaluation:
+\begin{itemize}
+  \item \textbf{46/48 mean-KL wins ($45/48$ Holm-significant) across 8 zero-handicap baselines:} Bit-exact 2-bit \mkv{} ($76\,$B $= 6.74\times$ at $D{=}128$; $148\,$B $= 6.92\times$ at $D{=}256$) beats all six standard 2-bit peers (\texttt{TQ-MSE+CS}, \texttt{TQ-Prod}, \texttt{KIVI}, \texttt{KVQuant}, exact level-$\ell$ \texttt{PolarQuant+DC+CS}, and verbatim \texttt{cat538/SKVQ+CS}) on \textbf{36/36} model--baseline pairs ($p_{\text{Holm},8} \le 1.7{\times}10^{-3}$). Restoring exact level-$\ell$ Lloyd--Max codebooks + FP16 DC improves \texttt{PolarQuant} by $6.8\times$--$111\times$ ($0.046$--$0.082$), and verbatim \texttt{cat538/SKVQ} (\texttt{KIVI\_mode=True} pre-RoPE per-channel clipped Keys + K-Means clipped Values + CS, dominating its cross-head K-Means mode on 6/6 models) strengthens \texttt{SKVQ+CS} to $0.0247$--$0.0456$---making it the strongest non-rotated 2-bit peer; \mkv{} \texttt{2b} still beats both decisively on every model ($1.62\times$--$3.66\times$ vs.\ \texttt{Polar+DC}; $1.14\times$--$1.96\times$ vs.\ \texttt{SKVQ+CS}, all $p_{\text{Holm},8} \le 5.7{\times}10^{-4}$).
+  \item \textbf{Equal-byte unbiased \texttt{TQ+DC+CS+\_nc} and \texttt{Kitty} (MLSys'26):} Restoring Key-Bussgang (\texttt{\_nc}) to equal-byte \texttt{TQ+DC+CS} eliminates its OLS shrinkage handicap, cutting its KL sharply on every model (e.g., $0.04389 \to 0.01490$ on \texttt{LFM3}). Even against this zero-handicap equal-byte baseline, \mkv{} \texttt{2b} achieves lower mean KL on \textbf{6/6 models} and Holm-significant wins on \textbf{5/6} ($p_{\text{Holm},8} \le 0.028$, cutting KL by $-29.3\%$ on \texttt{Qwen3-4B} and $-27.5\%$ on \texttt{Qwen3-8B} via the 0-byte sign-bit gate $g_t$, while tying statistically on \texttt{Qwen3.5-4B}, $p_{\text{Holm},8}{=}1.0$). Against dynamic mixed-precision \texttt{Kitty}~\cite{su2025kitty} (12.5\% of key channels boosted to 4 bits at $+16\%$ higher KV bytes, $5.82\times$ vs.\ $6.74\times$), \mkv{} \texttt{2b} wins decisively at \emph{fewer bytes} on \textbf{4/6 models} (\texttt{Llama-3.1-8B} $-22.1\%$, \texttt{LFM3} $-36.6\%$, \texttt{Qwen2.5-1.5B} $-32.2\%$, \texttt{Qwen3.5-4B} $-28.3\%$, all $p_{\text{Holm},8}{=}1.5{\times}10^{-8}$). Candidly, on QK-norm \texttt{Qwen3-4B} ($0.02203$ vs.\ $0.02754$, $-20.0\%$) and \texttt{Qwen3-8B} ($0.02189$ vs.\ $0.02413$, $-9.3\%$), \texttt{Kitty} achieves lower raw KL than uniform 2-bit \mkv{} by spending $+16\%$ more memory; because 3-bit \mkv{} ($4.74\times$) uses more bytes than \texttt{Kitty} and is offline-only (not deployed in vLLM), no single realizable \mkv{} configuration dominates \texttt{Kitty} in both compression and KL simultaneously on \texttt{Qwen3-4B/8B}.
+  \item \textbf{QKV-bias collapse verified at uniform $\text{LAG}{=}0$ and 3b--5b vs.\ FP4/FP8:} On non-QK-norm \texttt{Qwen2.5-1.5B}, Layer~0's static \texttt{k\_proj.bias} ($\max = 316.0$) collapses all uncentered quantizers both with $\text{LAG}{=}64$ and under uniform $\text{LAG}{=}0, \text{NSINK}{=}0$ (\texttt{FP8} $3.68$, \texttt{MXFP4} $8.22$, \texttt{NVFP4} $7.03$, Figure~\ref{fig:ablations}(b)); FP16 rotated DC rescues \mkv{} to $0.02911$/$0.00232$/$0.00126$ at 2b/4b/5b. Offline \mkv{} \texttt{3b} ($4.74\times$) beats 4.25-bit \texttt{MXFP4} ($3.76\times$) on 5/6 models, deployed \mkv{} \texttt{4b} ($3.66\times$) beats \texttt{MXFP4} and \texttt{NVFP4} on \textbf{180/180 documents} ($p{=}1.9{\times}10^{-9}$/model), and deployed \mkv{} \texttt{5b} ($2.98\times$) beats per-token-scaled \texttt{FP8} ($1.97\times$) on \textbf{5/6 models}.
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Six-model bit-exact wire-format rate--distortion results against 8 zero-handicap baselines ($n{=}30$ 8K docs/model, 180 docs total, native BF16, $B{=}64$, $\text{LAG}{=}64$, sinks $0$--$3$).} \texttt{TQ+DC+\_nc} restores Key-Bussgang norm correction; \texttt{Polar+DC} uses exact level-$\ell$ Lloyd--Max + FP16 DC + CS; \texttt{SKVQ+CS} runs verbatim \texttt{cat538/SKVQ} (reporting the stronger \texttt{KIVI\_mode=True} pre-RoPE per-channel K + K-Means V + CS mode); \texttt{Kitty} boosts top-12.5\% key channels to 4b ($+16\%$ bytes). \mkv{} \texttt{2b} wins $46/48$ mean-KL comparisons ($45/48$ Holm-significant); \texttt{4b} beats \texttt{MXFP4}/\texttt{NVFP4} on $180/180$ docs. (\texttt{3b} is offline-only; \texttt{2b/4b/5b} are deployed in vLLM.)}
+\label{tab:v2_summary}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}l|cccccccc|ccc|ccc|cc@{}}
+\toprule
+& \multicolumn{8}{c|}{\textbf{Zero-Handicap 2-Bit Baselines (Mean KL, $B{=}64$)}} & \multicolumn{3}{c|}{\textbf{Bit-Exact \mkv{} (KL)}} & \multicolumn{3}{c|}{\textbf{4-Bit (Mean KL)}} & \multicolumn{2}{c}{\textbf{5b vs.\ FP8}} \\
+\textbf{Model ($n{=}30$ each)} & \texttt{TQ+CS} & \texttt{TQ+DC+\_nc} & \texttt{KIVI} & \texttt{KVQ} & \texttt{Kitty$^\ddagger$} & \texttt{TQP} & \texttt{Polar+DC} & \texttt{SKVQ+CS} & \textbf{2b} & \textbf{3b$^\S$} & \textbf{Top1$_{2/4}$} & \texttt{MXFP4} & \texttt{NVFP4} & \textbf{4b} & \texttt{FP8} & \textbf{5b} \\
+\midrule
+\texttt{Llama-3.1-8B} (dense) & $.04748$ & $.01575$ & $.03336$ & $.01766$ & $.01948$ & $.1344$ & $.04576$ & $.02466$ & $\mathbf{.01517}$ & $.00386$ & $95.2/98.3\%$ & $.01257$ & $.00551$ & $\mathbf{.00145}$ & $.00098$ & $\mathbf{.00084}$ \\
+\texttt{Qwen3-8B} (dense, QKN) & $.11563$ & $.03330$ & $.05194$ & $.03565$ & $\mathbf{.02189}$ & $.2282$ & $.06279$ & $.02988$ & $.02413$ & $.00530$ & $94.3/98.3\%$ & $.01963$ & $.00619$ & $\mathbf{.00186}$ & $.00114$ & $\mathbf{.00101}$ \\
+\texttt{Qwen3-4B} (dense, QKN) & $.15133$ & $.03895$ & $.05540$ & $.03326$ & $\mathbf{.02203}$ & $.3521$ & $.08165$ & $.03295$ & $.02754$ & $.00560$ & $93.7/98.2\%$ & $.02090$ & $.00678$ & $\mathbf{.00201}$ & $.00105$ & $\mathbf{.00104}$ \\
+\texttt{Qwen2.5-1.5B} (dense) & $4.631^*$ & $.02949$ & $.08504$ & $.03395$ & $.04294$ & $1.210$ & $.06808$ & $.04344$ & $\mathbf{.02911}$ & $.00657$ & $92.9/97.8\%$ & $5.976^*$ & $7.898^*$ & $\mathbf{.00232}$ & $4.608^*$ & $\mathbf{.00126}$ \\
+\midrule
+\texttt{LFM3-1.7B} (hyb, QKN) & $.02837$ & $.01490$ & $.03882$ & $.01756$ & $.02224$ & $.0523$ & $.05154$ & $.02768$ & $\mathbf{.01409}$ & $.00367$ & $94.8/98.2\%$ & $.00629$ & $.00329$ & $\mathbf{.00136}$ & $.00084$ & $\mathbf{.00082}$ \\
+\texttt{Qwen3.5-4B} (hyb, 256) & $.06511$ & $.04106$ & $.06809$ & $.06439$ & $.05586$ & $.0898$ & $.07545$ & $.04555$ & $\mathbf{.04005}$ & $.01554$ & $95.0/98.3\%$ & $.01541$ & $.01001$ & $\mathbf{.00568}$ & $\mathbf{.00239}$ & $.00253$ \\
+\bottomrule
+\end{tabular}}
+\vspace{2pt}
+\par\noindent\begin{minipage}{\textwidth}\scriptsize
+$^*$On \texttt{Qwen2.5-1.5B}, Layer~0's static \texttt{k\_proj.bias} ($\max{=}316$) collapses uncentered quantizers (\texttt{LAG}{=}0: \texttt{FP8} $3.68$, \texttt{MXFP4} $8.22$, \texttt{NVFP4} $7.03$). $^\ddagger$\texttt{Kitty} uses $\sim 2.25$ eff.\ bits ($5.82\times$ vs.\ \mkv{} \texttt{2b}'s $6.74\times$ @ $D{=}128$): \mkv{} \texttt{2b} beats \texttt{Kitty} at fewer bytes on 4/6 models ($p_{\text{H8}}{=}1.5{\times}10^{-8}$), whereas \texttt{Kitty} wins raw KL by $9.3\%$--$20.0\%$ on \texttt{Qwen3-4B/8B} at $+16\%$ memory. $^\S$3-bit \mkv{} is offline-only (vLLM deploys \texttt{2b}, \texttt{4b}, \texttt{5b}). On \texttt{Qwen3.5-4B} ($D{=}256$), median KLs are $.01285/.00334/.00134/.00079$ for \mkv{} \texttt{2b/3b/4b/5b} vs.\ \texttt{TQ+DC+\_nc} $.01325$, \texttt{SKVQ+CS} $.01599$, \texttt{Kitty} $.02961$, \texttt{KVQ} $.02195$, \texttt{KIVI} $.03869$, \texttt{FP8} $.00072$.
+\end{minipage}
+\end{table}
+
+\subsection{Bit-Exact Component Ablations, Bussgang Ladder, and Theoretical Verification}
+\label{sec:res_abl}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figs/fig3_v2_ablations_theory.pdf}
+  \caption{\textbf{Bit-exact $B{=}64$ wire-format ablations, Bussgang ladder, and zero-handicap 8B baselines ($n{=}30$ docs/model, 95\% bootstrap CIs):} (a)~full scaling and gate ladder (\texttt{K+V OLS} $\to$ \texttt{TQ+DC+\_nc} $\to$ \texttt{Key-Bussgang+$g_t$} $\to$ \texttt{MKV 2b}), isolating the $-30.1\%$ KL drop from 0-byte $g_t$ on \texttt{Qwen3-4B}; (b)~on QKV-biased \texttt{Qwen2.5-1.5B}, uniform $\text{LAG}{=}0$ \texttt{FP8}/\texttt{MXFP4}/\texttt{NVFP4} collapse while FP16 rotated DC cuts 2-bit KL $\mathbf{9.10\times}$ vs.\ FP8 DC; (c)~1-bit $s_t^\star$ vs.\ OLS architecture split per Eq.~\eqref{eq:onebit_bound} vs.\ universal $2$--$5$ bit gains; (d)~all 8 zero-handicap 2-bit baselines on dense 8B \texttt{Llama-3.1-8B} and \texttt{Qwen3-8B}.}
+  \label{fig:ablations}
+\end{figure}
+
+Table~\ref{tab:theory_abl} and Figure~\ref{fig:ablations} isolate each component directly on the \textbf{bit-exact $B{=}64$ wire format} across \textbf{five distinct architectures} (including both hybrid models, \texttt{LFM3-1.7B} and $D{=}256$ \texttt{Qwen3.5-4B}), alongside the complete \texttt{OLS} $\to$ \texttt{Key-Bussgang (\_nc)} $\to$ \texttt{exact $s_t^\star$} scaling ladder across $2$--$5$ bits:
+\begin{enumerate}
+  \item \textbf{0-byte sign-bit gate $g_t$ is the dominant gain over equal-byte \texttt{TQ+DC+CS+\_nc}:} Comparing \texttt{TQ+DC+CS+\_nc} ($g_t \equiv 1$) vs.\ \texttt{Key-Bussgang+$g_t$} isolates the primary source of \mkv{}'s advantage on QK-norm models: enabling the 0-byte gate $g_t$ cuts 2-bit KL by $\mathbf{-30.1\%}$ on \texttt{Qwen3-4B} ($0.03895 \to 0.02722$, $29/30$) and $\mathbf{-25.8\%}$ on \texttt{Qwen3-8B} ($0.03330 \to 0.02471$, $30/30$)---matching the $-28.4\%$ drop under exact $s_t^\star$ ($0.03847 \to 0.02754$, $p{=}1.9{\times}10^{-8}$). Without $g_t$, rare outlier keys diverging from the 64-token block mean are amplified by $(1{-}\delta_2)^{-1}$ when forced through DC subtraction. On \texttt{Qwen2.5-1.5B}, where Layer~0's static \texttt{k\_proj.bias} ($\max{=}316$) is shared by virtually every token ($g_t{=}1$ almost everywhere), $g_t$ incurs $0.00\%$ cost ($0.02911$ vs.\ $0.02911$) while providing $+2.7\%$--$+3.3\%$ gains on \texttt{Llama-3.1-8B}, \texttt{LFM3}, and \texttt{Qwen3.5-4B}.
+  \item \textbf{Exact $s_t^\star$ vs.\ Key-Bussgang ($s_{\text{OLS}}/(1{-}\delta_b)$) across $2$--$5$ bits (honest magnitude):} Once FP16 DC, CS, and $g_t$ are active, replacing constant-$\delta_2$ Key-Bussgang with exact finite-$D$ $s_t^\star$ is a modest refinement at 2 bits---changing KL by $-0.4\%$ to $-2.8\%$ on 5/6 models (\texttt{LFM3} $0.01409$ vs.\ $0.01450$, $p{=}1.1{\times}10^{-4}$; \texttt{Llama-3.1-8B} $0.01517$ vs.\ $0.01544$, $p{=}0.020$; \texttt{Qwen3-8B} $0.02413$ vs.\ $0.02471$, $21/30$; \texttt{Qwen2.5-1.5B} $0.02911$ vs.\ $0.02922$; \texttt{Qwen3.5-4B} $0.04005$ vs.\ $0.04084$, $p{=}1.0$) while slightly trailing Bussgang on \texttt{Qwen3-4B} ($0.02754$ vs.\ $0.02722$, $p{=}0.69$). Across $3$--$5$ bits, the two converge as $\delta_b \to 0$ on near-Gaussian \texttt{Llama-3.1-8B} (\texttt{3b}: $.00386$ vs.\ $.00391$, $p{=}0.24$; \texttt{4b}: $.00145$ vs.\ $.00144$, $p{=}0.28$; \texttt{5b}: $.000837$ vs.\ $.000836$, $p{=}0.36$), whereas on heavy-tailed QK-norm \texttt{Qwen3-4B}, per-token $s_t^\star$ cuts KL by $\mathbf{-22.1\%}$ at 3 bits ($.00560$ vs.\ $.00719$, $27/30$, $p{=}8.0{\times}10^{-8}$) and $-3.3\%$ at 4 bits ($.00201$ vs.\ $.00208$, $p{=}0.027$; \texttt{5b} $.00104$ vs.\ $.00109$, $p{=}0.16$) because per-token residuals deviate from the Gaussian distortion constant $\delta_b$ baked into Bussgang (even though both methods compile the Gaussian Lloyd--Max centroids $\mathcal{Q}_b$).
+  \item \textbf{FP16 rotated DC, frozen Haar $Q$, and Value coherence (Eq.~\eqref{eq:c_star_v}) across both hybrids:} Upgrading $\tilde{\mu}_b$ from FP8 to FP16 cuts \texttt{Qwen2.5-1.5B} KL by $\mathbf{9.10\times}$ ($0.26484 \to 0.02911$, $30/30$, $p{=}1.9{\times}10^{-9}$). Frozen Haar $Q \in O(D)$ beats Sylvester Hadamard across all three dense models ($1.06\times$--$1.19\times$, $p \le 1.0{\times}10^{-3}$; slight tie on $D{=}256$ \texttt{Qwen3.5-4B}, $.04005$ vs.\ $.03877$). On Values, V-OLS beats or matches V-$s_t^\star$ across dense Transformers (\texttt{Llama-3.1-8B} $.01517$ vs.\ $.01561$, $p{=}0.013$; \texttt{Qwen2.5-1.5B} $.02911$ vs.\ $.02972$; \texttt{Qwen3-4B} $.02754$ vs.\ $.02756$) where 64-token DC leaves $\rho_\eta \approx \rho_V$. Conversely, on \textbf{both sparse-global hybrid architectures}, Value-$s_t^\star$ beats Value-OLS decisively---\texttt{LFM3-1.7B} $\mathbf{-11.6\%}$ ($.01246$ vs.\ $.01409$, $29/30$) and \texttt{Qwen3.5-4B} $\mathbf{-15.4\%}$ ($.03388$ vs.\ $.04005$, $26/30$)---directly confirming Eq.~\eqref{eq:c_star_v}'s $\rho_V > \rho_\eta$ regime! At $b{=}1$, Eq.~\eqref{eq:onebit_bound} explains the split between \texttt{Llama-3.1-8B}/\texttt{LFM3}/\texttt{Qwen3.5-4B} (improved by $s_t^\star$) and \texttt{Qwen2.5}/\texttt{Qwen3-4B} (degraded Top-1), motivating $b \in \{2..5\}$.
+\end{enumerate}
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Bit-exact $B{=}64$ wire-format component ablations across five architectures (three dense + both hybrids, $n{=}30$ 8K docs/model, native BF16).} Every row modifies one component relative to deployed 2-bit \mkv{} (FP16 DC, frozen Haar $Q$, $g_t$ gate, Key-$s_t^\star$ + Value-OLS). Both sparse-global hybrids (\texttt{LFM3}, \texttt{Qwen3.5-4B}) benefit from Value-$s_t^\star$ ($\rho_V > \rho_\eta$, Eq.~\eqref{eq:c_star_v}), while dense Transformers favor Value-OLS ($\rho_\eta \approx \rho_V$).}
+\label{tab:theory_abl}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}l|cc|cc|cc|cc|cc@{}}
+\toprule
+& \multicolumn{2}{c|}{\textbf{Llama-3.1-8B (dense)}} & \multicolumn{2}{c|}{\textbf{Qwen3-4B (QKN)}} & \multicolumn{2}{c|}{\textbf{Qwen2.5-1.5B}} & \multicolumn{2}{c|}{\textbf{LFM3-1.7B (hyb)}} & \multicolumn{2}{c}{\textbf{Qwen3.5-4B (hyb 256)}} \\
+\textbf{Bit-Exact $B{=}64$ Configuration} & \textbf{Mean KL} & \textbf{Top-1} & \textbf{Mean KL} & \textbf{Top-1} & \textbf{Mean KL} & \textbf{Top-1} & \textbf{Mean KL} & \textbf{Top-1} & \textbf{Mean KL} & \textbf{Top-1} \\
+\midrule
+1-bit OLS / 1-bit $s_t^\star$ (Eq.~\eqref{eq:onebit_bound}) & $.3058/.1415$ & $81.8/85.5\%$ & $.3661/.3618$ & $81.0/76.9\%$ & $.2988/.3660$ & $81.2/75.5\%$ & $.3075/.0875$ & $80.2/88.1\%$ & $.2812/.1241$ & $83.4/89.0\%$ \\
+\midrule
+2-bit K+V OLS (biased Keys) & $.04009$ & $92.50\%$ & $.05244$ & $91.86\%$ & $.05142$ & $91.12\%$ & $.04338$ & $91.22\%$ & $.06738$ & $92.46\%$ \\
+2-bit \texttt{TQ+DC+CS+\_nc} (K-Buss., $g_t{\equiv}1$) & $.01575$ & $94.95\%$ & $.03895$ & $92.43\%$ & $.02949$ & $92.87\%$ & $.01490$ & $94.63\%$ & $.04106$ & $94.99\%$ \\
+2-bit Key-Bussgang + $g_t$ gate & $.01544$ & $95.07\%$ & $\mathbf{.02722}$ & $93.67\%$ & $.02922$ & $\mathbf{92.95\%}$ & $.01450$ & $94.77\%$ & $.04084$ & $95.03\%$ \\
+2-bit No DC Gate ($g_t \equiv 1$, Key $s_t^\star$) & $.01558$ & $95.11\%$ & $.03847$ & $92.42\%$ & $.02911$ & $93.00\%$ & $.01455$ & $94.70\%$ & $.04123$ & $94.99\%$ \\
+2-bit Sylvester Hadamard $Q$ & $.01637$ & $94.88\%$ & $.03265$ & $93.25\%$ & $.03095$ & $92.62\%$ & $.01429$ & $94.74\%$ & $.03877$ & $94.98\%$ \\
+2-bit FP8 Rotated DC (vs.\ FP16 DC) & $.01530$ & $\mathbf{95.20\%}$ & $.02718$ & $\mathbf{93.85\%}$ & $.26484$ & $81.94\%$ & $.01417$ & $94.82\%$ & $.04020$ & $95.04\%$ \\
+2-bit K+V $s_t^\star$ (Value proj., Eq.~\eqref{eq:c_star_v}) & $.01561$ & $95.09\%$ & $.02756$ & $93.58\%$ & $.02972$ & $92.82\%$ & $\mathbf{.01246}$ & $\mathbf{95.21\%}$ & $\mathbf{.03388}$ & $\mathbf{95.30\%}$ \\
+\textbf{2-bit Deployed \mkv{} (K-$s_t^\star$, V-OLS)} & $\mathbf{.01517}$ & $95.17\%$ & $.02754$ & $93.69\%$ & $\mathbf{.02911}$ & $92.92\%$ & $.01409$ & $94.79\%$ & $.04005$ & $95.03\%$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Three-Architecture Production vLLM Downstream Benchmarks and 32K--64K RULER}
+\label{sec:res_downstream}
+
+We evaluate end-to-end greedy decoding directly inside production vLLM across \textbf{three distinct dense architectures}:
+(1)~\texttt{Qwen/Qwen3-4B-Instruct-2507} on complete \textbf{MATH-500} ($n{=}500$, \texttt{max\_tokens}${=}2048$, SymPy/LaTeX grading), complete \textbf{8-task LongBench} ($n{=}800$, $100$ items/task up to $16\,$K, including fair \texttt{turboquant\_4bit\_nc+cs}), the \textbf{full 13-task official RULER 32K suite} ($n{=}260$/arm = $20$ each across all 8 NIAH variants \texttt{s1/s2/s3/mk1/mk2/mk3/mv/mq}, \texttt{vt}, \texttt{cwe}, \texttt{fwe}, \texttt{qa\_1}, and \texttt{qa\_2}), plus 32K/64K 6-category chat-templated RULER ($n{=}120$/suite, \texttt{max\_tokens}${=}128$, zero prompt truncation~\cite{hsieh2024ruler});
+(2)~dense 8B \texttt{Meta-Llama-3.1-8B-Instruct} on complete \textbf{MATH-500} ($n{=}500$) and \textbf{32K 6-category chat-templated RULER} ($n{=}120$); and
+(3)~non-QK-norm QKV-biased \texttt{Qwen/Qwen2.5-1.5B-Instruct} on complete \textbf{MATH-500} ($n{=}500$, including native vLLM \texttt{fp8}) and \textbf{32K 6-category chat-templated RULER} ($n{=}120$).
+
+Tables~\ref{tab:downstream} and~\ref{tab:ruler} summarize all downstream and long-context retrieval evaluations:
+\begin{itemize}
+  \item \textbf{Formal $\pm 2.0$-pt \texttt{LongBench} TOST equivalence at \texttt{4b/4b} and \texttt{5b/5b}:} On \texttt{Qwen3-4B} 8-task \texttt{LongBench} ($n{=}800$), \texttt{manifold\_5b5b} ($\mathbf{42.33}$, $+0.36$, 95\% CI $[-0.19, +0.92]$, $\mathbf{p_{\text{TOST}} = 4.9{\times}10^{-9}}$) and \texttt{manifold\_4b4b} ($\mathbf{42.26}$, $+0.29$, 95\% CI $[-0.37, +0.95]$, $\mathbf{p_{\text{TOST}} = 2.6{\times}10^{-7}}$) are formally TOST-equivalent to BF16 ($41.97$). By contrast, both stock \texttt{tq\_4bit\_nc} ($39.87$, $p_{\text{H8}}{=}0.010$) and fair CS-preconditioned \texttt{tq\_4bit\_nc+cs} ($39.36$, $-2.61$\,pts, $p_{\text{H8}}{=}0.0035$) significantly degrade vs.\ BF16 and fail TOST; \texttt{manifold\_4b4b} beats fair \texttt{tq\_4bit\_nc+cs} by $\mathbf{+2.90}$\,pts ($p{=}7.0{\times}10^{-5}$) at higher capacity. Even 2-bit \texttt{manifold\_2b2b} ($40.85$) outperforms 4-bit \texttt{tq\_4bit\_nc+cs} ($39.36$, $+1.48$\,pts) and \texttt{kivi\_2b2b} ($39.98$, $+0.87$\,pts) at $6.60\times$ capacity, while candidly trailing BF16 by $-1.12$\,pts ($p_{\text{TOST}}{=}0.116$).
+  \item \textbf{Three-architecture \texttt{MATH-500} ($n{=}500$ each; strictly symmetric Holm--Bonferroni $p_{\text{raw}}/p_{\text{Holm}}$ and paired 95\% CIs):}
+  On \texttt{Qwen3-4B}, \texttt{4b/4b} and \texttt{5b/5b} score $74.40\%$ ($-0.60$\,pts vs.\ B70 \texttt{auto} $75.00\%$, $p_{\text{raw}}{=}0.70/0.73$, $p_{\text{H9}}{=}1.0$; tying CUDA \texttt{auto} $74.40\%$ exactly), while \texttt{kivi\_2b2b} ($-5.20$\,pts, $p_{\text{H9}}{=}0.001$) and \texttt{tq\_3bit\_nc+cs} ($-5.40$\,pts, $p_{\text{H9}}{=}0.001$) degrade significantly vs.\ \texttt{auto}. \texttt{manifold\_2b2b} ($72.80\%$, $-2.20$ $[-5.0, +0.4]$, $p_{\text{raw}}{=}0.14$, $p_{\text{H9}}{=}0.81$ vs.\ \texttt{auto}) edges \texttt{kivi\_2b2b} ($+3.00$ $[+0.2, +5.6]$, $p_{\text{raw}}{=}0.040$, $p_{\text{H4}}{=}0.12$) and \texttt{tq\_3bit\_nc+cs} ($+3.20$ $[+0.6, +5.8]$, $p_{\text{raw}}{=}0.020$, $p_{\text{H4}}{=}0.078$; borderline under 4-way Holm).
+  On dense 8B \texttt{Meta-Llama-3.1-8B-Instruct}, \texttt{kivi\_2b2b} degrades significantly vs.\ \texttt{auto} ($-6.80$ $[-11.4, -2.4]$, $p_{\text{raw}}{=}0.0036$, $p_{\text{H5}}{=}0.018$), whereas \texttt{manifold\_4b4b} ($39.20\%$, $-1.20$ $[-4.6, +2.2]$, $p_{\text{H5}}{=}1.0$) and \texttt{manifold\_2b2b} ($\mathbf{39.00\%}$, $-1.40$ $[-5.4, +2.6]$, $p_{\text{H5}}{=}1.0$) stay within noise of BF16 ($40.40\%$); \texttt{manifold\_2b2b} beats \texttt{kivi\_2b2b} by $+5.40$ $[+1.0, +10.0]$ ($p_{\text{raw}}{=}0.022$, $p_{\text{H3}}{=}0.065$) and matches 4-bit \texttt{tq\_4bit\_nc} ($+0.40$ $[-3.6, +4.2]$, $p_{\text{H3}}{=}0.94$) at $2.28\times$ its capacity.
+  On QKV-biased \texttt{Qwen2.5-1.5B}, native vLLM \texttt{fp8} collapses to $2.20\%$ ($p_{\text{H7}}{=}4.7{\times}10^{-66}$), \texttt{tq\_3bit\_nc} ($-23.40$, $p_{\text{H7}}{=}3.4{\times}10^{-21}$), \texttt{kivi\_2b2b} ($-16.60$, $p_{\text{H7}}{=}5.2{\times}10^{-13}$), and \texttt{tq\_4bit\_nc} ($-5.60$, $p_{\text{H7}}{=}0.017$) all degrade significantly vs.\ \texttt{auto} ($49.40\%$), while \texttt{manifold\_4b4b} ($48.80\%$, $p_{\text{H7}}{=}0.78$) and \texttt{5b/5b} ($52.40\%$, $p_{\text{H7}}{=}0.13$) match BF16. \texttt{manifold\_2b2b} ($44.40\%$, $-5.00$ $[-9.0, -1.2]$ vs.\ \texttt{auto}, $p_{\text{raw}}{=}0.018, p_{\text{H7}}{=}0.053$) achieves decisive Holm-significant wins over \texttt{kivi\_2b2b} ($+11.60$ $[+7.6, +15.4]$, $p_{\text{H4}}{=}3.8{\times}10^{-8}$), \texttt{tq\_3bit\_nc} ($+18.40$ $[+14.0, +22.8]$, $p_{\text{H4}}{=}1.7{\times}10^{-14}$), and \texttt{fp8} ($+42.20$, $p_{\text{H4}}{=}6.5{\times}10^{-59}$).
+  \item \textbf{Full 13-task official RULER 32K ($n{=}260$/arm) and 3-architecture 32K--64K RULER (strictly symmetric Holm, zero metric switching; Table~\ref{tab:ruler}):}
+  On the \textbf{full 13-task official RULER 32K suite} (\texttt{Qwen3-4B}, $n{=}260$/arm, bottom of Table~\ref{tab:ruler}), BF16 \texttt{auto} achieves $100.0\%$ on all 11 retrieval/tracking/QA tasks (\texttt{NIAH8} $100.0\%$, \texttt{VT} $100.0\%$, \texttt{QA-1/2} $100.0\%$; $\text{All13}{=}84.74\%$, $\text{Ret12}{=}91.81\%$, with frequency-counting \texttt{CWE} $0.0\%$ and \texttt{FWE} $1.7\%$ at 4B scale).
+  \texttt{manifold\_4b4b} matches BF16 \textbf{identically} ($\text{All13}{=}\mathbf{84.74\%}$, $+0.00$\,pts, $p_{\text{H4}}{=}1.00$, $100.0\%$ on all 11 tasks, edging \texttt{tq\_4bit\_nc+cs}'s $95.0\%$ on dense-UUID \texttt{niah\_mk3}).
+  \texttt{kivi\_2b2b} degrades highly significantly vs.\ BF16 on \emph{every} aggregate ($\text{All13}{=}78.49\%$, $-6.25$\,pts, $p_{\text{H4}}{=}1.2{\times}10^{-4}$; $\text{Ret12}{=}85.03\%$, $p_{\text{H4}}{=}1.2{\times}10^{-4}$; $\text{NIAH8}{=}92.03\%$, $p_{\text{H4}}{=}1.0{\times}10^{-3}$), collapsing to $80.0\%$ on \texttt{niah\_s3}, $65.0\%$ on dense-UUID \texttt{niah\_mk3}, and $82.5\%$ on \texttt{vt}.
+  By contrast, \texttt{manifold\_2b2b} preserves $\text{All13}{=}\mathbf{84.11\%}$ ($-0.63$\,pts vs.\ BF16, $p_{\text{H4}}{=}0.42$; $100.0\%$ on \texttt{niah\_s3}, \texttt{niah\_mk3}, \texttt{vt}, and \texttt{QA-1/2}), beating \texttt{kivi\_2b2b} Holm-significantly across every aggregate ($\mathbf{+5.62}$\,pts \texttt{All13}, $p_{\text{H2}}{=}3.9{\times}10^{-4}$; $\mathbf{+6.04}$\,pts \texttt{Ret12}, $p_{\text{H2}}{=}4.7{\times}10^{-4}$; $\mathbf{+6.88}$\,pts \texttt{NIAH8}, $p_{\text{H2}}{=}3.5{\times}10^{-3}$; $+35.0$\,pts on \texttt{niah\_mk3}, $+17.5$\,pts on \texttt{vt}) while matching 4-bit \texttt{tq\_4bit\_nc+cs} ($-0.25$\,pts, $p_{\text{H2}}{=}0.68$) at $2.28\times$ its KV capacity.
+  Across the four 3-architecture 6-category suites (top of Table~\ref{tab:ruler}, reporting strictly Holm-corrected \textbf{Ret5} with zero metric switching), \texttt{kivi\_2b2b} degrades Holm-significantly vs.\ \texttt{auto} on 3/4 suites (\texttt{Llama-8B} $p_{\text{H5}}{=}0.0074$, \texttt{Qwen2.5} $p_{\text{H5}}{=}1.0{\times}10^{-17}$, \texttt{Qwen3-4B 64K} $p_{\text{H6}}{=}0.0031$; \texttt{Qwen3-4B 32K} $p_{\text{raw}}{=}0.017, p_{\text{H6}}{=}0.10$), while \texttt{manifold\_4b4b} matches BF16 everywhere and \texttt{manifold\_2b2b} achieves Holm-significant \textbf{Ret5} wins over \texttt{kivi\_2b2b} on \texttt{Qwen2.5-1.5B} ($+71.25$\,pts, $p_{\text{H4}}{=}2.5{\times}10^{-16}$) and 64K \texttt{Qwen3-4B} ($+5.75$\,pts, $p_{\text{H4}}{=}0.033$) with positive non-significant margins on \texttt{Llama-8B} ($+5.50$\,pts, $p_{\text{H4}}{=}0.11$) and 32K \texttt{Qwen3-4B} ($+2.75$\,pts, $p_{\text{raw}}{=}0.13$).
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Three-architecture end-to-end downstream evaluation in production vLLM ($\texttt{max\_num\_seqs}{=}128$):} dense QK-norm \texttt{Qwen3-4B-Instruct-2507} (\texttt{MATH-500} $n{=}500$ + complete 8-task \texttt{LongBench} $n{=}800$, B70), dense 8B \texttt{Meta-Llama-3.1-8B-Instruct} (\texttt{MATH-500} $n{=}500$, B70), and dense non-QK-norm \texttt{Qwen2.5-1.5B-Instruct} (\texttt{MATH-500} $n{=}500$, RTX~3060; \texttt{fp8} on B70). For \texttt{MATH-500} we report accuracy, paired 95\% CI vs.\ \texttt{auto}, and exact McNemar $p_{\text{raw}}/p_{\text{H}}$ (omitting underpowered $\pm 2\%$ TOST at $n{=}500$); for well-powered \texttt{LongBench} ($n{=}800$) we report $p_{\text{raw}}/p_{\text{H8}}$ and formal $\pm 2.0$-pt TOST ($\checkmark$: $p_{\text{TOST}}{<}0.05$).}
+\label{tab:downstream}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}l|cc|cccccccc|cc|cc@{}}
+\toprule
+\textbf{vLLM KV Format} & \textbf{Q3 MATH} & \textbf{95\% CI ($p_{\text{H9}}$)} & \texttt{hotpot} & \texttt{2wiki} & \texttt{musiq} & \texttt{qasper} & \texttt{mfield} & \texttt{narrqa} & \texttt{lcc} & \texttt{repo-p} & \textbf{LB-8} & \textbf{$p_{\text{H8}}$ (TOST)} & \textbf{Llama-8B [95\% CI] ($p_{\text{H5}}$)} & \textbf{Q2.5 [95\% CI] ($p_{\text{H7}}$)} \\
+\midrule
+\texttt{auto} (BF16) & $75.00\%$ & --- & $56.50$ & $39.17$ & $23.03$ & $38.02$ & $49.74$ & $24.40$ & $58.70$ & $46.19$ & $41.97$ & --- & $40.40\%$ & $49.40\%$ \\
+\texttt{fp8} (E4M3) & $75.20\%$ & $[-2.3,+2.7]$ ($1.0$) & $56.30$ & $39.88$ & $20.73$ & $37.39$ & $\mathbf{52.74}$ & $23.72$ & $57.65$ & $45.93$ & $41.79$ & $.78$ ($\checkmark$) & $\mathbf{40.60\%}$ $[-3.8,+4.0]$ ($1.0$) & $2.20\%^*$ $[-51.6,-42.6]$ ($<10^{-65}$) \\
+\texttt{tq\_4bit\_nc} & $\mathbf{75.40\%}$ & $[-2.0,+2.8]$ ($1.0$) & $55.22$ & $36.43$ & $19.74$ & $33.86$ & $49.72$ & $\mathbf{26.62}$ & $53.09$ & $44.31$ & $39.87$ & $.010$ ($\times$) & $38.60\%$ $[-5.8,+2.0]$ ($1.0$) & $43.80\%$ $[-9.4,-2.0]$ ($.017$) \\
+\texttt{tq\_4bit\_nc+cs} & $74.60\%$ & $[-2.8,+2.0]$ ($1.0$) & $53.37$ & $34.75$ & $15.73$ & $34.26$ & $50.38$ & $24.95$ & $56.68$ & $44.79$ & $39.36$ & $.0035$ ($\times$) & --- & --- \\
+\texttt{tq\_3bit\_nc} & $69.20\%$ & $[-8.7,-2.9]$ ($.001$) & $54.79$ & $32.50$ & $20.89$ & $33.65$ & $47.46$ & $26.11$ & $58.73$ & $43.57$ & $39.71$ & $.030$ ($\times$) & --- & $26.00\%$ $[-28.0,-18.8]$ ($<10^{-20}$) \\
+\texttt{tq\_3bit\_nc+cs} & $69.60\%$ & $[-8.1,-2.7]$ ($.001$) & --- & --- & --- & --- & --- & --- & --- & --- & --- & --- & --- & --- \\
+\texttt{kivi\_2b2b} ($G{=}64$) & $69.80\%$ & $[-7.8,-2.6]$ ($.001$) & $56.96$ & $40.19$ & $21.06$ & $37.20$ & $47.23$ & $25.22$ & $54.46$ & $37.51$ & $39.98$ & $.103$ ($\times$) & $33.60\%$ $[-11.2,-2.4]$ ($.018$) & $32.80\%$ $[-20.8,-12.2]$ ($<10^{-12}$) \\
+\midrule
+\textbf{\texttt{manifold\_5b5b}} & $74.40\%$ & $[-2.9,+1.7]$ ($1.0$) & $\mathbf{57.20}$ & $39.65$ & $22.06$ & $\mathbf{38.90}$ & $50.39$ & $24.78$ & $\mathbf{58.94}$ & $46.73$ & $\mathbf{42.33}$ & $.60$ ($\checkmark$) & --- & $\mathbf{52.40\%}$ $[+0.2,+6.0]$ ($.13$) \\
+\textbf{\texttt{manifold\_4b4b}} & $74.40\%$ & $[-2.6,+1.4]$ ($1.0$) & $57.02$ & $39.72$ & $\mathbf{23.16}$ & $37.50$ & $50.57$ & $24.42$ & $58.72$ & $\mathbf{46.96}$ & $42.26$ & $.78$ ($\checkmark$) & $39.20\%$ $[-4.6,+2.2]$ ($1.0$) & $48.80\%$ $[-3.4,+2.2]$ ($.78$) \\
+\textbf{\texttt{manifold\_2b2b}} & $72.80\%$ & $[-5.0,+0.4]$ ($.81$) & $53.57$ & $\mathbf{43.27}$ & $21.20$ & $38.52$ & $49.78$ & $23.97$ & $54.48$ & $41.98$ & $40.85$ & $.51$ ($\times$) & $\mathbf{39.00\%}$ $[-5.4,+2.6]$ ($1.0$) & $\mathbf{44.40\%}^\dagger$ $[-9.0,-1.0]$ ($.053$) \\
+\bottomrule
+\end{tabular}}
+\vspace{2pt}
+\par\noindent\begin{minipage}{\textwidth}\scriptsize
+$^*$Native vLLM \texttt{fp8} (uniform, zero BF16 tail) collapses to $2.20\%$ ($11/500$) on \texttt{Qwen2.5-1.5B} due to Layer~0 \texttt{k\_proj.bias}. $^\dagger$Symmetric Holm-corrected \texttt{manifold\_2b2b} vs.\ competitors: on \texttt{Qwen2.5-1.5B} ($m{=}4$), $+11.60$ $[+7.6,+15.4]$ vs.\ \texttt{kivi\_2b2b} ($p_{\text{H4}}{=}3.8{\times}10^{-8}$) and $+18.40$ $[+14.0,+22.8]$ vs.\ \texttt{tq\_3bit\_nc} ($p_{\text{H4}}{=}1.7{\times}10^{-14}$); on \texttt{Llama-3.1-8B} ($m{=}3$), $+5.40$ $[+1.0,+10.0]$ vs.\ \texttt{kivi\_2b2b} ($p_{\text{raw}}{=}0.022, p_{\text{H3}}{=}0.065$); on \texttt{Qwen3-4B} ($m{=}4$), $+3.00$ $[+0.2,+5.6]$ vs.\ \texttt{kivi\_2b2b} ($p_{\text{raw}}{=}0.040, p_{\text{H4}}{=}0.12$) and $+3.20$ $[+0.6,+5.8]$ vs.\ \texttt{tq\_3bit\_nc+cs} ($p_{\text{raw}}{=}0.020, p_{\text{H4}}{=}0.078$). On \texttt{Qwen3-4B} \texttt{LB-8}, \texttt{manifold\_4b4b} beats fair \texttt{tq\_4bit\_nc+cs} by $+2.90$\,pts ($p{=}7.0{\times}10^{-5}$).
+\end{minipage}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Long-context 32K--64K chat-templated RULER evaluation in production vLLM (\texttt{max\_tokens}${=}128$, strictly symmetric Holm--Bonferroni, zero metric switching).} \textbf{Top:} Three-architecture 6-category suites ($n{=}120$/suite), reporting both 5-task retrieval/tracking (\textbf{Ret5}) and \textbf{All6} (with strictly Holm-corrected \textbf{Ret5} tests). \textbf{Bottom:} Full \textbf{13-task official RULER 32K} suite on \texttt{Qwen3-4B} ($n{=}260$/arm across all 8 NIAH tasks, VT, CWE, FWE, QA-1, QA-2); \texttt{manifold\_4b4b} matches BF16 identically ($84.74\%$), and \texttt{manifold\_2b2b} beats \texttt{kivi\_2b2b} Holm-significantly on \textbf{All13} ($+5.62$\,pts, $p_{\text{H2}}{=}3.9{\times}10^{-4}$), \textbf{Ret12}, and \textbf{NIAH8}.}
+\label{tab:ruler}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}l|ccc|ccc|ccc|ccc@{}}
+\toprule
+& \multicolumn{3}{c|}{\textbf{\texttt{Llama-3.1-8B} 32K}} & \multicolumn{3}{c|}{\textbf{\texttt{Qwen2.5-1.5B} 32K}} & \multicolumn{3}{c|}{\textbf{\texttt{Qwen3-4B} 32K}} & \multicolumn{3}{c}{\textbf{\texttt{Qwen3-4B} 64K}} \\
+\textbf{vLLM KV Format (6-Cat., $n{=}120$)} & \textbf{Ret5} & \textbf{All6} & \textbf{MK/MQ} & \textbf{Ret5} & \textbf{All6} & \textbf{MK/MQ} & \textbf{Ret5} & \textbf{All6} & \textbf{MK/MQ} & \textbf{Ret5} & \textbf{All6} & \textbf{MK/MQ} \\
+\midrule
+\texttt{auto} (BF16) & $98.50$ & $83.08$ & $100/92.5$ & $93.25$ & $78.71$ & $100/70.0$ & $99.00$ & $82.83$ & $100/95.0$ & $99.50$ & $83.33$ & $100/97.5$ \\
+\texttt{fp8} (E4M3) & $98.00$ & $82.67$ & $100/90.0$ & --- & --- & --- & $99.00$ & $82.83$ & $100/95.0$ & $99.50$ & $82.92$ & $100/97.5$ \\
+\texttt{tq\_4bit\_nc(+cs)} & $97.00$ & $82.17$ & $95/90.0$ & $91.00$ & $76.92$ & $95/62.5$ & $\mathbf{100.0}$ & $83.92$ & $100/100$ & $\mathbf{99.50}$ & $83.67$ & $100/97.5$ \\
+\texttt{tq\_3bit\_nc(+cs)} & --- & --- & --- & $81.25$ & $68.71$ & $75/52.5$ & $99.00$ & $\mathbf{85.33}$ & $100/95.0$ & $98.50$ & $\mathbf{83.67}$ & $100/92.5$ \\
+\texttt{kivi\_2b2b} ($G{=}64$) & $89.25^*$ & $79.54$ & $75/75.0$ & $14.50^*$ & $14.00$ & $0/12.5$ & $94.50$ & $79.75$ & $90/90.0$ & $92.50^*$ & $78.25$ & $95/75.0$ \\
+\textbf{\texttt{manifold\_4b4b}} & $\mathbf{98.50}$ & $\mathbf{84.25}$ & $100/92.5$ & $\mathbf{91.75}$ & $\mathbf{78.12}$ & $100/62.5$ & $99.00$ & $83.50$ & $100/95.0$ & $98.50$ & $83.50$ & $100/92.5$ \\
+\textbf{\texttt{manifold\_2b2b}} & $\mathbf{94.75}$ & $83.21$ & $95/85.0$ & $\mathbf{85.75}^\dagger$ & $\mathbf{72.96}$ & $85/57.5$ & $\mathbf{97.25}$ & $83.88$ & $95/95.0$ & $\mathbf{98.25}^\dagger$ & $83.62$ & $95/97.5$ \\
+\midrule
+\multicolumn{13}{@{}l}{\textbf{Full 13-Task Official RULER 32K on \texttt{Qwen3-4B-Instruct-2507} ($n{=}260$/arm = $20\times 13$ tasks; strictly symmetric Holm)}} \\
+\textbf{vLLM KV Format (13-Task, $n{=}260$)} & \textbf{All13} & \textbf{Ret12} & \textbf{NIAH8} & \texttt{s1/s2} & \texttt{s3} & \texttt{mk1/2} & \texttt{mk3} & \texttt{mv} & \texttt{mq} & \texttt{vt} & \texttt{cwe/fwe} & \texttt{qa1/2} \\
+\midrule
+\texttt{auto} (BF16) & $84.74$ & $91.81$ & $100.0$ & $100/100$ & $100$ & $100/100$ & $100$ & $100$ & $100$ & $100$ & $0.0/1.7$ & $100/100$ \\
+\texttt{tq\_4bit\_nc+cs} & $84.36$ & $91.39$ & $99.38$ & $100/100$ & $100$ & $100/100$ & $95.0$ & $100$ & $100$ & $100$ & $0.0/1.7$ & $100/100$ \\
+\texttt{kivi\_2b2b} ($G{=}64$) & $78.49^\ddagger$ & $85.03^\ddagger$ & $92.03^\ddagger$ & $100/100$ & $80.0$ & $100/100$ & $65.0$ & $96.3$ & $95.0$ & $82.5$ & $0.0/1.7$ & $100/100$ \\
+\textbf{\texttt{manifold\_4b4b}} & $\mathbf{84.74}$ & $\mathbf{91.81}$ & $\mathbf{100.0}$ & $100/100$ & $100$ & $100/100$ & $\mathbf{100}$ & $100$ & $100$ & $100$ & $0.0/1.7$ & $100/100$ \\
+\textbf{\texttt{manifold\_2b2b}} & $\mathbf{84.11}^\S$ & $\mathbf{91.08}^\S$ & $\mathbf{98.91}^\S$ & $100/100$ & $\mathbf{100}$ & $100/100$ & $\mathbf{100}$ & $96.3$ & $95.0$ & $\mathbf{100}$ & $0.5/1.7$ & $100/100$ \\
+\bottomrule
+\end{tabular}}
+\vspace{2pt}
+\par\noindent\begin{minipage}{\textwidth}\scriptsize
+Top (strict \textbf{Ret5} Holm tests, zero metric switching): $^*$\texttt{kivi\_2b2b} degrades Holm-significantly vs.\ \texttt{auto} on 3/4 suites (\texttt{Llama-8B} $p_{\text{H5}}{=}0.0074$, \texttt{Qwen2.5} $p_{\text{H5}}{=}1.0{\times}10^{-17}$, \texttt{Q3 64K} $p_{\text{H6}}{=}0.0031$; \texttt{Q3 32K} $p_{\text{raw}}{=}0.017, p_{\text{H6}}{=}0.10$). $^\dagger$\texttt{manifold\_2b2b} vs.\ \texttt{kivi\_2b2b} \textbf{Ret5} (4-suite Holm): \texttt{Qwen2.5} $+71.25$ ($p_{\text{H4}}{=}2.5{\times}10^{-16}$), \texttt{Q3 64K} $+5.75$ ($p_{\text{H4}}{=}0.033$), \texttt{Llama-8B} $+5.50$ ($p_{\text{raw}}{=}0.054, p_{\text{H4}}{=}0.11$), \texttt{Q3 32K} $+2.75$ ($p_{\text{raw}}{=}0.13$).
+Bottom (Full 13-Task Official RULER 32K, $n{=}260$): $^\ddagger$\texttt{kivi\_2b2b} vs.\ \texttt{auto} degrades on All13/Ret12/NIAH8 ($p_{\text{H4}}{=}1.2{\times}10^{-4}/1.2{\times}10^{-4}/1.0{\times}10^{-3}$). $^\S$\texttt{manifold\_2b2b} vs.\ \texttt{kivi\_2b2b}: $+5.62$ All13 ($p_{\text{H2}}{=}3.9{\times}10^{-4}$), $+6.04$ Ret12 ($p_{\text{H2}}{=}4.7{\times}10^{-4}$), $+6.88$ NIAH8 ($p_{\text{H2}}{=}3.5{\times}10^{-3}$); vs.\ \texttt{auto}: $-0.63$ All13 ($p_{\text{H4}}{=}0.42$).
+\end{minipage}
+\end{table}
+
+\section{In-Tree vLLM Integration and Systems Evaluation}
+\label{sec:systems}
+
+\subsection{In-Tree vLLM v1 Backend Architecture}
+We integrate the complete \mkv{} pipeline directly inside vLLM v1 (\path{vllm/v1/attention/backends/manifold_attn.py} and \path{ops/manifold/}) alongside an apples-to-apples in-tree \texttt{kivi\_2b2b} baseline (\path{ops/manifold/kivi_ops.py}) sharing the same fused Triton store, 64-token BF16 tail, exact sinks, and FlashAttention-2 continuation prefill:
+\begin{itemize}
+  \item \textbf{Planar 64-token FP16-DC sub-blocks and fused Triton store:} Paged KV blocks (\texttt{block\_size}${=}64$ dense, \texttt{MultipleOf(64)} hybrid) store contiguous planar \texttt{k\_codes}, \texttt{v\_codes}, signed \texttt{int16}-bitcast FP16 scales encoding $g_t$ in bit~15, and native \textbf{FP16} per-sub-block rotated DC means $(\tilde{\mu}_b^K, \tilde{\mu}_b^V)$ with Key-$s_t^\star$ / Value-OLS scaling. A fused zero-sort Triton sub-block DC kernel (\path{_manifold_dc_scatter_kernel}, and matching \path{_kivi_prefill_store_2b_kernel}) cuts 2048-token prefill store latency $6.5\times$--$8.8\times$, matching BF16 FlashAttention-2 prefill TTFT.
+  \item \textbf{Fused 0-byte post-RoPE CS + frozen Haar $Q \in O(D)$:} At model load, \texttt{base\_loader.py} builds static $[0.25,4.0]$-clamped $R_k, R_q$ (Eq.~\eqref{eq:fused_rk_rq}) with deterministic float64-QR Haar $Q$, requiring zero per-token key unrotation during decode.
+  \item \textbf{Zero-separate-VRAM \texttt{BlockPool}-backed tail slots + online \& eviction DC flush:} Positions $0$--$3$ live in a per-sequence BF16 sink table fused into split~0. Rather than allocating an out-of-band tail pool (which either wastes $2.43\,$GiB upfront at $\texttt{max\_num\_seqs}{=}256$ or risks unbudgeted runtime OOM when growing lazily under $\texttt{gpu\_mem}{=}0.90$), \mkv{} and in-tree \texttt{kivi\_2b2b} store each active request's 64-token BF16 tail \textbf{directly inside $k_{\text{tail}} \in \{4, 7, 8\}$ blocks checked out from vLLM's pre-allocated unified \texttt{BlockPool}} inside \path{KVCacheManager.allocate_slots} (counted in \texttt{required\_blocks} for scheduler admission/preemption, wired through both the V1 CUDA and V2 XPU model runners via \path{tail_blk_table}, and released on both \path{free()} and preemption \path{pop_blocks_for_free()}). This eliminates all out-of-band \texttt{torch.empty} allocations ($0.00\,$GiB separate VRAM) and keeps captured CUDA/XPU graphs valid across arbitrary concurrency. \texttt{do\_kv\_cache\_update} skips redundant quantized writes on decode steps $1$--$63$, flushing completed 64-token sub-blocks with a graph-safe Triton DC flush kernel; mid-block completions or preemptions trigger a graph-safe \texttt{evict\_meta} partial-block DC flush (guarding freshly reallocated blocks via \texttt{overwritten\_blks}).
+  \item \textbf{L1-cached FP16 codebook-gather split-K decode + fused Triton Split-K combine:} Replacing 15-way and 31-way register-mux trees (which were ALU-bound on Ampere SM86) with single-instruction L1-cached FP16 codebook gathers (\path{tl.load(cb_fp16 + idx)} over 4/16/32-entry FP16 tables fitting in half an L1 cache line) and a fused Triton Split-K reduction kernel (\path{_manifold_splitk_combine_kernel}) accelerates 4-bit and 5-bit decode by $\mathbf{1.87\times}$--$\mathbf{2.09\times}$ on CUDA while accumulating rotated values and gated $(\sum p_j g_j^V)\tilde{\mu}_b^V$ directly in Haar space (Eq.~\eqref{eq:had_decode}). On Intel Xe2 XPU, switching from \texttt{grf\_mode="256"} + \texttt{TILE\_T=64} to default 128-GRF + \texttt{TILE\_T=32} eliminates register spills and accelerates 2-bit XPU decode by $\mathbf{2.25\times}$.
+\end{itemize}
+All kernels pass \textbf{80/80} automated parity, bit-width monotonicity, \texttt{BlockPool}-backed tail parity, partial-eviction and block-reuse, and $B{=}32$ collision-stress tests on both NVIDIA RTX~3060 CUDA and Intel Arc Pro B70 XPU.
+
+\subsection{Exclusive-GPU CUDA Serving and CUDA-Graph Decode Microbenchmarks}
+\label{sec:res_fa2}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figs/fig4_systems_fa2_vllm.pdf}
+  \caption{\textbf{(a) Matched-VRAM exclusive-GPU CUDA vLLM serving decode throughput (\texttt{tok/s}) on NVIDIA RTX~3060 (12\,GB, dense \texttt{Qwen3-4B-Instruct-2507} W8A16, $\texttt{gpu\_mem}{=}0.85$, $\texttt{max\_num\_seqs}{=}16$, L1-LUT + \texttt{BlockPool}-backed tails):} BF16 \texttt{auto} now fits $B{=}4, 8\text{K}$ ($114.1\,$tok/s), and \textbf{all three \mkv{} modes (\texttt{5b}, \texttt{4b}, and \texttt{2b}) beat BF16 FlashAttention-2 on every matched batch} (\texttt{5b}: $+5.0\%$--$+10.0\%$, peaking at $163.2\,$tok/s; \texttt{4b}: $+12.2\%$--$+21.6\%$, peaking at $186.7\,$tok/s $= 1.64\times$ BF16 peak; \texttt{2b}: $+16.2\%$--$+28.0\%$, peaking at $\mathbf{199.8}\,$tok/s $= 1.75\times$ BF16 peak, matching fused \texttt{kivi\_2b2b}'s $199.6\,$tok/s at $+5.2\%$ higher capacity). \textbf{(b) Multi-architecture single-build true full-vocab KL in production vLLM on dense \texttt{Qwen3-4B} (151K vocab) and dense 8B \texttt{Meta-Llama-3.1-8B} (128K vocab):} strictly monotonic \mkv{} ($5\text{b} < 4\text{b} < 2\text{b}$) beats fair \texttt{TQ-4b+CS} at 4 bits and \texttt{KIVI-2b} by $2.9\times$--$7.3\times$ at 2 bits.}
+  \label{fig:systems}
+\end{figure}
+
+\paragraph{Matched-VRAM exclusive-GPU CUDA vLLM serving on \texttt{Qwen3-4B-Instruct-2507} (12\,GB RTX~3060).}
+Table~\ref{tab:cuda_e2e_vllm} and Figure~\ref{fig:systems}(a) benchmark all seven KV formats under the maximum safe desktop VRAM budget (\texttt{gpu\_mem}${=}0.85$, W8A16 Marlin weights, CUDA graphs enabled, $\texttt{max\_num\_seqs}{=}16$, 64 decode tokens/req, \texttt{BlockPool}-backed tails) on an exclusive 12\,GB RTX~3060---where BF16 \texttt{auto} fits $B{=}4, 8\text{K}$ ($33{,}840$ KV tokens, $114.1\,$tok/s):
+\begin{itemize}
+  \item \textbf{ALL three \mkv{} modes (\texttt{5b/5b}, \texttt{4b/4b}, AND \texttt{2b/2b}) beat BF16 FA2 on every matched batch ($B{=}1, 16\text{K}$; $B{=}2, 8\text{K}$; $B{=}4, 8\text{K}$):} Replacing register-mux LUT trees with L1-cached FP16 codebook gathers and fused Split-K reduction eliminates the SM86 ALU bottleneck completely. Even lossless \texttt{manifold\_5b5b\_fp16} ($104.0\text{K}$ KV tokens, $3.07\times$) beats BF16 FA2 across all three matched batches ($44.3$ vs.\ $41.7\,$tok/s at $B{=}1, 16\text{K}$, $+6.2\%$; $84.1$ vs.\ $80.1$ at $B{=}2, 8\text{K}$, $+5.0\%$; $125.5$ vs.\ $114.1$ at $B{=}4, 8\text{K}$, $+10.0\%$) and peaks at $\mathbf{163.2}\,$tok/s ($\mathbf{1.43\times}$ BF16 peak). Lossless \texttt{manifold\_4b4b} ($127.9\text{K}$ KV tokens, $3.78\times$) beats BF16 FA2 by $+13.9\%$, $+12.2\%$, and $\mathbf{+21.6\%}$ across all three matched batches ($47.5 / 89.9 / 138.7\,$tok/s) and peaks at $\mathbf{186.7}\,$tok/s ($\mathbf{1.64\times}$ BF16 peak and $\mathbf{2.64\times}$ faster than \texttt{tq\_4bit\_nc} at $+22.8\%$ higher capacity).
+  \item \textbf{2-bit \mkv{} achieves decode parity with fused \texttt{kivi\_2b2b} while delivering $+5.2\%$ higher capacity and $2.9\times$--$7.3\times$ lower KL:} \texttt{manifold\_2b2b} ($235.4\text{K}$ KV tokens vs.\ $33.8\text{K}$ BF16 and $223.7\text{K}$ \texttt{kivi\_2b2b}) beats BF16 FA2 by $+16.5\%$, $+16.2\%$, and $\mathbf{+28.0\%}$ across all three matched batches ($48.6$, $93.1$, and $146.0\,$tok/s), peaks at $\mathbf{199.8}\,$tok/s at $B{=}8, 8\text{K}$ ($\mathbf{1.75\times}$ BF16 peak, $\mathbf{3.36\times}$ faster than \texttt{tq\_3bit\_nc}, at parity with fused unrotated \texttt{kivi\_2b2b}'s $199.6\,$tok/s), and serves $128\text{K}$ active KV at $125.9\,$tok/s---within $0.1\%$--$3.0\%$ of unrotated \texttt{kivi\_2b2b} across all six regimes while eliminating \texttt{KIVI}'s $2.9\times$--$7.3\times$ KL and long-context RULER degradation.
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Matched-VRAM exclusive-GPU CUDA vLLM v1 serving throughput (\texttt{tok/s}) on dense QK-norm \texttt{Qwen3-4B-Instruct-2507} (W8A16 Marlin, NVIDIA RTX~3060 12\,GB, \texttt{gpu\_mem}${=}0.85$, $\texttt{max\_num\_seqs}{=}16$, CUDA graphs enabled, L1-LUT + \texttt{BlockPool}-backed tails, 64 decode tokens/req).} BF16 \texttt{auto} fits $B{=}4, 8\text{K}$ ($114.1\,$tok/s), \textbf{all three \mkv{} modes (\texttt{5b}, \texttt{4b}, and \texttt{2b}) beat BF16 FA2 on every matched batch}, and \texttt{manifold\_2b2b} achieves parity with fused \texttt{kivi\_2b2b} ($199.8$ vs.\ $199.6\,$tok/s) at $+5.2\%$ higher capacity.}
+\label{tab:cuda_e2e_vllm}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrr|rr|rrrrr@{}}
+\toprule
+& & & \multicolumn{2}{c|}{\textbf{$B{=}1, L{=}16\text{K}$ (16K KV)}} & \multicolumn{5}{c}{\textbf{Aggregate End-to-End Decode (tok/s)}} \\
+\textbf{vLLM KV Format (@16 seqs)} & \textbf{KV Tokens} & \textbf{Cap.} & \textbf{TTFT (s)} & \textbf{Dec (tok/s)} & \textbf{$B{=}2, 8\text{K}$} & \textbf{$B{=}4, 8\text{K}$} & \textbf{$B{=}8, 8\text{K}$} & \textbf{$B{=}8, 12\text{K}$} & \textbf{$B{=}8, 16\text{K}$} \\
+\midrule
+\texttt{auto} (FA2 BF16) & $33{,}840$ & $1.00\times$ & $8.40$ & $41.7$ & $80.1$ & $114.1$ & OOM & OOM & OOM \\
+\texttt{turboquant\_4bit\_nc} & $104{,}160$ & $3.08\times$ & $8.47$ & $24.4$ & $49.1$ & $53.5$ & $70.6$ & $48.8$ & OOM \\
+\texttt{turboquant\_3bit\_nc} & $125{,}088$ & $3.70\times$ & $8.30$ & $22.4$ & $44.7$ & $54.1$ & $59.4$ & $40.8$ & OOM \\
+\texttt{kivi\_2b2b} (fused) & $223{,}744$ & $6.61\times$ & $\mathbf{8.16}$ & $\mathbf{50.1}$ & $\mathbf{94.3}$ & $\mathbf{146.5}$ & $199.6$ & $\mathbf{155.2}$ & $\mathbf{127.6}$ \\
+\midrule
+\textbf{\texttt{manifold\_5b5b\_fp16}} & $104{,}000$ & $3.07\times$ & $8.65$ & $44.3$ & $84.1$ & $125.5$ & $163.2$ & $122.2$ & OOM \\
+\textbf{\texttt{manifold\_4b4b}} & $127{,}872$ & $3.78\times$ & $8.63$ & $47.5$ & $89.9$ & $138.7$ & $186.7$ & $142.2$ & OOM \\
+\textbf{\texttt{manifold\_2b2b}} & $\mathbf{235{,}392}$ & $\mathbf{6.96\times}^*$ & $8.63$ & $48.6$ & $93.1$ & $146.0$ & $\mathbf{199.8}$ & $154.4$ & $125.9$ \\
+\bottomrule
+\end{tabular}}
+\vspace{2pt}
+\par\noindent\begin{minipage}{\textwidth}\scriptsize
+$^*$Under identical \texttt{gpu\_mem}${=}0.85$, vLLM's \texttt{profile\_run()} / CUDA-graph memory profiling allocates $4.80\,$GiB of physical KV blocks to \texttt{manifold\_*} and \texttt{kivi\_2b2b} ($\texttt{block\_size}{=}64$) vs.\ $4.65\,$GiB ($-3.1\%$) to \texttt{auto} ($\texttt{block\_size}{=}16$); normalized to equal physical KV bytes, realized compression matches the exact wire-format ratios ($6.74\times / 3.66\times / 2.98\times$ and $6.40\times$ for \texttt{kivi\_2b2b}).
+\end{minipage}
+\end{table}
+
+\paragraph{CUDA-graph-captured per-layer decode microbenchmark (ALL 2b, 4b, and 5b modes beat BF16 FA2 on 9/9 shapes).}
+Table~\ref{tab:fa2_real} measures full per-layer attention + KV-update latency (\path{tail_append} + amortized $1/64$ DC flush + split-K decode with a 64-token BF16 tail) under \textbf{CUDA graph replay} against both production vLLM \texttt{FlashAttention-2} BF16 and in-tree fused \texttt{kivi\_2b2b} across all nine evaluated-model GQA shapes on exclusive RTX~3060.
+Replacing register-mux trees with L1-cached FP16 codebook gathers and fused Split-K combine eliminates the SM86 ALU bottleneck: \textbf{all three \mkv{} bit-widths (\texttt{2b}, \texttt{4b}, and \texttt{5b}) beat BF16 FlashAttention-2 on 9/9 shapes (27/27 wins)}:
+\texttt{2b e2e} runs $\mathbf{1.35\times}$--$\mathbf{2.32\times}$ faster than FA2 (within $0.6\%$ of unrotated \texttt{kivi\_2b2b} at $B{=}8, 16\text{K}$: $0.995$ vs.\ $0.989\,$ms vs.\ FA2 $2.166\,$ms);
+lossless \texttt{4b e2e} runs $\mathbf{1.22\times}$--$\mathbf{1.98\times}$ faster than FA2 ($1.161$ vs.\ $2.166\,$ms $= \mathbf{1.87\times}$ at $B{=}8, 16\text{K}$, a $1.87\times$ speedup over register-mux 4-bit);
+and \texttt{5b e2e} runs $\mathbf{1.02\times}$--$\mathbf{1.51\times}$ faster than FA2 ($1.550$ vs.\ $2.166\,$ms $= \mathbf{1.40\times}$ at $B{=}8, 16\text{K}$, a $2.09\times$ speedup over register-mux 5-bit).
+
+\begin{table}[t]
+\centering
+\caption{\textbf{CUDA-graph-captured per-layer decode + KV-update latency (ms) vs.\ vLLM FlashAttention-2 BF16 and in-tree \texttt{kivi\_2b2b} on exclusive NVIDIA RTX~3060 (SM86)} (\texttt{block\_size}${=}64$, FP16 DC, L1-LUT codebook gather, 64-token BF16 tail). \textbf{All three \mkv{} modes (\texttt{2b}, \texttt{4b}, and \texttt{5b}) beat BF16 FA2 on 9/9 evaluated shapes} ($27/27$ wins), with \texttt{2b} matching unrotated \texttt{kivi\_2b2b} within $0.6\%$ at $B{=}8, 16\text{K}$.}
+\label{tab:fa2_real}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}ll|rr|rrrr|rrr@{}}
+\toprule
+\textbf{Model Shape} & \textbf{$(H_{\text{kv}}, G, D)$} & \textbf{$B, T$} & \textbf{FA2 e2e} & \textbf{KIVI-2b} & \textbf{2b e2e} & \textbf{4b e2e} & \textbf{5b e2e} & \textbf{2b/FA2} & \textbf{4b/FA2} & \textbf{5b/FA2} \\
+\midrule
+\texttt{Qwen3 / Llama-8B} & $(8, 4, 128)$ & $1,\, 8\text{K}$ & $0.148$ & $0.096$ & $\mathbf{0.103}$ & $\mathbf{0.118}$ & $\mathbf{0.142}$ & $\mathbf{1.43\times}$ & $\mathbf{1.26\times}$ & $\mathbf{1.04\times}$ \\
+\texttt{Qwen3 / Llama-8B} & $(8, 4, 128)$ & $1,\, 32\text{K}$ & $0.520$ & $0.294$ & $\mathbf{0.331}$ & $\mathbf{0.362}$ & $\mathbf{0.461}$ & $\mathbf{1.57\times}$ & $\mathbf{1.43\times}$ & $\mathbf{1.13\times}$ \\
+\texttt{Qwen3 / Llama-8B} & $(8, 4, 128)$ & $4,\, 16\text{K}$ & $0.989$ & $0.503$ & $\mathbf{0.520}$ & $\mathbf{0.591}$ & $\mathbf{0.760}$ & $\mathbf{1.90\times}$ & $\mathbf{1.67\times}$ & $\mathbf{1.30\times}$ \\
+\texttt{Qwen3 / Llama-8B} & $(8, 4, 128)$ & $8,\, 16\text{K}$ & $2.166$ & $0.989$ & $\mathbf{0.995}$ & $\mathbf{1.161}$ & $\mathbf{1.550}$ & $\mathbf{2.18\times}$ & $\mathbf{1.87\times}$ & $\mathbf{1.40\times}$ \\
+\texttt{Qwen3 / Llama-8B} & $(8, 4, 128)$ & $16,\, 16\text{K}$ & $3.536$ & $1.843$ & $\mathbf{1.879}$ & $\mathbf{2.234}$ & $\mathbf{2.956}$ & $\mathbf{1.88\times}$ & $\mathbf{1.58\times}$ & $\mathbf{1.20\times}$ \\
+\midrule
+\texttt{LFM3-1.7B} & $(4, 8, 128)$ & $1,\, 128\text{K}$ & $0.986$ & $0.503$ & $\mathbf{0.556}$ & $\mathbf{0.639}$ & $\mathbf{0.832}$ & $\mathbf{1.77\times}$ & $\mathbf{1.54\times}$ & $\mathbf{1.19\times}$ \\
+\texttt{LFM3-1.7B} & $(4, 8, 128)$ & $8,\, 32\text{K}$ & $1.954$ & $0.918$ & $\mathbf{0.975}$ & $\mathbf{1.131}$ & $\mathbf{1.550}$ & $\mathbf{2.00\times}$ & $\mathbf{1.73\times}$ & $\mathbf{1.26\times}$ \\
+\texttt{LFM3-1.7B} & $(4, 8, 128)$ & $16,\, 32\text{K}$ & $4.449$ & $1.789$ & $\mathbf{1.916}$ & $\mathbf{2.246}$ & $\mathbf{2.939}$ & $\mathbf{2.32\times}$ & $\mathbf{1.98\times}$ & $\mathbf{1.51\times}$ \\
+\midrule
+\texttt{Qwen3.5-4B} & $(4, 4, 256)$ & $8,\, 16\text{K}$ & $1.896$ & $1.222$ & $\mathbf{1.403}$ & $\mathbf{1.550}$ & $\mathbf{1.856}$ & $\mathbf{1.35\times}$ & $\mathbf{1.22\times}$ & $\mathbf{1.02\times}$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Three-Architecture True Full-Vocab vLLM KL and Executed Batched Long-Context Serving}
+\label{sec:res_vllm_e2e}
+
+Figure~\ref{fig:systems}(b) and Table~\ref{tab:vllm_qwen3_4b} evaluate \textbf{single-build true full-vocabulary forward KL} ($151{,}936$ vocab on Qwen; $128{,}256$ vocab on Llama-3.1), $|\Delta\text{NLL}|$, and exact PPL inside production vLLM (WikiText-2 tokens at $\text{pos}\ge 512$, 512-token chunked prefill; every architecture runs all formats on one matched build) across \textbf{three distinct dense architectures}:
+\begin{itemize}
+  \item \textbf{Dense QK-norm \texttt{Qwen3-4B}:} Strictly monotonic \mkv{} achieves $\text{KL}{=}\mathbf{0.00068}$ at \texttt{5b} ($\mathbf{6.37\times}$ < \texttt{fp8}, $\mathbf{9.35\times}$ < fair \texttt{tq\_4b+cs}), $\mathbf{0.00121}$ at \texttt{4b} ($\mathbf{5.26\times}$ < fair \texttt{tq\_4b+cs} at $1.23\times$ capacity), and $\mathbf{0.01488}$ at \texttt{2b} ($\mathbf{2.89\times}$ < \texttt{kivi\_2b2b}, $\mathbf{1.49\times}$ < fair \texttt{tq\_3b+cs} at $1.91\times$ capacity).
+  \item \textbf{Dense 8B non-QK-norm \texttt{Meta-Llama-3.1-8B-Instruct} ($d_c^\star \equiv 1$):} \mkv{} reaches $\mathbf{0.00068}$ at \texttt{5b} ($\mathbf{4.45\times}$ < \texttt{fp8}), $\mathbf{0.00106}$ at \texttt{4b} ($\mathbf{2.93\times}$ < \texttt{tq\_4b} at $1.25\times$ capacity), and $\mathbf{0.00929}$ ($96.59\%$ Top-1) at \texttt{2b}---$\mathbf{7.33\times}$ lower full-vocab KL than \texttt{kivi\_2b2b} ($0.06814$, $90.10\%$ Top-1) at higher capacity ($6.52\times$ vs.\ $6.20\times$).
+  \item \textbf{Dense QKV-biased \texttt{Qwen2.5-1.5B-Instruct}:} Native vLLM \texttt{fp8} collapses to $\text{KL}{=}\mathbf{1.6849}$ ($\text{PPL}{=}47.91$, $49.93\%$ Top-1). With FP16 rotated DC, \texttt{manifold\_2b2b} drops $\mathbf{123\times}$ vs.\ FP8 DC to $\text{KL}{=}\mathbf{0.02245}$ ($94.15\%$ Top-1)---$\mathbf{75\times}$ below native \texttt{fp8}, $\mathbf{2.94\times}$ below \texttt{kivi\_2b2b} ($0.06590$), and $\mathbf{1.65\times}$ below \texttt{tq\_3bit\_nc} ($0.03708$)---while \texttt{4b} ($0.00190$) and \texttt{5b} ($0.00122$) beat \texttt{tq\_4bit\_nc} ($0.00799$) by $4.2\times$--$6.5\times$.
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Three-architecture single-build true full-vocabulary forward KL and realized KV capacity in production vLLM} ($\text{pos}\ge 512$, 512-token chunked prefill; zero mixed pools). Top: dense QK-norm \texttt{Qwen3-4B} (151K vocab, B70, $\texttt{max\_num\_seqs}{=}8$). Middle: dense 8B non-QK-norm \texttt{Meta-Llama-3.1-8B-Instruct} (128K vocab, B70, $\texttt{max\_num\_seqs}{=}8$). Bottom: dense QKV-biased \texttt{Qwen2.5-1.5B-Instruct} (151K vocab, RTX~3060 $\texttt{max\_num\_seqs}{=}16$; \texttt{fp8} on B70).}
+\label{tab:vllm_qwen3_4b}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+\textbf{vLLM KV Format} & \textbf{KV Tokens} & \textbf{Cap.\ Ratio} & \textbf{PPL} & \textbf{$\Delta$PPL} & \textbf{$|\Delta\text{NLL}|$} & \textbf{Full-Vocab KL} & \textbf{Median KL} & \textbf{Top-1} \\
+\midrule
+\multicolumn{9}{@{}l}{\emph{Dense QK-norm \texttt{Qwen3-4B-Instruct-2507} ($4{,}528$ scored tokens, 151K vocab, single-build B70 XPU)}} \\
+\texttt{auto} (BF16) & $134{,}016$ & $1.00\times$ & $9.5409$ & $0.0000$ & $0.00000$ & $0.00000$ & $0.00000$ & $100.00\%$ \\
+\texttt{fp8} (E4M3) & $258{,}560$ & $1.93\times$ & $9.5680$ & $+0.0271$ & $0.06754$ & $0.00433$ & $0.00202$ & $97.00\%$ \\
+\texttt{tq\_4bit\_nc+cs} & $389{,}376$ & $2.91\times$ & $9.5836$ & $+0.0427$ & $0.08166$ & $0.00636$ & $0.00254$ & $96.20\%$ \\
+\texttt{tq\_3bit\_nc+cs} & $464{,}512$ & $3.47\times$ & $9.7647$ & $+0.2238$ & $0.14865$ & $0.02219$ & $0.00806$ & $93.48\%$ \\
+\texttt{kivi\_2b2b} (in-tree, $G{=}64$) & $841{,}856$ & $6.28\times$ & $9.7789$ & $+0.2380$ & $0.20643$ & $0.04305$ & $0.01235$ & $91.81\%$ \\
+\textbf{\texttt{manifold\_5b5b\_fp16}} & $388{,}224$ & $\mathbf{2.90\times}$ & $9.5408$ & $-0.0001$ & $\mathbf{0.02626}$ & $\mathbf{0.00068}$ & $\mathbf{0.00034}$ & $\mathbf{98.59\%}$ \\
+\textbf{\texttt{manifold\_4b4b}} & $478{,}784$ & $\mathbf{3.57\times}$ & $9.5595$ & $+0.0186$ & $\mathbf{0.03646}$ & $\mathbf{0.00121}$ & $\mathbf{0.00057}$ & $98.17\%$ \\
+\textbf{\texttt{manifold\_2b2b}} & $\mathbf{887{,}616}$ & $\mathbf{6.62\times}$ & $9.6146$ & $+0.0737$ & $\mathbf{0.12083}$ & $\mathbf{0.01488}$ & $\mathbf{0.00447}$ & $94.37\%$ \\
+\midrule
+\multicolumn{9}{@{}l}{\emph{Dense 8B non-QK-norm \texttt{Meta-Llama-3.1-8B-Instruct} ($4{,}528$ scored tokens, 128K vocab, B70 XPU, $d_c^\star \equiv 1$)}} \\
+\texttt{auto} (BF16) & $82{,}688$ & $1.00\times$ & $6.8673$ & $0.0000$ & $0.00000$ & $0.00000$ & $0.00000$ & $100.00\%$ \\
+\texttt{fp8} (E4M3) & $165{,}440$ & $2.00\times$ & $6.8883$ & $+0.0210$ & $0.04732$ & $0.00304$ & $0.00197$ & $97.43\%$ \\
+\texttt{tq\_4bit\_nc} & $233{,}216$ & $2.82\times$ & $6.8842$ & $+0.0169$ & $0.04699$ & $0.00311$ & $0.00187$ & $97.80\%$ \\
+\texttt{kivi\_2b2b} (in-tree, $G{=}64$) & $512{,}448$ & $6.20\times$ & $7.4100$ & $+0.5427$ & $0.21418$ & $0.06814$ & $0.02661$ & $90.10\%$ \\
+\textbf{\texttt{manifold\_5b5b\_fp16}} & $236{,}800$ & $\mathbf{2.86\times}$ & $6.8720$ & $+0.0047$ & $\mathbf{0.02005}$ & $\mathbf{0.00068}$ & $\mathbf{0.00035}$ & $\mathbf{99.12\%}$ \\
+\textbf{\texttt{manifold\_4b4b}} & $290{,}880$ & $\mathbf{3.52\times}$ & $6.8727$ & $+0.0054$ & $\mathbf{0.02565}$ & $\mathbf{0.00106}$ & $\mathbf{0.00059}$ & $98.56\%$ \\
+\textbf{\texttt{manifold\_2b2b}} & $\mathbf{539{,}392}$ & $\mathbf{6.52\times}$ & $6.9529$ & $+0.0856$ & $\mathbf{0.06978}$ & $\mathbf{0.00929}$ & $\mathbf{0.00334}$ & $96.59\%$ \\
+\midrule
+\multicolumn{9}{@{}l}{\emph{Dense non-QK-norm QKV-biased \texttt{Qwen2.5-1.5B-Instruct} ($4{,}528$ scored tokens, 151K vocab, single-build RTX~3060 CUDA; \texttt{fp8} on B70)}} \\
+\texttt{auto} (BF16) & $196{,}432$ & $1.00\times$ & $8.6408$ & $0.0000$ & $0.00000$ & $0.00000$ & $0.00000$ & $100.00\%$ \\
+\texttt{fp8} (E4M3, B70, uniform) & $1{,}632{,}768^\dagger$ & $2.00\times$ & $47.9096$ & $+39.27$ & $1.89377$ & $1.68493$ & $0.92102$ & $49.93\%$ \\
+\texttt{tq\_4bit\_nc} & $534{,}976$ & $2.72\times$ & $8.7043$ & $+0.0635$ & $0.07607$ & $0.00799$ & $0.00350$ & $95.74\%$ \\
+\texttt{tq\_3bit\_nc} & $626{,}336$ & $3.19\times$ & $8.9835$ & $+0.3427$ & $0.16586$ & $0.03708$ & $0.01625$ & $91.12\%$ \\
+\texttt{kivi\_2b2b} (in-tree, $G{=}64$) & $1{,}240{,}768$ & $6.32\times$ & $9.3544$ & $+0.7136$ & $0.21382$ & $0.06590$ & $0.02225$ & $89.42\%$ \\
+\textbf{\texttt{manifold\_5b5b\_fp16}} & $577{,}088$ & $\mathbf{2.94\times}$ & $8.6495$ & $+0.0087$ & $\mathbf{0.02969}$ & $\mathbf{0.00122}$ & $\mathbf{0.00085}$ & $\mathbf{98.34\%}$ \\
+\textbf{\texttt{manifold\_4b4b}} & $708{,}992$ & $\mathbf{3.61\times}$ & $8.6535$ & $+0.0127$ & $\mathbf{0.03823}$ & $\mathbf{0.00190}$ & $\mathbf{0.00130}$ & $97.61\%$ \\
+\textbf{\texttt{manifold\_2b2b}} (FP16 DC) & $\mathbf{1{,}306{,}048}$ & $\mathbf{6.65\times}$ & $8.8695$ & $+0.2287$ & $\mathbf{0.12026}$ & $\mathbf{0.02245}$ & $\mathbf{0.00739}$ & $94.15\%$ \\
+\bottomrule
+\end{tabular}}
+\vspace{2pt}
+\par\noindent\begin{minipage}{\textwidth}\scriptsize
+$^\dagger$\texttt{Qwen2.5-1.5B} \texttt{fp8} measured on 34\,GB B70 (\texttt{auto} $= 816{,}384$, $\text{PPL}{=}8.6446$) because Ampere SM86 lacks native FP8 attention kernels; all other rows within each architecture share a single identical build and KV pool.
+\end{minipage}
+\end{table}
+
+\paragraph{Real executed $B{=}256$ simultaneous + oversubscribed preemption verification at $\texttt{gpu\_mem}{=}0.90$ and 128K serving on Intel Arc Pro B70 (34\,GB).}
+To prove that \texttt{BlockPool}-backed tail slots eliminate both static tail-ring bloat and out-of-band runtime OOM hazards at vLLM's default $\texttt{max\_num\_seqs}{=}256$ and $\texttt{gpu\_mem}{=}0.90$, we run two stress tests on \texttt{Qwen3-4B} (B70): (1)~256 simultaneous active sequences ($18{,}432$ generated tokens), and (2)~an oversubscribed 256-request preemption wave ($\approx 742\text{K}$ total KV tokens exceeding pool capacity on \texttt{4b4b}/\texttt{kivi\_2b2b}). With $0.00\,$GiB separate tail VRAM (positions $0$--$3$ use a small separate BF16 sink table of $5.6\,$MiB at $16$ seqs / $90\,$MiB at $256$ seqs), \texttt{manifold\_2b2b} / \texttt{4b4b} / \texttt{5b5b} realize unreserved pools of $\mathbf{734.1\text{K}}$ ($\mathbf{6.62\times}$, $k_{\text{tail}}{=}8$), $\mathbf{401.0\text{K}}$ ($\mathbf{3.62\times}$, $k_{\text{tail}}{=}4$), and $\mathbf{321.9\text{K}}$ ($\mathbf{2.90\times}$, $k_{\text{tail}}{=}4$) tokens vs.\ \texttt{auto}'s $110.9\text{K}$ (and \texttt{kivi\_2b2b}'s $698.3\text{K} = 6.30\times$, $k_{\text{tail}}{=}7$)---preserving \textbf{100.0\%} of the $\texttt{max\_num\_seqs}{=}8$ idle pool with zero idle waste, while subtracting $256{\times}8$ checked-out tail blocks when all $256$ slots run simultaneously still yields $603.1\text{K}$ quantized history $+ 16.4\text{K}$ exact BF16 tail $= \mathbf{619.5\text{K}}$ net active tokens ($\mathbf{5.59\times}$ vs.\ \texttt{auto}, $84.4\%$ of idle pool; $k_{\text{tail}}{=}8$ at 2b and $4$ at 5b are the exact integer minimums for unsplit BF16 tokens since $\lfloor 4864/512\rfloor{=}9$ gives $7{\times}9{=}63<64$ and $\lfloor 11008/512\rfloor{=}21$ gives $3{\times}21{=}63<64$), with \textbf{zero OOMs and zero leaked tail blocks} across both simultaneous $B{=}256$ execution ($174.5\,$tok/s at \texttt{2b2b}, $97.4\,$tok/s at \texttt{4b4b}) and oversubscribed preemption waves.
+
+Next, rather than projecting concurrency from single-request pool sizes or timing only short 32-token bursts, Table~\ref{tab:vllm_b70} \textbf{genuinely executes simultaneous multi-request 128K batches} inside production vLLM on a 34\,GB Intel Arc Pro B70 using a single-pass \texttt{engine.step()} loop (zero preemptions, zero prefix sharing, zero cross-call prefill subtraction noise, measuring exact wall-clock completion at both \textbf{32 tokens} and realistic \textbf{512 output tokens/req}, with L1-LUT + default 128-GRF + \texttt{TILE\_T=32} across all bit-widths on XPU):
+\begin{itemize}
+  \item \textbf{Dense 36-layer \texttt{Qwen3-4B} at $L{=}128\text{K}$:} BF16 \texttt{auto} OOMs even at $B{=}1$ and \texttt{fp8} caps at $B{=}2$ under $\texttt{gpu\_mem}{=}0.90$, whereas \mkv{} unlocks simultaneous concurrency of $\mathbf{B{=}5}$ (\texttt{2b}, $655\text{K}$ active KV), $\mathbf{B{=}3}$ (\texttt{4b}, $393\text{K}$), and $\mathbf{B{=}2}$ (\texttt{5b}, $262\text{K}$) with zero preemptions. Extending \texttt{TILE\_T=32} to XPU \texttt{4b/5b} doubles all three dense decode rates cleanly and monotonically ($7.33 < 8.70 < 13.57\,$tok/s), completing all five simultaneous 128K$\times$512-token requests in $484.1\,$s ($96.8\,$s/req) at \texttt{2b}, $353.7\,$s at \texttt{4b}, and $263.6\,$s at \texttt{5b}---while candidly noting that Triton-to-SPIR-V XPU decode ($7.3$--$13.6\,$tok/s) still trails native SYCL \texttt{fp8} ($29.8\,$tok/s) on long output generations.
+  \item \textbf{Hybrid Gated-DeltaNet \texttt{Qwen3.5-4B} ($s_{\text{mamba}}{=}3$) at $L{=}128\text{K}$ and candid XPU kernel audit:} Executed simultaneous concurrency scales from $B{=}3$ (\texttt{auto}) and $B{=}6$ (\texttt{fp8}) to $\mathbf{B{=}16}$ (\texttt{2b}, $\mathbf{2.10\text{\,M}}$ active KV on one 34\,GB GPU, $5.33\times$ \texttt{auto}), $\mathbf{B{=}12}$ (\texttt{4b}, $1.57\text{\,M}$), and $\mathbf{B{=}10}$ (\texttt{5b}, $1.31\text{\,M}$), with \texttt{2b} reaching $21.44\,$tok/s. Single-pass timing removes earlier two-call prefill-jitter artifacts and candidly reveals that native SYCL \texttt{auto} ($72.6\,$tok/s) and \texttt{fp8} ($130.3\,$tok/s) outperform Triton-to-SPIR-V \mkv{} ($10.7$--$21.4\,$tok/s) on 512-token hybrid wall-clock; moreover, while our isolated $D{=}256$ XPU kernel is strictly monotonic at matched $B$ and $\texttt{block\_size}{=}64$ ($53.6 < 64.1 < 66.4\,$ms at $B{=}10$; $64.5 < 76.9 < 79.6\,$ms at $B{=}12$), upstream hybrid Mamba/attention slab alignment assigns \texttt{4b} $\texttt{block\_size}{=}1984$ (vs.\ $1600$ for \texttt{5b} and $3648$ for \texttt{2b}), slowing \texttt{4b} ($B{=}12$) to $10.71\,$tok/s vs.\ \texttt{5b} ($B{=}10$) $15.45\,$tok/s. Thus on Intel XPU, \mkv{} excels at unlocking simultaneous concurrency where BF16/\texttt{fp8} OOM, while matching native SYCL on long hybrid generations requires a native SYCL/ESIMD kernel (whereas NVIDIA CUDA RTX~3060 already beats BF16 FA2 across all three bit-widths in Tables~\ref{tab:cuda_e2e_vllm}--\ref{tab:fa2_real}).
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Real executed simultaneous batched 128K serving on Intel Arc Pro B70 (34\,GB VRAM) at 32 and 512 output tokens} ($L{=}131{,}072$, single-pass \texttt{engine.step()}, L1-LUT + 128-GRF + \texttt{TILE\_T=32} + \texttt{BlockPool}-backed tails; zero preemptions, zero prefix sharing).}
+\label{tab:vllm_b70}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llrrrrrrrr@{}}
+\toprule
+\textbf{Model ($s_{\text{mamba}}$, max\_seqs)} & \textbf{KV Format} & \textbf{Exec.\ $B$} & \textbf{Active KV} & \textbf{Batch Gain} & \textbf{TTFT/Req (s)} & \textbf{Full 32t (s)} & \textbf{Full 512t (s)} & \textbf{512t/Req (s)} & \textbf{Dec 512t (tok/s)} \\
+\midrule
+\texttt{Qwen3-4B} ($0$, $8$) & \texttt{auto} (BF16) & OOM & --- & --- & OOM & OOM & OOM & OOM & OOM \\
+\texttt{Qwen3-4B} ($0$, $8$) & \texttt{fp8} (E4M3) & $1$ & $131\text{K}$ & $1.00\times_{\text{fp8}}$ & $87.8$ & $88.8$ & $104.9$ & $104.9$ & $\mathbf{29.78}$ \\
+\texttt{Qwen3-4B} ($0$, $8$) & \textbf{\texttt{manifold\_5b5b}} & $\mathbf{2}$ & $262\text{K}$ & $\mathbf{2.00\times_{\text{fp8}}}$ & $64.3$ & $137.0$ & $263.6$ & $131.8$ & $7.33$ \\
+\texttt{Qwen3-4B} ($0$, $8$) & \textbf{\texttt{manifold\_4b4b}} & $\mathbf{3}$ & $393\text{K}$ & $\mathbf{3.00\times_{\text{fp8}}}$ & $\mathbf{62.9}$ & $199.3$ & $353.7$ & $117.9$ & $8.70$ \\
+\texttt{Qwen3-4B} ($0$, $8$) & \textbf{\texttt{manifold\_2b2b}} & $\mathbf{5}$ & $\mathbf{655\text{K}}$ & $\mathbf{5.00\times_{\text{fp8}}}$ & $63.9$ & $330.8$ & $484.1$ & $\mathbf{96.8}$ & $13.57$ \\
+\midrule
+\texttt{Qwen3.5-4B} ($3$, $16$) & \texttt{auto} (BF16) & $3$ & $393\text{K}$ & $1.00\times_{\text{auto}}$ & $\mathbf{24.2}$ & $73.7$ & $92.3$ & $\mathbf{30.8}$ & $72.55$ \\
+\texttt{Qwen3.5-4B} ($3$, $16$) & \texttt{fp8} (E4M3) & $6$ & $786\text{K}$ & $2.00\times_{\text{auto}}$ & $41.1$ & $247.9$ & $266.5$ & $44.4$ & $\mathbf{130.27}$ \\
+\texttt{Qwen3.5-4B} ($3$, $16$) & \textbf{\texttt{manifold\_5b5b}} & $\mathbf{10}$ & $1.31\text{M}$ & $\mathbf{3.33\times_{\text{auto}}}$ & $34.8$ & $367.4$ & $585.3$ & $58.5$ & $15.45$ \\
+\texttt{Qwen3.5-4B} ($3$, $16$) & \textbf{\texttt{manifold\_4b4b}} & $\mathbf{12}$ & $1.57\text{M}$ & $\mathbf{4.00\times_{\text{auto}}}$ & $40.9$ & $524.8$ & $865.7$ & $72.1$ & $10.71^*$ \\
+\texttt{Qwen3.5-4B} ($3$, $16$) & \textbf{\texttt{manifold\_2b2b}} & $\mathbf{16}$ & $\mathbf{2.10\text{M}}$ & $\mathbf{5.33\times_{\text{auto}}}$ & $35.9$ & $596.7$ & $776.4$ & $48.5$ & $21.44$ \\
+\bottomrule
+\end{tabular}}
+\vspace{2pt}
+\par\noindent\begin{minipage}{\textwidth}\scriptsize
+$^*$On \texttt{Qwen3.5-4B} ($D{=}256$), upstream Mamba/attention slab alignment assigns \texttt{4b} $\texttt{block\_size}{=}1984$ (vs.\ $1600$ for \texttt{5b} and $3648$ for \texttt{2b}); at matched $\texttt{block\_size}{=}64$, isolated XPU decode is strictly monotonic ($2\text{b} < 4\text{b} < 5\text{b}$). Note also that staggered chunked-prefill arrivals interleave prefill and early decode steps across the $B$ concurrent requests, so \texttt{Full 512t} reflects total wall-clock completion from batch submission to the last request's 512th token.
+\end{minipage}
+\end{table}
+
+\section{Related Work}
+\label{sec:related}
+
+Training-free KV-cache quantization spans channel-wise, residual-enhanced, and rotation-based methods.
+\textbf{KIVI}~\cite{liu2024kivi} introduced 2-bit per-channel key and per-token value quantization with an exact residual tail; \textbf{KVQuant}~\cite{hooper2024kvquant} added non-uniform quantization, $1\%$ sparse FP16 outliers, and sink isolation; \textbf{SKVQ}~\cite{duanmu2024skvq} combined sliding-window exact tails with sinks; \textbf{IntactKV}~\cite{liu2024intactkv} preserved pivot/sink tokens losslessly; \textbf{GEAR}~\cite{kang2024gear} added low-rank residuals; and \textbf{KVTuner}~\cite{li2025kvtuner}, \textbf{Kitty}~\cite{su2025kitty}, and \textbf{AQUA-KV}~\cite{shutova2025aquakv} explore mixed-precision and adaptive bit allocation.
+Rotation-based quantizers---\textbf{QuaRot}~\cite{ashkboos2024quarot}, \textbf{QJL}~\cite{zandieh2025qjl}, \textbf{PolarQuant}~\cite{han2025polarquant}, and \textbf{TurboQuant}~\cite{zandieh2026turboquant}---apply randomized Hadamard or Haar rotations prior to Gaussian/Beta Lloyd--Max quantization and optional 1-bit QJL inner-product correction.
+\mkv{} bridges channel-wise and rotation-based families via native FP16 sub-block DC centering with a 0-byte sign-bit gate, frozen Haar rotation with Key-$s_t^\star$ / Value-OLS scaling, 0-byte fused post-RoPE Cauchy--Schwarz preconditioning ($R_k, R_q$), and an in-tree vLLM v1 backend with fused Triton DC store and collision-free BF16 tail flushing.
+Token/head eviction methods~\cite{xiao2024streamingllm,xiao2025duoattention,tang2024razorattention} are orthogonal and complementary to \mkv{}'s per-head bit compression.
+
+\section{Conclusion}
+\label{sec:conclusion}
+We presented \mkv{}, a training-free, zero-calibration $2$--$5$\,bit KV-cache compressor and production in-tree vLLM v1 backend evaluated strictly under a single bit-exact post-RoPE wire format ($B{=}64$ FP16 rotated DC, 0-byte sign-bit gate in the preconditioned frame, $[0.25,4.0]$-clamped post-RoPE CS with frozen Haar $Q \in O(D)$, parameter-free Key-$s_t^\star$ / coherence-aware Value-OLS scaling, L1-cached FP16 codebook-gather split-K decode, and zero-separate-VRAM \texttt{BlockPool}-backed tail slots).
+Across six native-BF16 models ($180$ held-out 8K documents; four 100\%-dense Transformers including 8B \texttt{Meta-Llama-3.1-8B} and \texttt{Qwen3-8B}) against eight zero-handicap baselines (including unbiased \texttt{TQ+DC+CS+\_nc}, MLSys'26 \texttt{Kitty}, exact level-$\ell$ \texttt{PolarQuant+DC+CS}, and verbatim \texttt{cat538/SKVQ+CS}), bit-exact 2-bit \mkv{} wins $46/48$ mean-KL comparisons ($45/48$ Holm-significant, trailing only $+16\%$-byte \texttt{Kitty} on \texttt{Qwen3-4B/8B}); 4-bit \mkv{} beats \texttt{MXFP4} and \texttt{NVFP4} on $180/180$ documents, and 5-bit \mkv{} beats \texttt{FP8} on $5/6$ models.
+Inside production vLLM v1 (\textbf{80/80} CUDA and \textbf{80/80} XPU tests) across \texttt{Qwen3-4B}, dense 8B \texttt{Meta-Llama-3.1-8B}, and QKV-biased \texttt{Qwen2.5-1.5B}, \mkv{} eliminates QKV-bias collapse (beating native \texttt{fp8} by $75\times$ in KL and $+42.2$\,pts on \texttt{MATH-500}), delivers formally TOST-equivalent \texttt{4b/4b} and \texttt{5b/5b} accuracy on \texttt{LongBench} ($p_{\text{TOST}} \le 2.6{\times}10^{-7}$), matches BF16 identically at \texttt{4b/4b} ($84.74\%$) and beats \texttt{kivi\_2b2b} Holm-significantly at \texttt{2b/2b} ($+5.62$\,pts \texttt{All13}, $p_{\text{H2}}{=}3.9{\times}10^{-4}$) on the full 13-task official RULER 32K suite ($n{=}260$/arm), beats BF16 FlashAttention-2 across \textbf{all three modes (\texttt{2b}, \texttt{4b}, and \texttt{5b})} on 9/9 CUDA-graph shapes ($1.02\times$--$2.32\times$) and on every matched RTX~3060 serving batch at $\texttt{gpu\_mem}{=}0.85$ (peaking at $199.8\,$tok/s, parity with fused \texttt{kivi\_2b2b} at $+5.2\%$ higher capacity), preserves $100\%$ of the unreserved KV pool at default $\texttt{max\_num\_seqs}{=}256$ ($\texttt{gpu\_mem}{=}0.90$, $6.62\times$ idle / $5.59\times$ net active at $B{=}256$ under simultaneous and preemption stress), and unlocks simultaneous 128K serving of $B{=}5$ dense requests ($655\text{K}$ active KV where BF16 OOMs and \texttt{fp8} caps at $B{=}2$) and $B{=}16$ hybrid requests ($2.10\,$M active KV) on a single 34\,GB Intel Arc Pro B70.
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+\end{document}

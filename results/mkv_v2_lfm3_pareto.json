@@ -1,0 +1,55 @@
+{
+  "model": "LiquidAI/LFM3-1.7B",
+  "ruler_16k": {
+    "stock_bf16": {
+      "overall": 89.9,
+      "by_task": {
+        "mk_niah_16k": 100.0,
+        "mv_niah_16k": 94.8,
+        "vt_16k": 75.0
+      }
+    },
+    "kivi_g256_2b2b": {
+      "overall": 67.7,
+      "by_task": {
+        "mk_niah_16k": 95.8,
+        "mv_niah_16k": 61.5,
+        "vt_16k": 45.8
+      }
+    },
+    "tq_mse_nc_2b2b": {
+      "overall": 79.5,
+      "by_task": {
+        "mk_niah_16k": 100.0,
+        "mv_niah_16k": 96.9,
+        "vt_16k": 41.7
+      }
+    },
+    "mkv_v1_2b2b": {
+      "overall": 74.7,
+      "by_task": {
+        "mk_niah_16k": 100.0,
+        "mv_niah_16k": 90.6,
+        "vt_16k": 33.3
+      }
+    },
+    "mkv_v2_2b2b_gated": {
+      "overall": 83.3,
+      "by_task": {
+        "mk_niah_16k": 100.0,
+        "mv_niah_16k": 91.7,
+        "vt_16k": 58.3
+      }
+    },
+    "mkv_v2_3b2b_gated": {
+      "overall": 83.3,
+      "by_task": {
+        "mk_niah_16k": 100.0,
+        "mv_niah_16k": 95.8,
+        "vt_16k": 54.2
+      }
+    }
+  },
+  "longbench": {},
+  "elapsed_s": 444.5
+}

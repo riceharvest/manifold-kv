@@ -1,0 +1,65 @@
+{
+  "note": "INTERNAL ACCURACY-SIMULATION HARNESS ONLY (0 KV bytes saved; BF16 paged KV cache).",
+  "runs": {
+    "auto": {
+      "simulated_0_kv_bytes_saved": true,
+      "git_sha": "a3b7201f5",
+      "vllm_file": "/mnt/ssd/inkling2-workspace/vllm-manifold-kv/vllm/__init__.py",
+      "model": "/mnt/ssd/inkling2-workspace/Inkling-2-Mini",
+      "enforce_eager": false,
+      "load_s": 47.55,
+      "niah_2k_passkey": "749281",
+      "niah_2k_recalled": true,
+      "niah_2k_elapsed_s": 2.554,
+      "sample": " 749281\nThe European Space Agency coordinates Earth observation satellites monitoring ocean currents"
+    },
+    "fp8": {
+      "simulated_0_kv_bytes_saved": true,
+      "git_sha": "a3b7201f5",
+      "vllm_file": "/mnt/ssd/inkling2-workspace/vllm-manifold-kv/vllm/__init__.py",
+      "model": "/mnt/ssd/inkling2-workspace/Inkling-2-Mini",
+      "enforce_eager": false,
+      "load_s": 30.38,
+      "niah_2k_passkey": "749281",
+      "niah_2k_recalled": true,
+      "niah_2k_elapsed_s": 2.559,
+      "sample": " 749281\nThe European Space Agency coordinates Earth observation satellites monitoring ocean currents"
+    },
+    "nvfp4": {
+      "simulated_0_kv_bytes_saved": true,
+      "git_sha": "a3b7201f5",
+      "vllm_file": "/mnt/ssd/inkling2-workspace/vllm-manifold-kv/vllm/__init__.py",
+      "model": "/mnt/ssd/inkling2-workspace/Inkling-2-Mini",
+      "enforce_eager": false,
+      "load_s": 27.01,
+      "niah_2k_passkey": "749281",
+      "niah_2k_recalled": true,
+      "niah_2k_elapsed_s": 2.733,
+      "sample": " 749281\nThe European Space Agency coordinates Earth observation satellites monitoring ocean currents"
+    },
+    "manifold_5b5b_fp16": {
+      "simulated_0_kv_bytes_saved": true,
+      "git_sha": "a3b7201f5",
+      "vllm_file": "/mnt/ssd/inkling2-workspace/vllm-manifold-kv/vllm/__init__.py",
+      "model": "/mnt/ssd/inkling2-workspace/Inkling-2-Mini",
+      "enforce_eager": false,
+      "load_s": 28.82,
+      "niah_2k_passkey": "749281",
+      "niah_2k_recalled": true,
+      "niah_2k_elapsed_s": 2.578,
+      "sample": " 749281\nThe European Space Agency coordinates Earth observation satellites monitoring ocean currents"
+    },
+    "manifold_2b2b": {
+      "simulated_0_kv_bytes_saved": true,
+      "git_sha": "a3b7201f5",
+      "vllm_file": "/mnt/ssd/inkling2-workspace/vllm-manifold-kv/vllm/__init__.py",
+      "model": "/mnt/ssd/inkling2-workspace/Inkling-2-Mini",
+      "enforce_eager": false,
+      "load_s": 28.03,
+      "niah_2k_passkey": "749281",
+      "niah_2k_recalled": true,
+      "niah_2k_elapsed_s": 2.574,
+      "sample": " 749281\n\nThe European Space Agency coordinates Earth observation satellites monitoring ocean current"
+    }
+  }
+}

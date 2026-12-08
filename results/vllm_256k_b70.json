@@ -1,0 +1,19 @@
+{
+  "lfm3": {
+    "auto": {
+      "model": "LiquidAI/LFM3-1.7B",
+      "kv_cache_dtype": "auto",
+      "max_model_len": 262144,
+      "prompt_toks": 256000,
+      "num_gpu_blocks": 35251,
+      "block_size": 64,
+      "max_kv_tokens": 2256064,
+      "max_256k_seqs": 8.61,
+      "load_s": 15.05,
+      "ttft_s": 23.012,
+      "tot_s": 23.755,
+      "decode_s": 0.742,
+      "decode_tok_s": 41.77
+    }
+  }
+}

@@ -1,0 +1,202 @@
+{
+  "auto": {
+    "model": "/mnt/ssd/b70-prep/b70w4-orca-gptq",
+    "kv_cache_dtype": "auto",
+    "enforce_eager": false,
+    "load_s": 151.46,
+    "benchmarks": {
+      "B1_L2k": {
+        "ttft_s": 1.204,
+        "total_s": 4.974,
+        "decode_s": 3.769,
+        "per_req_tok_s": 33.69,
+        "agg_tok_s": 33.69,
+        "sample": "\n\n[req 1] Summarize the following:\nThe European Space Agency coordinates Earth o"
+      },
+      "B4_L2k": {
+        "ttft_s": 4.139,
+        "total_s": 8.466,
+        "decode_s": 4.327,
+        "per_req_tok_s": 29.35,
+        "agg_tok_s": 117.39,
+        "sample": "\n\n[req 1] Summarize the following:\nThe European Space Agency coordinates Earth o"
+      },
+      "B1_L8k": {
+        "ttft_s": 4.233,
+        "total_s": 8.237,
+        "decode_s": 4.004,
+        "per_req_tok_s": 31.72,
+        "agg_tok_s": 31.72,
+        "sample": "\n\nThe European Space Agency coordinates Earth observation satellites that monito"
+      },
+      "B4_L8k": {
+        "ttft_s": 16.929,
+        "total_s": 21.618,
+        "decode_s": 4.689,
+        "per_req_tok_s": 27.09,
+        "agg_tok_s": 108.35,
+        "sample": "\n\nThe European Space Agency coordinates Earth observation satellites that monito"
+      }
+    }
+  },
+  "fp8": {
+    "model": "/mnt/ssd/b70-prep/b70w4-orca-gptq",
+    "kv_cache_dtype": "fp8",
+    "enforce_eager": false,
+    "load_s": 166.8,
+    "benchmarks": {
+      "B1_L2k": {
+        "ttft_s": 1.227,
+        "total_s": 5.093,
+        "decode_s": 3.866,
+        "per_req_tok_s": 32.85,
+        "agg_tok_s": 32.85,
+        "sample": "\n\n[req 1] Summarize the following:\nThe European Space Agency coordinates Earth o"
+      },
+      "B4_L2k": {
+        "ttft_s": 4.191,
+        "total_s": 8.592,
+        "decode_s": 4.401,
+        "per_req_tok_s": 28.86,
+        "agg_tok_s": 115.44,
+        "sample": "\n\n[req 1] Summarize the following:\nThe European Space Agency coordinates Earth o"
+      },
+      "B1_L8k": {
+        "ttft_s": 4.405,
+        "total_s": 8.471,
+        "decode_s": 4.065,
+        "per_req_tok_s": 31.24,
+        "agg_tok_s": 31.24,
+        "sample": "\n\nThe European Space Agency coordinates Earth observation satellites that monito"
+      },
+      "B4_L8k": {
+        "ttft_s": 17.621,
+        "total_s": 22.237,
+        "decode_s": 4.616,
+        "per_req_tok_s": 27.52,
+        "agg_tok_s": 110.06,
+        "sample": "\n\nThe European Space Agency coordinates Earth observation satellites that monito"
+      }
+    }
+  },
+  "turboquant_4bit_nc": {
+    "model": "/mnt/ssd/b70-prep/b70w4-orca-gptq",
+    "kv_cache_dtype": "turboquant_4bit_nc",
+    "enforce_eager": false,
+    "load_s": 169.18,
+    "benchmarks": {
+      "B1_L2k": {
+        "ttft_s": 1.185,
+        "total_s": 5.079,
+        "decode_s": 3.894,
+        "per_req_tok_s": 32.61,
+        "agg_tok_s": 32.61,
+        "sample": "\n\n[req 1] Summarize the following:\nThe European Space Agency coordinates Earth o"
+      },
+      "B4_L2k": {
+        "ttft_s": 4.151,
+        "total_s": 8.822,
+        "decode_s": 4.671,
+        "per_req_tok_s": 27.19,
+        "agg_tok_s": 108.76,
+        "sample": "\n\n[req 1] Summarize the following:\nThe European Space Agency coordinates Earth o"
+      },
+      "B1_L8k": {
+        "ttft_s": 4.249,
+        "total_s": 8.638,
+        "decode_s": 4.389,
+        "per_req_tok_s": 28.94,
+        "agg_tok_s": 28.94,
+        "sample": "\n\nThe European Space Agency coordinates Earth observation satellites that monito"
+      },
+      "B4_L8k": {
+        "ttft_s": 16.982,
+        "total_s": 22.864,
+        "decode_s": 5.882,
+        "per_req_tok_s": 21.59,
+        "agg_tok_s": 86.37,
+        "sample": "\n\nThe European Space Agency coordinates Earth observation satellites that monito"
+      }
+    }
+  },
+  "manifold_5b5b_fp16": {
+    "model": "/mnt/ssd/b70-prep/b70w4-orca-gptq",
+    "kv_cache_dtype": "manifold_5b5b_fp16",
+    "enforce_eager": false,
+    "load_s": 160.34,
+    "benchmarks": {
+      "B1_L2k": {
+        "ttft_s": 1.18,
+        "total_s": 5.127,
+        "decode_s": 3.946,
+        "per_req_tok_s": 32.18,
+        "agg_tok_s": 32.18,
+        "sample": "\n\n[req 1] Summarize the following:\nThe European Space Agency coordinates Earth o"
+      },
+      "B4_L2k": {
+        "ttft_s": 4.145,
+        "total_s": 9.438,
+        "decode_s": 5.293,
+        "per_req_tok_s": 24.0,
+        "agg_tok_s": 95.98,
+        "sample": "\n\n[req 1] Summarize the following:\nThe European Space Agency coordinates Earth o"
+      },
+      "B1_L8k": {
+        "ttft_s": 4.237,
+        "total_s": 8.666,
+        "decode_s": 4.428,
+        "per_req_tok_s": 28.68,
+        "agg_tok_s": 28.68,
+        "sample": "\n\nThe European Space Agency coordinates Earth observation satellites that monito"
+      },
+      "B4_L8k": {
+        "ttft_s": 21.643,
+        "total_s": 26.963,
+        "decode_s": 5.32,
+        "per_req_tok_s": 23.87,
+        "agg_tok_s": 95.48,
+        "sample": "\n\nThe European Space Agency coordinates Earth observation satellites that monito"
+      }
+    }
+  },
+  "manifold_2b2b": {
+    "model": "/mnt/ssd/b70-prep/b70w4-orca-gptq",
+    "kv_cache_dtype": "manifold_2b2b",
+    "enforce_eager": false,
+    "load_s": 159.55,
+    "benchmarks": {
+      "B1_L2k": {
+        "ttft_s": 1.17,
+        "total_s": 5.093,
+        "decode_s": 3.923,
+        "per_req_tok_s": 32.37,
+        "agg_tok_s": 32.37,
+        "sample": "\n\n[req 1] Summarize the following:\nThe European Space Agency coordinates Earth o"
+      },
+      "B4_L2k": {
+        "ttft_s": 4.145,
+        "total_s": 8.893,
+        "decode_s": 4.748,
+        "per_req_tok_s": 26.75,
+        "agg_tok_s": 107.0,
+        "sample": "\n\n[req 1] Summarize the following:\nThe European Space Agency coordinates Earth o"
+      },
+      "B1_L8k": {
+        "ttft_s": 4.243,
+        "total_s": 8.612,
+        "decode_s": 4.369,
+        "per_req_tok_s": 29.07,
+        "agg_tok_s": 29.07,
+        "sample": "\n\n[req 1] Write a poem about the following:\nThe European Space Agency coordinate"
+      },
+      "B4_L8k": {
+        "ttft_s": 21.282,
+        "total_s": 26.494,
+        "decode_s": 5.212,
+        "per_req_tok_s": 24.37,
+        "agg_tok_s": 97.46,
+        "sample": "\n\n[req 1] Write a poem about the following: The European Space Agency coordinate"
+      }
+    }
+  }
+}

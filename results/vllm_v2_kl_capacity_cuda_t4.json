@@ -1,0 +1,80 @@
+{
+  "meta": {
+    "hardware": "Tesla T4",
+    "vllm_version": "0.34.0",
+    "vllm_file": "/usr/local/lib/python3.13/dist-packages/vllm/__init__.py",
+    "pr_commit": "d12957c129",
+    "model": "LiquidAI/LFM3-1.7B",
+    "dtype": "float16",
+    "enforce_eager": false,
+    "max_num_batched_tokens": 512
+  },
+  "runs": {
+    "auto": {
+      "load_s": 59.42,
+      "capacity": {
+        "block_size": 64,
+        "num_gpu_blocks": 14304,
+        "raw_kv_tokens": 915456
+      },
+      "accuracy_quantized_kv": {
+        "scored_tokens_pos_ge_512": 4390,
+        "ppl_pos_ge_512": 20.023,
+        "delta_ppl_vs_auto": 0.0,
+        "mean_top20_kl_vs_auto": 0.0,
+        "same_top1_pct": 100.0
+      }
+    },
+    "turboquant_4bit_nc": {
+      "error": "Engine core initialization failed. See root cause above. Failed core proc(s): {}"
+    },
+    "manifold_5b5b_fp16": {
+      "load_s": 96.25,
+      "capacity": {
+        "block_size": 64,
+        "num_gpu_blocks": 42758,
+        "raw_kv_tokens": 2736512
+      },
+      "accuracy_quantized_kv": {
+        "scored_tokens_pos_ge_512": 4390,
+        "ppl_pos_ge_512": 19.9831,
+        "delta_ppl_vs_auto": -0.0399,
+        "mean_top20_kl_vs_auto": 0.02198,
+        "median_top20_kl_vs_auto": 0.00446,
+        "same_top1_pct": 95.58
+      }
+    },
+    "manifold_4b4b": {
+      "load_s": 92.47,
+      "capacity": {
+        "block_size": 64,
+        "num_gpu_blocks": 53123,
+        "raw_kv_tokens": 3399872
+      },
+      "accuracy_quantized_kv": {
+        "scored_tokens_pos_ge_512": 4390,
+        "ppl_pos_ge_512": 20.1396,
+        "delta_ppl_vs_auto": 0.1166,
+        "mean_top20_kl_vs_auto": 0.050085,
+        "median_top20_kl_vs_auto": 0.014645,
+        "same_top1_pct": 92.41
+      }
+    },
+    "manifold_2b2b": {
+      "load_s": 88.86,
+      "capacity": {
+        "block_size": 128,
+        "num_gpu_blocks": 51561,
+        "raw_kv_tokens": 6599808
+      },
+      "accuracy_quantized_kv": {
+        "scored_tokens_pos_ge_512": 4390,
+        "ppl_pos_ge_512": 21.2083,
+        "delta_ppl_vs_auto": 1.1853,
+        "mean_top20_kl_vs_auto": 0.361424,
+        "median_top20_kl_vs_auto": 0.15657,
+        "same_top1_pct": 76.17
+      }
+    }
+  }
+}

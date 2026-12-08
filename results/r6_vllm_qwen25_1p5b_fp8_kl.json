@@ -1,0 +1,29 @@
+{
+  "runs": {
+    "auto": {
+      "vllm_file": "/tmp/vllm-cuda-overlay/vllm/__init__.py",
+      "model": "/mnt/ssd/models/Qwen2.5-1.5B-Instruct",
+      "kv_cache_dtype": "auto",
+      "max_num_seqs": 8,
+      "load_s": 14.63,
+      "capacity": {
+        "block_size": 16,
+        "num_gpu_blocks": 14156,
+        "raw_kv_tokens": 226496
+      },
+      "accuracy_full_vocab": {
+        "scored_tokens_pos_ge_512": 4528,
+        "vocab_size": 151936,
+        "ppl_pos_ge_512": 8.6408,
+        "delta_ppl_vs_auto": 0.0,
+        "mean_abs_dnll": 0.0,
+        "mean_full_kl_vs_auto": 0.0,
+        "median_full_kl_vs_auto": 0.0,
+        "same_top1_pct": 100.0
+      }
+    },
+    "fp8": {
+      "error": "[rank0]:     content = generate_ninja_build_for_op(\n[rank0]:               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n[rank0]:   File \"/mnt/ssd/vllm-audit/venv-pr69574/lib/python3.12/site-packages/flashinfer/jit/cpp_ext.py\", line 480, in generate_ninja_build_for_op\n[rank0]:     cuda_home = get_cuda_path()\n[rank0]:                 ^^^^^^^^^^^^^^^\n[rank0]:   File \"/mnt/ssd/vllm-audit/venv-pr69574/lib/python3.12/s"
+    }
+  }
+}

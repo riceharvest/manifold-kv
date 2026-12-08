@@ -1,0 +1,13 @@
+{
+  "gpu": "Tesla T4",
+  "triton_available": true,
+  "shape": [
+    256,
+    8,
+    128
+  ],
+  "bits": 2,
+  "max_abs_diff": 1.4901161193847656e-08,
+  "mean_abs_diff": 9.833911462919787e-11,
+  "passed": true
+}

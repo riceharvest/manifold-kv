@@ -1,0 +1,144 @@
+{
+  "runs": {
+    "auto": {
+      "git_sha": "6821f8e3d0",
+      "vllm_file": "/mnt/ssd/vllm-manifold-kv/vllm/__init__.py",
+      "model": "/mnt/ssd/b70-prep/b70w4-orca-gptq",
+      "gpu_memory_utilization": 0.88,
+      "enforce_eager": false,
+      "enable_prefix_caching": true,
+      "load_s": 180.59,
+      "capacity": {
+        "block_size": 832,
+        "num_gpu_blocks": 113,
+        "max_kv_tokens": 94016,
+        "max_concurrency_at_32k": 2.87
+      },
+      "accuracy": {
+        "n_decode_steps": 128,
+        "top1_match_vs_auto_pct": 100.0,
+        "mean_top20_kl_vs_auto": 0.0,
+        "first_step_top20_kl_vs_auto": 0.0
+      },
+      "ctx_16k_continuation": {
+        "supported": true,
+        "prompt_tokens": 15020,
+        "cold_prefill_16k_s": 9.082,
+        "prefix_cached_continuation_plus_64dec_s": 2.203,
+        "sample": "\n\nThe European Space Agency coordinates a fleet of Earth observation satellites "
+      }
+    },
+    "fp8": {
+      "git_sha": "6821f8e3d0",
+      "vllm_file": "/mnt/ssd/vllm-manifold-kv/vllm/__init__.py",
+      "model": "/mnt/ssd/b70-prep/b70w4-orca-gptq",
+      "gpu_memory_utilization": 0.88,
+      "enforce_eager": false,
+      "enable_prefix_caching": true,
+      "load_s": 145.5,
+      "capacity": {
+        "block_size": 1600,
+        "num_gpu_blocks": 117,
+        "max_kv_tokens": 187200,
+        "max_concurrency_at_32k": 5.71
+      },
+      "accuracy": {
+        "n_decode_steps": 128,
+        "first_step_top1_match_pct": 100.0,
+        "first_step_mean_kl_vs_auto": 6.548525,
+        "all_32step_token_match_pct": 84.38
+      },
+      "ctx_16k_continuation": {
+        "supported": true,
+        "prompt_tokens": 15020,
+        "cold_prefill_16k_s": 9.794,
+        "prefix_cached_continuation_plus_64dec_s": 2.593,
+        "sample": "\n\nThe European Space Agency coordinates a fleet of Earth observation satellites "
+      }
+    },
+    "turboquant_4bit_nc": {
+      "git_sha": "6821f8e3d0",
+      "vllm_file": "/mnt/ssd/vllm-manifold-kv/vllm/__init__.py",
+      "model": "/mnt/ssd/b70-prep/b70w4-orca-gptq",
+      "gpu_memory_utilization": 0.88,
+      "enforce_eager": false,
+      "enable_prefix_caching": true,
+      "load_s": 144.95,
+      "capacity": {
+        "block_size": 3072,
+        "num_gpu_blocks": 120,
+        "max_kv_tokens": 368640,
+        "max_concurrency_at_32k": 11.25
+      },
+      "accuracy": {
+        "n_decode_steps": 128,
+        "first_step_top1_match_pct": 100.0,
+        "first_step_mean_kl_vs_auto": 6.570016,
+        "all_32step_token_match_pct": 21.88
+      },
+      "ctx_16k_continuation": {
+        "supported": true,
+        "prompt_tokens": 15020,
+        "cold_prefill_16k_s": 8.865,
+        "prefix_cached_continuation_plus_64dec_s": 4.175,
+        "sample": "\n\nThe European Space Agency coordinates a fleet of Earth observation satellites "
+      }
+    },
+    "manifold_5b5b_fp16": {
+      "git_sha": "6821f8e3d0",
+      "vllm_file": "/mnt/ssd/vllm-manifold-kv/vllm/__init__.py",
+      "model": "/mnt/ssd/b70-prep/b70w4-orca-gptq",
+      "gpu_memory_utilization": 0.88,
+      "enforce_eager": false,
+      "enable_prefix_caching": true,
+      "load_s": 147.26,
+      "capacity": {
+        "block_size": 2496,
+        "num_gpu_blocks": 119,
+        "max_kv_tokens": 297024,
+        "max_concurrency_at_32k": 9.06
+      },
+      "accuracy": {
+        "n_decode_steps": 128,
+        "first_step_top1_match_pct": 100.0,
+        "first_step_mean_kl_vs_auto": 6.586578,
+        "all_32step_token_match_pct": 100.0
+      },
+      "ctx_16k_continuation": {
+        "supported": true,
+        "prompt_tokens": 15020,
+        "cold_prefill_16k_s": 17.99,
+        "prefix_cached_continuation_plus_64dec_s": 5.853,
+        "sample": "\n\nThe European Space Agency coordinates a fleet of Earth observation satellites "
+      }
+    },
+    "manifold_2b2b": {
+      "git_sha": "6821f8e3d0",
+      "vllm_file": "/mnt/ssd/vllm-manifold-kv/vllm/__init__.py",
+      "model": "/mnt/ssd/b70-prep/b70w4-orca-gptq",
+      "gpu_memory_utilization": 0.88,
+      "enforce_eager": false,
+      "enable_prefix_caching": true,
+      "load_s": 141.17,
+      "capacity": {
+        "block_size": 6080,
+        "num_gpu_blocks": 120,
+        "max_kv_tokens": 729600,
+        "max_concurrency_at_32k": 22.27
+      },
+      "accuracy": {
+        "n_decode_steps": 128,
+        "first_step_top1_match_pct": 100.0,
+        "first_step_mean_kl_vs_auto": 6.5265,
+        "all_32step_token_match_pct": 39.06
+      },
+      "ctx_16k_continuation": {
+        "supported": true,
+        "prompt_tokens": 15020,
+        "cold_prefill_16k_s": 16.996,
+        "prefix_cached_continuation_plus_64dec_s": 7.388,
+        "sample": "\n\nThe European Space Agency coordinates a fleet of Earth observation satellites "
+      }
+    }
+  }
+}

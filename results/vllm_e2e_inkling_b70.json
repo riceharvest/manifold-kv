@@ -1,0 +1,92 @@
+{
+  "manifold_5b5b_fp16": {
+    "model": "/mnt/ssd/inkling2-workspace/Inkling-2-Mini",
+    "kv_cache_dtype": "manifold_5b5b_fp16",
+    "platform": "xpu",
+    "load_s": 96.14,
+    "gen_s": 17.4,
+    "total_gen_toks": 192,
+    "tok_per_s": 11.04,
+    "niah_pass": true,
+    "outputs": [
+      "7492-DELTA-881\nThe European Space Agency coordinates Earth observation satellites monitoring ocean currents, atmospheric chemistry, and polar ice sheets. The European Space Agency coordinates Earth observation satellites monitoring ocean currents, atmospheric chemistry, and polar ice sheets. The European Space Agency coordinates Earth observation satellites monitoring ocean currents,",
+      "sobes.tech AI\n\nAnswer from AI\n\nHadamard rotation helps reduce the dynamic range of values in the KV cache, making quantization to low bit depth more accurate. It spreads the energy of the vector across all components, reducing the influence of outliers and improving the stability of quantization.\n\nIn short:",
+      "Question: Write a Python one-liner to compute the dot product of two lists a and b:\n\nSample Input:\n\n```\na = [1, 2, 3]\nb = [4, 5, 6]\n```\n\nSample Output:\n\n`32`\n\nAnswer:"
+    ]
+  },
+  "auto": {
+    "model": "/mnt/ssd/inkling2-workspace/Inkling-2-Mini",
+    "kv_cache_dtype": "auto",
+    "platform": "xpu",
+    "load_s": 33.2,
+    "gen_s": 8.84,
+    "total_gen_toks": 192,
+    "tok_per_s": 21.73,
+    "niah_pass": true,
+    "outputs": [
+      "7492-DELTA-881\nThe European Space Agency coordinates Earth observation satellites monitoring ocean currents, atmospheric chemistry, and polar ice sheets. The European Space Agency coordinates Earth observation satellites monitoring ocean currents, atmospheric chemistry, and polar ice sheets. The European Space Agency coordinates Earth observation satellites monitoring ocean currents,",
+      "sobes.tech AI\n\nAnswer from AI\n\nHadamard rotation helps reduce the dynamic range of values in the KV cache, making quantization to low bit depth more accurate. It spreads the energy of the vector across all components, reducing the influence of outliers and improving the stability of quantization.\n\nIn short:",
+      "Question: Write a Python one-liner to compute the dot product of two lists a and b:\n\nSample Input:\n\n```\na = [1, 2, 3]\nb = [4, 5, 6]\n```\n\nSample Output:\n\n`32`\n\nAnswer:"
+    ]
+  },
+  "manifold_4b4b": {
+    "model": "/mnt/ssd/inkling2-workspace/Inkling-2-Mini",
+    "kv_cache_dtype": "manifold_4b4b",
+    "platform": "xpu",
+    "load_s": 29.5,
+    "gen_s": 11.23,
+    "total_gen_toks": 192,
+    "tok_per_s": 17.1,
+    "niah_pass": true,
+    "outputs": [
+      "7492-DELTA-881\nThe European Space Agency coordinates Earth observation satellites monitoring ocean currents, atmospheric chemistry, and polar ice sheets. The European Space Agency coordinates Earth observation satellites monitoring ocean currents, atmospheric chemistry, and polar ice sheets. The European Space Agency coordinates Earth observation satellites monitoring ocean currents,",
+      "sobes.tech AI\n\nAnswer from AI\n\nHadamard rotation helps reduce the dynamic range of values in the KV cache, making them more uniform and less sensitive to quantization errors. This allows for more accurate representation of data with a small number of bits, improving the quality of low-bit quantization.\n\nIn",
+      "Question: Write a Python one-liner to compute the dot product of two lists a and b:\n\nSample Input:\n\n```\na = [1, 2, 3]\nb = [4, 5, 6]\n```\n\nSample Output:\n\n`32`\n\nAnswer:"
+    ]
+  },
+  "manifold_2b2b": {
+    "model": "/mnt/ssd/inkling2-workspace/Inkling-2-Mini",
+    "kv_cache_dtype": "manifold_2b2b",
+    "platform": "xpu",
+    "load_s": 30.45,
+    "gen_s": 11.13,
+    "total_gen_toks": 192,
+    "tok_per_s": 17.25,
+    "niah_pass": true,
+    "outputs": [
+      "7492-DELTA-881\nThe European Space Agency coordinates Earth observation satellites monitoring ocean currents, atmospheric chemistry, and polar ice sheets. The European Space Agency coordinates Earth observation satellites monitoring ocean currents, atmospheric chemistry, and polar ice sheets. The European Space Agency coordinates Earth observation satellites monitoring ocean currents,",
+      "sobes.tech AI\n\nAnswer from AI\n\nHadamard rotation helps reduce the dynamic range of values in the KV cache, making quantization to low bit depth more accurate. It spreads the energy of the signal across all components, reducing the influence of outliers and improving the uniformity of the distribution of values.",
+      "\u2022 a = [1, 2, 3]\n  \u2022 b = [4, 5, 6]\n\nExpected output: 32\n\n  \u2022 1\n    What have you tried? \u2013\u00a0user2357112 May 17 '18 at 15:09"
+    ]
+  },
+  "fp8": {
+    "model": "/mnt/ssd/inkling2-workspace/Inkling-2-Mini",
+    "kv_cache_dtype": "fp8",
+    "platform": "xpu",
+    "load_s": 29.04,
+    "gen_s": 7.41,
+    "total_gen_toks": 192,
+    "tok_per_s": 25.92,
+    "niah_pass": true,
+    "outputs": [
+      "7492-DELTA-881\nThe European Space Agency coordinates Earth observation satellites monitoring ocean currents, atmospheric chemistry, and polar ice sheets. The European Space Agency coordinates Earth observation satellites monitoring ocean currents, atmospheric chemistry, and polar ice sheets. The European Space Agency coordinates Earth observation satellites monitoring ocean currents,",
+      "sobes.tech AI\n\nAnswer from AI\n\nHadamard rotation helps reduce the dynamic range of values in the KV cache, making quantization to low bit depth more accurate. It spreads the energy of the vector across all components, reducing the influence of outliers and improving the stability of quantization.\n\nIn short:",
+      "Question: Write a Python one-liner to compute the dot product of two lists a and b:\n\nSample Input:\n\n```\na = [1, 2, 3]\nb = [4, 5, 6]\n```\n\nSample Output:\n\n`32`\n\nAnswer:"
+    ]
+  },
+  "nvfp4": {
+    "model": "/mnt/ssd/inkling2-workspace/Inkling-2-Mini",
+    "kv_cache_dtype": "nvfp4",
+    "platform": "xpu",
+    "load_s": 78.9,
+    "gen_s": 9.94,
+    "total_gen_toks": 192,
+    "tok_per_s": 19.31,
+    "niah_pass": true,
+    "outputs": [
+      "7492-DELTA-881\nThe European Space Agency coordinates Earth observation satellites monitoring ocean currents, atmospheric chemistry, and polar ice sheets. The European Space Agency coordinates Earth observation satellites monitoring ocean currents, atmospheric chemistry, and polar ice sheets. The European Space Agency coordinates Earth observation satellites monitoring ocean currents,",
+      "sobes.tech AI\n\nAnswer from AI\n\nHadamard rotation helps reduce the dynamic range of values in the KV cache, making quantization to low bit depth more accurate. This is because the rotation spreads the energy of the vector across all components, reducing the influence of outliers and making the distribution of values more uniform",
+      "Question: Write a Python one-liner to compute the dot product of two lists a and b:\n\nSample Input:\n\n```\na = [1, 2, 3]\nb = [4, 5, 6]\n```\n\nSample Output:\n\n`32`\n\nAnswer:"
+    ]
+  }
+}

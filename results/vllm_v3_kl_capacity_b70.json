@@ -1,0 +1,133 @@
+{
+  "runs": {
+    "auto": {
+      "git_sha": "6821f8e3d0",
+      "vllm_file": "/mnt/ssd/vllm-manifold-kv/vllm/__init__.py",
+      "model": "/mnt/ssd/b70-prep/b70w4-orca-gptq",
+      "max_num_batched_tokens": 512,
+      "gpu_memory_utilization": 0.88,
+      "enforce_eager": false,
+      "load_s": 194.48,
+      "capacity": {
+        "block_size": 832,
+        "num_gpu_blocks": 120,
+        "raw_kv_tokens": 99840,
+        "hybrid_concurrency_32k": 2.61,
+        "hybrid_max_reqs_32k": 2,
+        "hybrid_concurrency_128k": 0.73,
+        "hybrid_max_reqs_128k": 0
+      },
+      "accuracy_quantized_kv": {
+        "scored_tokens_pos_ge_512": 4495,
+        "ppl_pos_ge_512": 6.0186,
+        "delta_ppl_vs_auto": 0.0,
+        "mean_top20_kl_vs_auto": 0.0,
+        "same_top1_pct": 100.0
+      }
+    },
+    "fp8": {
+      "git_sha": "6821f8e3d0",
+      "vllm_file": "/mnt/ssd/vllm-manifold-kv/vllm/__init__.py",
+      "model": "/mnt/ssd/b70-prep/b70w4-orca-gptq",
+      "max_num_batched_tokens": 512,
+      "gpu_memory_utilization": 0.88,
+      "enforce_eager": false,
+      "load_s": 187.37,
+      "capacity": {
+        "block_size": 1600,
+        "num_gpu_blocks": 124,
+        "raw_kv_tokens": 198400,
+        "hybrid_concurrency_32k": 4.59,
+        "hybrid_max_reqs_32k": 4,
+        "hybrid_concurrency_128k": 1.41,
+        "hybrid_max_reqs_128k": 1
+      },
+      "accuracy_quantized_kv": {
+        "scored_tokens_pos_ge_512": 4495,
+        "ppl_pos_ge_512": 6.0299,
+        "delta_ppl_vs_auto": 0.0113,
+        "mean_top20_kl_vs_auto": 0.003221,
+        "median_top20_kl_vs_auto": 0.000553,
+        "same_top1_pct": 98.58
+      }
+    },
+    "turboquant_4bit_nc": {
+      "git_sha": "6821f8e3d0",
+      "vllm_file": "/mnt/ssd/vllm-manifold-kv/vllm/__init__.py",
+      "model": "/mnt/ssd/b70-prep/b70w4-orca-gptq",
+      "max_num_batched_tokens": 512,
+      "gpu_memory_utilization": 0.88,
+      "enforce_eager": false,
+      "load_s": 184.6,
+      "capacity": {
+        "block_size": 3072,
+        "num_gpu_blocks": 127,
+        "raw_kv_tokens": 390144,
+        "hybrid_concurrency_32k": 7.47,
+        "hybrid_max_reqs_32k": 7,
+        "hybrid_concurrency_128k": 2.59,
+        "hybrid_max_reqs_128k": 2
+      },
+      "accuracy_quantized_kv": {
+        "scored_tokens_pos_ge_512": 4495,
+        "ppl_pos_ge_512": 6.034,
+        "delta_ppl_vs_auto": 0.0154,
+        "mean_top20_kl_vs_auto": 0.006674,
+        "median_top20_kl_vs_auto": 0.001593,
+        "same_top1_pct": 97.91
+      }
+    },
+    "manifold_5b5b_fp16": {
+      "git_sha": "6821f8e3d0",
+      "vllm_file": "/mnt/ssd/vllm-manifold-kv/vllm/__init__.py",
+      "model": "/mnt/ssd/b70-prep/b70w4-orca-gptq",
+      "max_num_batched_tokens": 512,
+      "gpu_memory_utilization": 0.88,
+      "enforce_eager": false,
+      "load_s": 156.71,
+      "capacity": {
+        "block_size": 2496,
+        "num_gpu_blocks": 126,
+        "raw_kv_tokens": 314496,
+        "hybrid_concurrency_32k": 6.3,
+        "hybrid_max_reqs_32k": 6,
+        "hybrid_concurrency_128k": 2.14,
+        "hybrid_max_reqs_128k": 2
+      },
+      "accuracy_quantized_kv": {
+        "scored_tokens_pos_ge_512": 4495,
+        "ppl_pos_ge_512": 6.0284,
+        "delta_ppl_vs_auto": 0.0098,
+        "mean_top20_kl_vs_auto": 0.004248,
+        "median_top20_kl_vs_auto": 0.000954,
+        "same_top1_pct": 98.42
+      }
+    },
+    "manifold_2b2b": {
+      "git_sha": "6821f8e3d0",
+      "vllm_file": "/mnt/ssd/vllm-manifold-kv/vllm/__init__.py",
+      "model": "/mnt/ssd/b70-prep/b70w4-orca-gptq",
+      "max_num_batched_tokens": 512,
+      "gpu_memory_utilization": 0.88,
+      "enforce_eager": false,
+      "load_s": 156.15,
+      "capacity": {
+        "block_size": 6080,
+        "num_gpu_blocks": 127,
+        "raw_kv_tokens": 772160,
+        "hybrid_concurrency_32k": 10.58,
+        "hybrid_max_reqs_32k": 10,
+        "hybrid_concurrency_128k": 4.54,
+        "hybrid_max_reqs_128k": 4
+      },
+      "accuracy_quantized_kv": {
+        "scored_tokens_pos_ge_512": 4495,
+        "ppl_pos_ge_512": 6.2411,
+        "delta_ppl_vs_auto": 0.2225,
+        "mean_top20_kl_vs_auto": 0.049223,
+        "median_top20_kl_vs_auto": 0.019109,
+        "same_top1_pct": 92.41
+      }
+    }
+  }
+}

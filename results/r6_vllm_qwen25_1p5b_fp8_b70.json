@@ -1,0 +1,48 @@
+{
+  "runs": {
+    "auto": {
+      "vllm_file": "/mnt/ssd/vllm-manifold-kv/vllm/__init__.py",
+      "model": "/mnt/ssd/models/Qwen2.5-1.5B-Instruct",
+      "kv_cache_dtype": "auto",
+      "max_num_seqs": 8,
+      "load_s": 77.61,
+      "capacity": {
+        "block_size": 64,
+        "num_gpu_blocks": 12756,
+        "raw_kv_tokens": 816384
+      },
+      "accuracy_full_vocab": {
+        "scored_tokens_pos_ge_512": 4528,
+        "vocab_size": 151936,
+        "ppl_pos_ge_512": 8.6446,
+        "delta_ppl_vs_auto": 0.0,
+        "mean_abs_dnll": 0.0,
+        "mean_full_kl_vs_auto": 0.0,
+        "median_full_kl_vs_auto": 0.0,
+        "same_top1_pct": 100.0
+      }
+    },
+    "fp8": {
+      "vllm_file": "/mnt/ssd/vllm-manifold-kv/vllm/__init__.py",
+      "model": "/mnt/ssd/models/Qwen2.5-1.5B-Instruct",
+      "kv_cache_dtype": "fp8",
+      "max_num_seqs": 8,
+      "load_s": 78.72,
+      "capacity": {
+        "block_size": 64,
+        "num_gpu_blocks": 25512,
+        "raw_kv_tokens": 1632768
+      },
+      "accuracy_full_vocab": {
+        "scored_tokens_pos_ge_512": 4528,
+        "vocab_size": 151936,
+        "ppl_pos_ge_512": 47.9096,
+        "delta_ppl_vs_auto": 39.265,
+        "mean_abs_dnll": 1.89377,
+        "mean_full_kl_vs_auto": 1.684928,
+        "median_full_kl_vs_auto": 0.92102,
+        "same_top1_pct": 49.93
+      }
+    }
+  }
+}

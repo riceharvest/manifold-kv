@@ -1,0 +1,75 @@
+{
+  "runs": {
+    "auto": {
+      "vllm_file": "/tmp/vllm-cuda-overlay/vllm/__init__.py",
+      "device": "NVIDIA GeForce RTX 3060",
+      "model": "/mnt/ssd/models/Qwen3-4B-Instruct-2507",
+      "kv_cache_dtype": "auto",
+      "max_num_seqs": 16,
+      "gpu_memory_utilization": 0.88,
+      "num_gpu_blocks": 2422,
+      "block_size": 16,
+      "max_kv_tokens": 38752,
+      "load_s": 46.49,
+      "regimes": {
+        "B1_L16K": {
+          "batch": 1,
+          "prompt_len": 16000,
+          "n_decode": 64,
+          "ttft_s": 8.248,
+          "decode_s": 1.501,
+          "gen_tokens_in_window": 63,
+          "agg_decode_tok_s": 41.98,
+          "per_req_decode_tok_s": 41.98
+        },
+        "B2_L8K": {
+          "batch": 2,
+          "prompt_len": 8192,
+          "n_decode": 64,
+          "ttft_s": 6.831,
+          "decode_s": 1.51,
+          "gen_tokens_in_window": 121,
+          "agg_decode_tok_s": 80.14,
+          "per_req_decode_tok_s": 40.07
+        },
+        "B4_L8K": {
+          "batch": 4,
+          "prompt_len": 8192,
+          "n_decode": 64,
+          "ttft_s": 13.986,
+          "decode_s": 1.984,
+          "gen_tokens_in_window": 227,
+          "agg_decode_tok_s": 114.39,
+          "per_req_decode_tok_s": 28.6
+        },
+        "B8_L8K": {
+          "oom": true,
+          "batch": 8,
+          "prompt_len": 8192,
+          "need_toks": 66176
+        },
+        "B8_L12K": {
+          "oom": true,
+          "batch": 8,
+          "prompt_len": 12288,
+          "need_toks": 98944
+        },
+        "B8_L16K": {
+          "oom": true,
+          "batch": 8,
+          "prompt_len": 16000,
+          "need_toks": 128640
+        }
+      }
+    },
+    "turboquant_4bit_nc": {
+      "error": "              ^^^^^^^^^^^^^\n  File \"/tmp/vllm-cuda-overlay/vllm/v1/engine/llm_engine.py\", line 327, in step\n    outputs = self.engine_core.get_output()\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/vllm-cuda-overlay/vllm/v1/engine/core_client.py\", line 996, in get_output\n    raise self._format_exception(outputs) from None\nvllm.v1.engine.exceptions.EngineDeadError: EngineCore encountered an issue. See stack trace (above) for the root cause.\n(MainProcess pid=586997) INFO 12-08 10:22:13 "
+    },
+    "turboquant_3bit_nc": {
+      "error": "              ^^^^^^^^^^^^^\n  File \"/tmp/vllm-cuda-overlay/vllm/v1/engine/llm_engine.py\", line 327, in step\n    outputs = self.engine_core.get_output()\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/vllm-cuda-overlay/vllm/v1/engine/core_client.py\", line 996, in get_output\n    raise self._format_exception(outputs) from None\nvllm.v1.engine.exceptions.EngineDeadError: EngineCore encountered an issue. See stack trace (above) for the root cause.\n(MainProcess pid=587732) INFO 12-08 10:22:55 "
+    },
+    "kivi_2b2b": {
+      "error": "                   ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/vllm-cuda-overlay/vllm/v1/engine/llm_engine.py\", line 327, in step\n    outputs = self.engine_core.get_output()\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/vllm-cuda-overlay/vllm/v1/engine/core_client.py\", line 996, in get_output\n    raise self._format_exception(outputs) from None\nvllm.v1.engine.exceptions.EngineDeadError: EngineCore encountered an issue. See stack trace (above) for the root cause.\n(MainProcess pid=588516) INFO 1"
+    }
+  }
+}

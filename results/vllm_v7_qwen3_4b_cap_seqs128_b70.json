@@ -1,0 +1,108 @@
+{
+  "runs": {
+    "auto_seqs128": {
+      "vllm_file": "/mnt/ssd/vllm-manifold-kv/vllm/__init__.py",
+      "model": "/mnt/ssd/models/Qwen3-4B-Instruct-2507",
+      "kv_cache_dtype": "auto",
+      "max_num_seqs": 128,
+      "load_s": 103.98,
+      "capacity": {
+        "block_size": 64,
+        "num_gpu_blocks": 1818,
+        "raw_kv_tokens": 116352
+      },
+      "accuracy_full_vocab": {}
+    },
+    "fp8_seqs128": {
+      "vllm_file": "/mnt/ssd/vllm-manifold-kv/vllm/__init__.py",
+      "model": "/mnt/ssd/models/Qwen3-4B-Instruct-2507",
+      "kv_cache_dtype": "fp8",
+      "max_num_seqs": 128,
+      "load_s": 109.52,
+      "capacity": {
+        "block_size": 64,
+        "num_gpu_blocks": 3629,
+        "raw_kv_tokens": 232256
+      },
+      "accuracy_full_vocab": {}
+    },
+    "turboquant_4bit_nc_seqs128": {
+      "vllm_file": "/mnt/ssd/vllm-manifold-kv/vllm/__init__.py",
+      "model": "/mnt/ssd/models/Qwen3-4B-Instruct-2507",
+      "kv_cache_dtype": "turboquant_4bit_nc",
+      "max_num_seqs": 128,
+      "load_s": 110.11,
+      "capacity": {
+        "block_size": 128,
+        "num_gpu_blocks": 2639,
+        "raw_kv_tokens": 337792
+      },
+      "accuracy_full_vocab": {}
+    },
+    "turboquant_3bit_nc_seqs128": {
+      "vllm_file": "/mnt/ssd/vllm-manifold-kv/vllm/__init__.py",
+      "model": "/mnt/ssd/models/Qwen3-4B-Instruct-2507",
+      "kv_cache_dtype": "turboquant_3bit_nc",
+      "max_num_seqs": 128,
+      "load_s": 111.28,
+      "capacity": {
+        "block_size": 128,
+        "num_gpu_blocks": 3148,
+        "raw_kv_tokens": 402944
+      },
+      "accuracy_full_vocab": {}
+    },
+    "kivi_2b2b_seqs128": {
+      "vllm_file": "/mnt/ssd/vllm-manifold-kv/vllm/__init__.py",
+      "model": "/mnt/ssd/models/Qwen3-4B-Instruct-2507",
+      "kv_cache_dtype": "kivi_2b2b",
+      "max_num_seqs": 128,
+      "load_s": 154.75,
+      "capacity": {
+        "block_size": 64,
+        "num_gpu_blocks": 10475,
+        "raw_kv_tokens": 670400
+      },
+      "accuracy_full_vocab": {}
+    },
+    "manifold_5b5b_fp16_seqs128": {
+      "vllm_file": "/mnt/ssd/vllm-manifold-kv/vllm/__init__.py",
+      "model": "/mnt/ssd/models/Qwen3-4B-Instruct-2507",
+      "kv_cache_dtype": "manifold_5b5b_fp16",
+      "max_num_seqs": 128,
+      "load_s": 212.58,
+      "capacity": {
+        "block_size": 64,
+        "num_gpu_blocks": 4964,
+        "raw_kv_tokens": 317696
+      },
+      "accuracy_full_vocab": {}
+    },
+    "manifold_4b4b_seqs128": {
+      "vllm_file": "/mnt/ssd/vllm-manifold-kv/vllm/__init__.py",
+      "model": "/mnt/ssd/models/Qwen3-4B-Instruct-2507",
+      "kv_cache_dtype": "manifold_4b4b",
+      "max_num_seqs": 128,
+      "load_s": 198.61,
+      "capacity": {
+        "block_size": 64,
+        "num_gpu_blocks": 6132,
+        "raw_kv_tokens": 392448
+      },
+      "accuracy_full_vocab": {}
+    },
+    "manifold_2b2b_seqs128": {
+      "vllm_file": "/mnt/ssd/vllm-manifold-kv/vllm/__init__.py",
+      "model": "/mnt/ssd/models/Qwen3-4B-Instruct-2507",
+      "kv_cache_dtype": "manifold_2b2b",
+      "max_num_seqs": 128,
+      "load_s": 191.2,
+      "capacity": {
+        "block_size": 64,
+        "num_gpu_blocks": 11635,
+        "raw_kv_tokens": 744640
+      },
+      "accuracy_full_vocab": {}
+    }
+  }
+}

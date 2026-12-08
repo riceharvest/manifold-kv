@@ -1,0 +1,103 @@
+{
+  "qwen38_27b_q4km": {
+    "git_sha": "8ac1683e2",
+    "model": "/mnt/ssd/models/qwen38-27b/Qwen3.8-27B-UD-Q4_K_M.gguf",
+    "corpus": "/home/dario/b70_prep/bolt/data/wiki.test.raw",
+    "backend": "Vulkan1 weights (-ngl 99) + matched CPU FlashAttention KV (-nkvo -fa on on ALL types); note: no unbiased V rescaling in llama.cpp",
+    "ctx": 512,
+    "chunks": 40,
+    "results": {
+      "f16": {
+        "ppl": 5.9066,
+        "ppl_stderr": 0.13959,
+        "elapsed_s": 82.58,
+        "bpw": 16.0,
+        "ratio_vs_f16": 1.0
+      },
+      "q8_0": {
+        "ppl": 5.909549,
+        "ppl_stderr": 0.139658,
+        "paired_delta_ppl": 0.005599,
+        "paired_delta_ppl_stderr": 0.002602,
+        "mean_kld": 0.000357,
+        "mean_kld_stderr": 1.3e-05,
+        "median_kld": 0.000223,
+        "max_kld": 0.097334,
+        "same_top1_pct": 98.775,
+        "elapsed_s": 58.88,
+        "bpw": 8.5,
+        "ratio_vs_f16": 1.88
+      },
+      "f8_e4m3": {
+        "ppl": 5.913482,
+        "ppl_stderr": 0.139848,
+        "paired_delta_ppl": 0.009532,
+        "paired_delta_ppl_stderr": 0.003511,
+        "mean_kld": 0.000952,
+        "mean_kld_stderr": 2.8e-05,
+        "median_kld": 0.000526,
+        "max_kld": 0.143049,
+        "same_top1_pct": 98.176,
+        "elapsed_s": 145.16,
+        "bpw": 8.0,
+        "ratio_vs_f16": 2.0
+      },
+      "q5_1": {
+        "ppl": 5.913492,
+        "ppl_stderr": 0.13982,
+        "paired_delta_ppl": 0.009542,
+        "paired_delta_ppl_stderr": 0.003548,
+        "mean_kld": 0.001173,
+        "mean_kld_stderr": 0.000138,
+        "median_kld": 0.000621,
+        "max_kld": 1.381907,
+        "same_top1_pct": 98.167,
+        "elapsed_s": 57.05,
+        "bpw": 6.0,
+        "ratio_vs_f16": 2.67
+      },
+      "q5_0": {
+        "ppl": 5.916254,
+        "ppl_stderr": 0.139843,
+        "paired_delta_ppl": 0.012305,
+        "paired_delta_ppl_stderr": 0.003775,
+        "mean_kld": 0.001356,
+        "mean_kld_stderr": 0.00014,
+        "median_kld": 0.000718,
+        "max_kld": 1.371031,
+        "same_top1_pct": 97.941,
+        "elapsed_s": 55.19,
+        "bpw": 5.5,
+        "ratio_vs_f16": 2.91
+      },
+      "q4_0": {
+        "ppl": 5.92299,
+        "ppl_stderr": 0.140044,
+        "paired_delta_ppl": 0.019041,
+        "paired_delta_ppl_stderr": 0.005342,
+        "mean_kld": 0.002953,
+        "mean_kld_stderr": 0.000113,
+        "median_kld": 0.001653,
+        "max_kld": 0.995659,
+        "same_top1_pct": 97.049,
+        "elapsed_s": 53.19,
+        "bpw": 4.5,
+        "ratio_vs_f16": 3.56
+      },
+      "manifold_2b": {
+        "ppl": 6.101192,
+        "ppl_stderr": 0.145141,
+        "paired_delta_ppl": 0.197243,
+        "paired_delta_ppl_stderr": 0.021118,
+        "mean_kld": 0.045159,
+        "mean_kld_stderr": 0.001037,
+        "median_kld": 0.022141,
+        "max_kld": 3.290744,
+        "same_top1_pct": 90.745,
+        "elapsed_s": 335.08,
+        "bpw": 2.125,
+        "ratio_vs_f16": 7.53
+      }
+    }
+  }
+}

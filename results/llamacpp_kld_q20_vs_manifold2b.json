@@ -1,0 +1,45 @@
+{
+  "git_sha": "8ac1683e2 (+temporary GGML_TYPE_Q2_0 in arg.cpp for matched A/B)",
+  "model": "/mnt/ssd/models/qwen38-27b/Qwen3.8-27B-UD-Q4_K_M.gguf",
+  "corpus": "/home/dario/b70_prep/bolt/data/wiki.test.raw",
+  "backend": "Vulkan1 weights (-ngl 99) + matched CPU FlashAttention KV (-nkvo -fa on on ALL types)",
+  "ctx": 512,
+  "chunks": 20,
+  "results": {
+    "f16": {
+      "ppl": 6.9143,
+      "ppl_stderr": 0.23935,
+      "elapsed_s": 31.12,
+      "bpw": 16.0,
+      "ratio_vs_f16": 1.0
+    },
+    "q2_0": {
+      "ppl": 8.584337,
+      "ppl_stderr": 0.317042,
+      "paired_delta_ppl": 1.672112,
+      "paired_delta_ppl_stderr": 0.114582,
+      "mean_kld": 0.216652,
+      "mean_kld_stderr": 0.005895,
+      "median_kld": 0.107617,
+      "max_kld": 8.353856,
+      "same_top1_pct": 79.745,
+      "elapsed_s": 54.18,
+      "bpw": 2.25,
+      "ratio_vs_f16": 7.11
+    },
+    "manifold_2b": {
+      "ppl": 7.119957,
+      "ppl_stderr": 0.246991,
+      "paired_delta_ppl": 0.207732,
+      "paired_delta_ppl_stderr": 0.033197,
+      "mean_kld": 0.042582,
+      "mean_kld_stderr": 0.001312,
+      "median_kld": 0.023208,
+      "max_kld": 3.290744,
+      "same_top1_pct": 90.471,
+      "elapsed_s": 163.86,
+      "bpw": 2.125,
+      "ratio_vs_f16": 7.53
+    }
+  }
+}

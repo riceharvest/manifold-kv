@@ -1,0 +1,454 @@
+{
+  "runs": {
+    "auto": {
+      "vllm_file": "/tmp/vllm-cuda-overlay/vllm/__init__.py",
+      "device": "NVIDIA GeForce RTX 3060",
+      "model": "/mnt/ssd/models/Qwen3-4B-Instruct-2507",
+      "kv_cache_dtype": "auto",
+      "max_num_seqs": 16,
+      "gpu_memory_utilization": 0.7,
+      "num_gpu_blocks": 1284,
+      "block_size": 16,
+      "max_kv_tokens": 20544,
+      "load_s": 51.31,
+      "regimes": {
+        "B1_L16K": {
+          "batch": 1,
+          "prompt_len": 16000,
+          "n_decode": 64,
+          "ttft_s": 17.621,
+          "decode_s": 3.271,
+          "gen_tokens_in_window": 63,
+          "agg_decode_tok_s": 19.26,
+          "per_req_decode_tok_s": 19.26
+        },
+        "B2_L8K": {
+          "batch": 2,
+          "prompt_len": 8192,
+          "n_decode": 64,
+          "ttft_s": 15.341,
+          "decode_s": 3.302,
+          "gen_tokens_in_window": 121,
+          "agg_decode_tok_s": 36.64,
+          "per_req_decode_tok_s": 18.32
+        },
+        "B4_L8K": {
+          "oom": true,
+          "batch": 4,
+          "prompt_len": 8192,
+          "need_toks": 33088
+        },
+        "B8_L8K": {
+          "oom": true,
+          "batch": 8,
+          "prompt_len": 8192,
+          "need_toks": 66176
+        },
+        "B8_L12K": {
+          "oom": true,
+          "batch": 8,
+          "prompt_len": 12288,
+          "need_toks": 98944
+        },
+        "B8_L16K": {
+          "oom": true,
+          "batch": 8,
+          "prompt_len": 16000,
+          "need_toks": 128640
+        }
+      }
+    },
+    "manifold_2b2b": {
+      "vllm_file": "/tmp/vllm-cuda-overlay/vllm/__init__.py",
+      "device": "NVIDIA GeForce RTX 3060",
+      "model": "/mnt/ssd/models/Qwen3-4B-Instruct-2507",
+      "kv_cache_dtype": "manifold_2b2b",
+      "max_num_seqs": 16,
+      "gpu_memory_utilization": 0.7,
+      "num_gpu_blocks": 1842,
+      "block_size": 64,
+      "max_kv_tokens": 117888,
+      "load_s": 80.64,
+      "regimes": {
+        "B1_L16K": {
+          "batch": 1,
+          "prompt_len": 16000,
+          "n_decode": 64,
+          "ttft_s": 23.892,
+          "decode_s": 3.256,
+          "gen_tokens_in_window": 63,
+          "agg_decode_tok_s": 19.35,
+          "per_req_decode_tok_s": 19.35
+        },
+        "B2_L8K": {
+          "batch": 2,
+          "prompt_len": 8192,
+          "n_decode": 64,
+          "ttft_s": 26.261,
+          "decode_s": 3.502,
+          "gen_tokens_in_window": 121,
+          "agg_decode_tok_s": 34.55,
+          "per_req_decode_tok_s": 17.28
+        },
+        "B4_L8K": {
+          "batch": 4,
+          "prompt_len": 8192,
+          "n_decode": 64,
+          "ttft_s": 52.379,
+          "decode_s": 4.265,
+          "gen_tokens_in_window": 227,
+          "agg_decode_tok_s": 53.22,
+          "per_req_decode_tok_s": 13.3
+        },
+        "B8_L8K": {
+          "batch": 8,
+          "prompt_len": 8192,
+          "n_decode": 64,
+          "ttft_s": 106.847,
+          "decode_s": 5.539,
+          "gen_tokens_in_window": 391,
+          "agg_decode_tok_s": 70.59,
+          "per_req_decode_tok_s": 8.82
+        },
+        "B8_L12K": {
+          "batch": 8,
+          "prompt_len": 12288,
+          "n_decode": 64,
+          "ttft_s": 168.205,
+          "decode_s": 6.029,
+          "gen_tokens_in_window": 335,
+          "agg_decode_tok_s": 55.56,
+          "per_req_decode_tok_s": 6.95
+        },
+        "B8_L16K": {
+          "oom": true,
+          "batch": 8,
+          "prompt_len": 16000,
+          "need_toks": 129024
+        }
+      }
+    },
+    "manifold_4b4b": {
+      "vllm_file": "/tmp/vllm-cuda-overlay/vllm/__init__.py",
+      "device": "NVIDIA GeForce RTX 3060",
+      "model": "/mnt/ssd/models/Qwen3-4B-Instruct-2507",
+      "kv_cache_dtype": "manifold_4b4b",
+      "max_num_seqs": 16,
+      "gpu_memory_utilization": 0.7,
+      "num_gpu_blocks": 1010,
+      "block_size": 64,
+      "max_kv_tokens": 64640,
+      "load_s": 79.03,
+      "regimes": {
+        "B1_L16K": {
+          "batch": 1,
+          "prompt_len": 16000,
+          "n_decode": 64,
+          "ttft_s": 22.997,
+          "decode_s": 3.82,
+          "gen_tokens_in_window": 63,
+          "agg_decode_tok_s": 16.49,
+          "per_req_decode_tok_s": 16.49
+        },
+        "B2_L8K": {
+          "batch": 2,
+          "prompt_len": 8192,
+          "n_decode": 64,
+          "ttft_s": 24.483,
+          "decode_s": 3.936,
+          "gen_tokens_in_window": 121,
+          "agg_decode_tok_s": 30.74,
+          "per_req_decode_tok_s": 15.37
+        },
+        "B4_L8K": {
+          "batch": 4,
+          "prompt_len": 8192,
+          "n_decode": 64,
+          "ttft_s": 50.593,
+          "decode_s": 5.164,
+          "gen_tokens_in_window": 227,
+          "agg_decode_tok_s": 43.96,
+          "per_req_decode_tok_s": 10.99
+        },
+        "B8_L8K": {
+          "oom": true,
+          "batch": 8,
+          "prompt_len": 8192,
+          "need_toks": 66560
+        },
+        "B8_L12K": {
+          "oom": true,
+          "batch": 8,
+          "prompt_len": 12288,
+          "need_toks": 99328
+        },
+        "B8_L16K": {
+          "oom": true,
+          "batch": 8,
+          "prompt_len": 16000,
+          "need_toks": 129024
+        }
+      }
+    },
+    "manifold_5b5b_fp16": {
+      "vllm_file": "/tmp/vllm-cuda-overlay/vllm/__init__.py",
+      "device": "NVIDIA GeForce RTX 3060",
+      "model": "/mnt/ssd/models/Qwen3-4B-Instruct-2507",
+      "kv_cache_dtype": "manifold_5b5b_fp16",
+      "max_num_seqs": 16,
+      "gpu_memory_utilization": 0.7,
+      "num_gpu_blocks": 814,
+      "block_size": 64,
+      "max_kv_tokens": 52096,
+      "load_s": 85.63,
+      "regimes": {
+        "B1_L16K": {
+          "batch": 1,
+          "prompt_len": 16000,
+          "n_decode": 64,
+          "ttft_s": 24.329,
+          "decode_s": 4.496,
+          "gen_tokens_in_window": 63,
+          "agg_decode_tok_s": 14.01,
+          "per_req_decode_tok_s": 14.01
+        },
+        "B2_L8K": {
+          "batch": 2,
+          "prompt_len": 8192,
+          "n_decode": 64,
+          "ttft_s": 26.116,
+          "decode_s": 4.501,
+          "gen_tokens_in_window": 121,
+          "agg_decode_tok_s": 26.88,
+          "per_req_decode_tok_s": 13.44
+        },
+        "B4_L8K": {
+          "batch": 4,
+          "prompt_len": 8192,
+          "n_decode": 64,
+          "ttft_s": 50.91,
+          "decode_s": 6.199,
+          "gen_tokens_in_window": 227,
+          "agg_decode_tok_s": 36.62,
+          "per_req_decode_tok_s": 9.15
+        },
+        "B8_L8K": {
+          "oom": true,
+          "batch": 8,
+          "prompt_len": 8192,
+          "need_toks": 66560
+        },
+        "B8_L12K": {
+          "oom": true,
+          "batch": 8,
+          "prompt_len": 12288,
+          "need_toks": 99328
+        },
+        "B8_L16K": {
+          "oom": true,
+          "batch": 8,
+          "prompt_len": 16000,
+          "need_toks": 129024
+        }
+      }
+    },
+    "kivi_2b2b": {
+      "vllm_file": "/tmp/vllm-cuda-overlay/vllm/__init__.py",
+      "device": "NVIDIA GeForce RTX 3060",
+      "model": "/mnt/ssd/models/Qwen3-4B-Instruct-2507",
+      "kv_cache_dtype": "kivi_2b2b",
+      "max_num_seqs": 16,
+      "gpu_memory_utilization": 0.7,
+      "num_gpu_blocks": 1723,
+      "block_size": 64,
+      "max_kv_tokens": 110272,
+      "load_s": 72.96,
+      "regimes": {
+        "B1_L16K": {
+          "batch": 1,
+          "prompt_len": 16000,
+          "n_decode": 64,
+          "ttft_s": 23.371,
+          "decode_s": 2.905,
+          "gen_tokens_in_window": 63,
+          "agg_decode_tok_s": 21.69,
+          "per_req_decode_tok_s": 21.69
+        },
+        "B2_L8K": {
+          "batch": 2,
+          "prompt_len": 8192,
+          "n_decode": 64,
+          "ttft_s": 23.104,
+          "decode_s": 2.984,
+          "gen_tokens_in_window": 121,
+          "agg_decode_tok_s": 40.55,
+          "per_req_decode_tok_s": 20.27
+        },
+        "B4_L8K": {
+          "batch": 4,
+          "prompt_len": 8192,
+          "n_decode": 64,
+          "ttft_s": 47.803,
+          "decode_s": 3.681,
+          "gen_tokens_in_window": 227,
+          "agg_decode_tok_s": 61.67,
+          "per_req_decode_tok_s": 15.42
+        },
+        "B8_L8K": {
+          "batch": 8,
+          "prompt_len": 8192,
+          "n_decode": 64,
+          "ttft_s": 100.846,
+          "decode_s": 4.472,
+          "gen_tokens_in_window": 391,
+          "agg_decode_tok_s": 87.42,
+          "per_req_decode_tok_s": 10.93
+        },
+        "B8_L12K": {
+          "batch": 8,
+          "prompt_len": 12288,
+          "n_decode": 64,
+          "ttft_s": 159.117,
+          "decode_s": 4.864,
+          "gen_tokens_in_window": 335,
+          "agg_decode_tok_s": 68.87,
+          "per_req_decode_tok_s": 8.61
+        },
+        "B8_L16K": {
+          "oom": true,
+          "batch": 8,
+          "prompt_len": 16000,
+          "need_toks": 129024
+        }
+      }
+    },
+    "turboquant_4bit_nc": {
+      "vllm_file": "/tmp/vllm-cuda-overlay/vllm/__init__.py",
+      "device": "NVIDIA GeForce RTX 3060",
+      "model": "/mnt/ssd/models/Qwen3-4B-Instruct-2507",
+      "kv_cache_dtype": "turboquant_4bit_nc",
+      "max_num_seqs": 16,
+      "gpu_memory_utilization": 0.7,
+      "num_gpu_blocks": 1782,
+      "block_size": 32,
+      "max_kv_tokens": 57024,
+      "load_s": 50.67,
+      "regimes": {
+        "B1_L16K": {
+          "batch": 1,
+          "prompt_len": 16000,
+          "n_decode": 64,
+          "ttft_s": 17.953,
+          "decode_s": 5.746,
+          "gen_tokens_in_window": 63,
+          "agg_decode_tok_s": 10.96,
+          "per_req_decode_tok_s": 10.96
+        },
+        "B2_L8K": {
+          "batch": 2,
+          "prompt_len": 8192,
+          "n_decode": 64,
+          "ttft_s": 15.492,
+          "decode_s": 5.285,
+          "gen_tokens_in_window": 121,
+          "agg_decode_tok_s": 22.9,
+          "per_req_decode_tok_s": 11.45
+        },
+        "B4_L8K": {
+          "batch": 4,
+          "prompt_len": 8192,
+          "n_decode": 64,
+          "ttft_s": 31.544,
+          "decode_s": 7.798,
+          "gen_tokens_in_window": 227,
+          "agg_decode_tok_s": 29.11,
+          "per_req_decode_tok_s": 7.28
+        },
+        "B8_L8K": {
+          "oom": true,
+          "batch": 8,
+          "prompt_len": 8192,
+          "need_toks": 66304
+        },
+        "B8_L12K": {
+          "oom": true,
+          "batch": 8,
+          "prompt_len": 12288,
+          "need_toks": 99072
+        },
+        "B8_L16K": {
+          "oom": true,
+          "batch": 8,
+          "prompt_len": 16000,
+          "need_toks": 128768
+        }
+      }
+    },
+    "turboquant_3bit_nc": {
+      "vllm_file": "/tmp/vllm-cuda-overlay/vllm/__init__.py",
+      "device": "NVIDIA GeForce RTX 3060",
+      "model": "/mnt/ssd/models/Qwen3-4B-Instruct-2507",
+      "kv_cache_dtype": "turboquant_3bit_nc",
+      "max_num_seqs": 16,
+      "gpu_memory_utilization": 0.7,
+      "num_gpu_blocks": 2191,
+      "block_size": 32,
+      "max_kv_tokens": 70112,
+      "load_s": 52.81,
+      "regimes": {
+        "B1_L16K": {
+          "batch": 1,
+          "prompt_len": 16000,
+          "n_decode": 64,
+          "ttft_s": 18.24,
+          "decode_s": 6.066,
+          "gen_tokens_in_window": 63,
+          "agg_decode_tok_s": 10.39,
+          "per_req_decode_tok_s": 10.39
+        },
+        "B2_L8K": {
+          "batch": 2,
+          "prompt_len": 8192,
+          "n_decode": 64,
+          "ttft_s": 15.337,
+          "decode_s": 6.045,
+          "gen_tokens_in_window": 121,
+          "agg_decode_tok_s": 20.02,
+          "per_req_decode_tok_s": 10.01
+        },
+        "B4_L8K": {
+          "batch": 4,
+          "prompt_len": 8192,
+          "n_decode": 64,
+          "ttft_s": 32.106,
+          "decode_s": 9.127,
+          "gen_tokens_in_window": 227,
+          "agg_decode_tok_s": 24.87,
+          "per_req_decode_tok_s": 6.22
+        },
+        "B8_L8K": {
+          "batch": 8,
+          "prompt_len": 8192,
+          "n_decode": 64,
+          "ttft_s": 72.638,
+          "decode_s": 14.085,
+          "gen_tokens_in_window": 391,
+          "agg_decode_tok_s": 27.76,
+          "per_req_decode_tok_s": 3.47
+        },
+        "B8_L12K": {
+          "oom": true,
+          "batch": 8,
+          "prompt_len": 12288,
+          "need_toks": 99072
+        },
+        "B8_L16K": {
+          "oom": true,
+          "batch": 8,
+          "prompt_len": 16000,
+          "need_toks": 128768
+        }
+      }
+    }
+  }
+}

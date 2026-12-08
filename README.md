@@ -1,0 +1,174 @@
+# ManifoldKV: Training-Free 2–5 Bit KV-Cache Compression via Gated FP16 Block DC Centering and Cauchy–Schwarz Geometry
+
+[![Paper PDF](https://img.shields.io/badge/Paper-PDF-b31b1b.svg)](paper/main.pdf)
+[![vLLM v1 Backend](https://img.shields.io/badge/vLLM%20v1-In--Tree%20Backend-0072B2.svg)](https://github.com/riceharvest/vllm/tree/feat/manifold-kv)
+[![Tests](https://img.shields.io/badge/Tests-85%2F85%20CUDA%20%26%20XPU-009E73.svg)](https://github.com/riceharvest/vllm/blob/feat/manifold-kv/tests/v1/attention/test_manifold_attn.py)
+[![Lean 4](https://img.shields.io/badge/Lean%204-Formally%20Verified-6f42c1.svg)](lean/ManifoldKV.lean)
+[![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
+
+**ManifoldKV** is a training-free, zero-calibration **2–5 bit paged KV-cache compressor** and **in-tree vLLM v1 attention backend** (`manifold_2b2b`, `manifold_4b4b`, `manifold_5b5b_fp16`) where offline evaluation and production vLLM execute the **exact same bit-exact post-RoPE wire format** (`B=64` sub-blocks, `64`-token exact BF16 recent tail backed directly by vLLM's `BlockPool`, exact BF16 sinks `0–3`).
+
+---
+
+## Headline Results
+
+### 1. Six-Model Rate–Distortion Pareto (180 Held-Out 8K Documents vs. 8 Zero-Handicap Baselines)
+
+<p align="center">
+  <img src="paper/figs/fig2_v2_pareto.png" alt="ManifoldKV 6-Model Bit-Exact Wire-Format Rate-Distortion Pareto" width="100%">
+</p>
+
+- **46/48 mean-KL wins (45/48 Holm-significant)** at 2 bits (`76 B/head = 6.74×` @ `D=128`; `148 B/head = 6.92×` @ `D=256`, smaller than KIVI-2b's `80 B`) across 6 native-BF16 models (**4 dense Transformers** incl. 8B `Llama-3.1-8B` and `Qwen3-8B`, plus **2 hybrids** `LFM3-1.7B` and `Qwen3.5-4B`) against 8 zero-handicap baselines — including equal-byte unbiased `TQ+DC+CS+_nc`, MLSys'26 mixed-precision `Kitty` (`+16%` bytes), exact level-$\ell$ Lloyd–Max `PolarQuant+DC+CS`, and verbatim `cat538/SKVQ+CS`.
+- **180/180 document sweep at 4 bits (`3.66×`):** beats OCP `MXFP4` (`3.76×`) and Blackwell `NVFP4` (`3.56×`) on every single document across all 6 models ($p = 1.9\times 10^{-9}$/model).
+- **5-bit (`2.98×`) beats per-token-scaled `FP8` (`1.97×`) on 5/6 models** and completely rescues QKV-biased `Qwen2.5-1.5B`, where Layer 0's `k_proj.bias` ($\max = 316.0$) collapses native vLLM `fp8` to `KL = 1.685` and `2.20%` on `MATH-500`.
+
+### 2. Exclusive-GPU CUDA vLLM v1 Serving & Production Full-Vocab KL (All 3 Modes Beat BF16 FlashAttention-2)
+
+<p align="center">
+  <img src="paper/figs/fig4_systems_fa2_vllm.png" alt="RTX 3060 CUDA vLLM Serving Throughput and Production Full-Vocab KL" width="100%">
+</p>
+
+- **All three bit-widths (`2b`, `4b`, and `5b`) beat BF16 FlashAttention-2 on 9/9 CUDA-graph shapes (`1.02×–2.32×`) and on every matched RTX 3060 serving batch (`gpu_mem=0.85`, where BF16 `auto` fits `B=4, 8K`):**
+  - `manifold_5b5b_fp16` (`3.07×` pool / `2.98×` wire): `+5.0%` to `+10.0%` faster than BF16 FA2 across matched batches, peaking at **`163.2 tok/s`**.
+  - `manifold_4b4b` (`3.78×` pool / `3.66×` wire, lossless): `+12.2%` to `+21.6%` faster than BF16 FA2, peaking at **`186.7 tok/s`** (`2.64×` faster than `turboquant_4bit_nc`).
+  - `manifold_2b2b` (`6.96×` pool / `6.74×` wire): `+16.2%` to `+28.0%` faster than BF16 FA2, peaking at **`199.8 tok/s`** (parity with fused unrotated `kivi_2b2b`'s `199.6 tok/s` at `+5.2%` higher capacity and `2.9×–7.3×` lower full-vocab KL).
+- **Zero-separate-VRAM `BlockPool`-backed tails (`85/85` CUDA + `85/85` XPU tests):** each active sequence checks out $k_{\text{tail}} \in \{4, 8\}$ blocks directly from vLLM's unified `BlockPool` (counted in scheduler admission & preemption checks), verified under real `B=256` simultaneous + oversubscribed preemption stress at `gpu_mem=0.90` on a 34 GB Intel Arc Pro B70 (`734.1K` idle / `619.5K` net active tokens at `B=256`, zero OOMs, zero leaked blocks).
+
+---
+
+## Summary Tables
+
+### Six-Model Zero-Handicap 2-Bit & 4-Bit Rate–Distortion (Mean Forward KL, $n=30$ 8K docs/model)
+
+| Model (Native BF16) | `TQ+CS` | `TQ+DC+_nc` | `KIVI` | `KVQ` | `Kitty` (+16% B) | `Polar+DC` | `SKVQ+CS` (cat538) | **MKV 2b** | `MXFP4` | `NVFP4` | **MKV 4b** | `FP8` | **MKV 5b** |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `Llama-3.1-8B` (dense) | .04748 | .01575 | .03336 | .01766 | .01948 | .04576 | .02466 | **.01517** | .01257 | .00551 | **.00145** | .00098 | **.00084** |
+| `Qwen3-8B` (dense, QKN) | .11563 | .03330 | .05194 | .03565 | **.02189** | .06279 | .02988 | .02413 | .01963 | .00619 | **.00186** | .00114 | **.00101** |
+| `Qwen3-4B` (dense, QKN) | .15133 | .03895 | .05540 | .03326 | **.02203** | .08165 | .03295 | .02754 | .02090 | .00678 | **.00201** | .00105 | **.00104** |
+| `Qwen2.5-1.5B` (dense) | 4.631* | .02949 | .08504 | .03395 | .04294 | .06808 | .04344 | **.02911** | 5.976* | 7.898* | **.00232** | 4.608* | **.00126** |
+| `LFM3-1.7B` (hybrid, QKN) | .02837 | .01490 | .03882 | .01756 | .02224 | .05154 | .02768 | **.01409** | .00629 | .00329 | **.00136** | .00084 | **.00082** |
+| `Qwen3.5-4B` (hybrid, D=256) | .06511 | .04106 | .06809 | .06439 | .05586 | .07545 | .04555 | **.04005** | .01541 | .01001 | **.00568** | **.00239** | .00253 |
+
+<sub>*Layer 0 static <code>k_proj.bias</code> (max = 316.0) collapses all uncentered quantizers (even at uniform <code>LAG=0</code>: FP8 3.68, MXFP4 8.22, NVFP4 7.03). Candidly, higher-byte mixed-precision <code>Kitty</code> (+16% KV bytes, 5.82× vs. MKV 2b's 6.74×) wins raw KL on QK-norm <code>Qwen3-4B/8B</code>, while MKV 2b beats <code>Kitty</code> at fewer bytes on 4/6 models ($p_{\text{Holm},8} = 1.5\times 10^{-8}$).</sub>
+
+### Production vLLM Downstream Benchmarks (`MATH-500`, 8-Task `LongBench`, Full 13-Task Official `RULER 32K`)
+
+| vLLM KV Format | `Qwen3-4B` MATH-500 | `Qwen3-4B` LongBench-8 (TOST ±2pt) | `Llama-8B` MATH-500 | `Qwen2.5-1.5B` MATH-500 | `Qwen3-4B` 13-Task RULER 32K (`All13` / `NIAH8` / `mk3` / `vt`) |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| `auto` (BF16) | 75.00% | 41.97 | 40.40% | 49.40% | 84.74% / 100.0% / 100% / 100% |
+| `fp8` (E4M3) | 75.20% | 41.79 (✓) | **40.60%** | 2.20%* | — |
+| `tq_4bit_nc+cs` | 74.60% | 39.36 (✗, $p=.0035$) | 38.60%† | 43.80%† | 84.36% / 99.4% / 95.0% / 100% |
+| `kivi_2b2b` ($G=64$) | 69.80% ($p=.001$) | 39.98 (✗) | 33.60% ($p=.018$) | 32.80% ($p<10^{-12}$) | 78.49% / 92.0% / 65.0% / 82.5% |
+| **`manifold_5b5b_fp16`** | 74.40% | **42.33** (✓, $p_{\text{TOST}}=4.9\times 10^{-9}$) | — | **52.40%** | — |
+| **`manifold_4b4b`** | 74.40% | **42.26** (✓, $p_{\text{TOST}}=2.6\times 10^{-7}$) | 39.20% | 48.80% | **84.74%** / **100.0%** / **100%** / **100%** |
+| **`manifold_2b2b`** | 72.80% | 40.85 (✗) | **39.00%** | **44.40%** | **84.11%** / **98.9%** / **100%** / **100%** |
+
+<sub>†Stock <code>tq_4bit_nc</code> on non-QK-norm models. On full 13-task official RULER 32K ($n=260$/arm, strictly symmetric Holm), <code>manifold_4b4b</code> matches BF16 identically (<code>+0.00 pts</code>), and <code>manifold_2b2b</code> beats <code>kivi_2b2b</code> Holm-significantly on <code>All13</code> (<code>+5.62 pts</code>, $p_{\text{H2}}=3.9\times 10^{-4}$), <code>Ret12</code> (<code>+6.04 pts</code>), and <code>NIAH8</code> (<code>+6.88 pts</code>; <code>+35.0 pts</code> on dense-UUID <code>niah_mk3</code>, <code>+17.5 pts</code> on <code>vt</code>).</sub>
+
+### Exclusive-GPU CUDA vLLM Serving (`Qwen3-4B-Instruct-2507` W8A16, 12 GB RTX 3060, `gpu_mem=0.85`)
+
+| vLLM KV Format (@16 seqs) | KV Tokens | Cap. Ratio | $B=1, 16\text{K}$ (tok/s) | $B=2, 8\text{K}$ | $B=4, 8\text{K}$ | $B=8, 8\text{K}$ | $B=8, 12\text{K}$ | $B=8, 16\text{K}$ |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `auto` (FA2 BF16) | 33,840 | 1.00× | 41.7 | 80.1 | 114.1 | OOM | OOM | OOM |
+| `turboquant_4bit_nc` | 104,160 | 3.08× | 24.4 | 49.1 | 53.5 | 70.6 | 48.8 | OOM |
+| `turboquant_3bit_nc` | 125,088 | 3.70× | 22.4 | 44.7 | 54.1 | 59.4 | 40.8 | OOM |
+| `kivi_2b2b` (fused) | 223,744 | 6.61× | **50.1** | **94.3** | **146.5** | 199.6 | **155.2** | **127.6** |
+| **`manifold_5b5b_fp16`** | 104,000 | 3.07× | 44.3 | 84.1 | 125.5 | 163.2 | 122.2 | OOM |
+| **`manifold_4b4b`** | 127,872 | 3.78× | 47.5 | 89.9 | 138.7 | 186.7 | 142.2 | OOM |
+| **`manifold_2b2b`** | **235,392** | **6.96×*** | 48.6 | 93.1 | 146.0 | **199.8** | 154.4 | 125.9 |
+
+<sub>*Under identical <code>gpu_mem=0.85</code>, vLLM's <code>profile_run()</code> allocates 4.80 GiB of physical KV blocks to <code>manifold_*</code> / <code>kivi_2b2b</code> (<code>block_size=64</code>) vs. 4.65 GiB (−3.1%) to <code>auto</code> (<code>block_size=16</code>); normalized to equal physical KV bytes, realized compression matches the exact wire-format ratios (<code>6.74× / 3.66× / 2.98×</code> and <code>6.40×</code> for <code>kivi_2b2b</code>).</sub>
+
+---
+
+## Method Overview & Ablations
+
+<p align="center">
+  <img src="paper/figs/fig1_method_manifold.png" alt="ManifoldKV Method Overview and Bit-Exact Pipeline" width="100%">
+</p>
+
+1. **Sub-Block FP16 Rotated DC Centering + 0-Byte Sign-Bit Gate $g_t$:** Stores one FP16 rotated block mean $\tilde{\mu}_b$ per 64-token sub-block (`+4 B/head` at `D=128`), eliminating `Qwen2.5` FP8 ULP-16 bias collapse (`9.10×` lower offline KL, `123×` lower vLLM KL) and packing a per-token gate $g_t = \mathbf{1}[\|\tilde{x}_t - \tilde{\mu}_b\|_2^2 < \|\tilde{x}_t\|_2^2]$ into bit 15 of the positive FP16 scale (`-25.8%` to `-30.1%` KL on QK-norm `Qwen3` at 0 extra bytes).
+2. **0-Byte Fused Post-RoPE Cauchy–Schwarz Geometry:** Folds $d_c^\star = \mathrm{clip}(\sqrt{\bar{g}_{k,c}/\bar{g}_{q,c}}, 0.25, 4.0)$ once at model load into static $R_k = \mathrm{diag}(d^{\star-1})Q$ and $R_q = \mathrm{diag}(d^\star)Q$ with a single frozen Haar-orthogonal $Q \in O(D)$, preserving exact dot products for every RoPE angle and NoPE coordinate with zero per-token key unrotation and single-$Q^\top$ value decode.
+3. **Parameter-Free Key-$s_t^\star$ Refinement + Coherence-Aware Value-OLS:** Uses finite-$D$ projection scaling $s_t^\star = \|y_t\|_2^2 / \langle q_t, y_t\rangle$ on Keys and OLS on Values (mechanically verified in [lean/ManifoldKV.lean](lean/ManifoldKV.lean): $c^\star = (1 - \delta_b + \delta_b(\rho_\eta/\rho_V))^{-1}$).
+4. **In-Tree vLLM v1 Backend:** Fused Triton sub-block DC scatter, L1-cached FP16 codebook-gather split-K decode with fused Split-K combine, exact BF16 sinks `0–3`, and zero-separate-VRAM `BlockPool`-backed 64-token BF16 tail slots (wired through both V1 CUDA and V2 XPU runners with full preemption safety).
+
+<p align="center">
+  <img src="paper/figs/fig3_v2_ablations_theory.png" alt="Bit-Exact Wire-Format Ablations and 8B Baselines" width="100%">
+</p>
+
+---
+
+## Quickstart (vLLM v1)
+
+Install or check out the in-tree vLLM v1 branch [`riceharvest/vllm@feat/manifold-kv`](https://github.com/riceharvest/vllm/tree/feat/manifold-kv), then pass `--kv-cache-dtype`:
+
+```bash
+# Lossless 4-bit (3.66× KV compression, +12%–22% faster than BF16 FA2 on RTX 3060)
+vllm serve Qwen/Qwen3-4B-Instruct-2507 \
+  --kv-cache-dtype manifold_4b4b
+
+# Maximum-capacity 2-bit (6.74× KV compression, 2.9×–7.3× lower KL than KIVI-2b)
+vllm serve Qwen/Qwen3-4B-Instruct-2507 \
+  --kv-cache-dtype manifold_2b2b
+
+# Near-exact 5-bit (2.98× KV compression, beats per-token FP8 on 5/6 models)
+vllm serve Qwen/Qwen3-4B-Instruct-2507 \
+  --kv-cache-dtype manifold_5b5b_fp16
+
+# Optional: sparse-global hybrid models (e.g., LFM3, Qwen3.5) with low Value coherence
+VLLM_MANIFOLD_VALUE_SCALE=proj_exact vllm serve Qwen/Qwen3.5-4B \
+  --kv-cache-dtype manifold_2b2b
+```
+
+### Running the Test Suite & Benchmarks
+
+```bash
+# 1. Automated vLLM v1 unit, parity, monotonicity & BlockPool-tail tests (CUDA or XPU)
+pytest -q tests/v1/attention/test_manifold_attn.py
+
+# 2. Mechanically verify Proposition 1–3 real-arithmetic identities in Lean 4
+cd lean && lake build
+
+# 3. Reproduce the 6-model bit-exact offline rate-distortion & SKVQ/ablation suite
+python scripts/eval_round8_skvq_and_abl.py
+
+# 4. Reproduce RTX 3060 CUDA serving (Table 5)
+python scripts/bench_vllm_cuda_qwen3_4b_rtx3060.py --gpu-mem 0.85 --max-num-seqs 16
+
+# 5. Reproduce full 13-task official RULER 32K in vLLM (Table 4)
+python scripts/eval_ruler13_vllm_r8.py --model Qwen/Qwen3-4B-Instruct-2507 --kv-dtype manifold_2b2b --ctx-len 32768
+
+# 6. Reproduce all 4 publication figures
+python scripts/make_figures_v2.py
+```
+
+---
+
+## Repository Layout
+
+```text
+manifold-kv/
+├── paper/
+│   ├── main.pdf              # Full 18-page technical paper
+│   ├── main.tex              # LaTeX source
+│   ├── refs.bib              # Bibliography
+│   └── figs/                 # Publication PDF & PNG figures (Figs. 1–4)
+├── lean/
+│   └── ManifoldKV.lean       # Lean 4 machine-checked proofs (zero sorrys)
+├── scripts/                  # Offline eval, vLLM serving, 13-task RULER, & figure scripts
+├── results/                  # Reproducible JSON benchmark outputs (Tables 1–8)
+└── LICENSE                   # Apache-2.0
+```
+
+---
+
+## Citation
+
+```bibtex
+@misc{albers2026manifoldkv,
+  title  = {ManifoldKV: Training-Free 2--5 Bit KV-Cache Compression via Gated FP16 Block DC Centering and Cauchy--Schwarz Geometry},
+  author = {Dario Albers},
+  year   = {2026},
+  url    = {https://github.com/riceharvest/manifold-kv}
+}
+```

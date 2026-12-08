@@ -1,0 +1,40 @@
+{
+  "runs": {
+    "auto": {
+      "vllm_file": "/tmp/vllm-cuda-overlay/vllm/__init__.py",
+      "device": "NVIDIA GeForce RTX 3060",
+      "model": "/mnt/ssd/models/Qwen3-4B-Instruct-2507",
+      "kv_cache_dtype": "auto",
+      "max_num_seqs": 256,
+      "gpu_memory_utilization": 0.76,
+      "num_gpu_blocks": 1683,
+      "block_size": 16,
+      "max_kv_tokens": 26928,
+      "load_s": 65.02,
+      "regimes": {
+        "B1_L16K": {
+          "batch": 1,
+          "prompt_len": 16000,
+          "n_decode": 64,
+          "ttft_s": 8.292,
+          "decode_s": 1.505,
+          "gen_tokens_in_window": 63,
+          "agg_decode_tok_s": 41.87,
+          "per_req_decode_tok_s": 41.87
+        }
+      }
+    },
+    "kivi_2b2b": {
+      "error": "  File \"/tmp/vllm-cuda-overlay/vllm/v1/engine/core_client.py\", line 682, in __init__\n    with launch_core_engines(\n         ^^^^^^^^^^^^^^^^^^^^\n  File \"/home/dario/.local/share/uv/python/cpython-3.12-linux-x86_64-gnu/lib/python3.12/contextlib.py\", line 144, in __exit__\n    next(self.gen)\n  File \"/tmp/vllm-cuda-overlay/vllm/v1/engine/utils.py\", line 1351, in launch_core_engines\n    wait_for_engine_startup(\n  File \"/tmp/vllm-cuda-overlay/vllm/v1/engine/utils.py\", line 1431, in wait_for_engine_sta"
+    },
+    "manifold_5b5b_fp16": {
+      "error": "  File \"/tmp/vllm-cuda-overlay/vllm/v1/engine/core_client.py\", line 682, in __init__\n    with launch_core_engines(\n         ^^^^^^^^^^^^^^^^^^^^\n  File \"/home/dario/.local/share/uv/python/cpython-3.12-linux-x86_64-gnu/lib/python3.12/contextlib.py\", line 144, in __exit__\n    next(self.gen)\n  File \"/tmp/vllm-cuda-overlay/vllm/v1/engine/utils.py\", line 1351, in launch_core_engines\n    wait_for_engine_startup(\n  File \"/tmp/vllm-cuda-overlay/vllm/v1/engine/utils.py\", line 1431, in wait_for_engine_sta"
+    },
+    "manifold_4b4b": {
+      "error": "  File \"/tmp/vllm-cuda-overlay/vllm/v1/engine/core_client.py\", line 682, in __init__\n    with launch_core_engines(\n         ^^^^^^^^^^^^^^^^^^^^\n  File \"/home/dario/.local/share/uv/python/cpython-3.12-linux-x86_64-gnu/lib/python3.12/contextlib.py\", line 144, in __exit__\n    next(self.gen)\n  File \"/tmp/vllm-cuda-overlay/vllm/v1/engine/utils.py\", line 1351, in launch_core_engines\n    wait_for_engine_startup(\n  File \"/tmp/vllm-cuda-overlay/vllm/v1/engine/utils.py\", line 1431, in wait_for_engine_sta"
+    },
+    "manifold_2b2b": {
+      "error": "  File \"/tmp/vllm-cuda-overlay/vllm/v1/engine/core_client.py\", line 682, in __init__\n    with launch_core_engines(\n         ^^^^^^^^^^^^^^^^^^^^\n  File \"/home/dario/.local/share/uv/python/cpython-3.12-linux-x86_64-gnu/lib/python3.12/contextlib.py\", line 144, in __exit__\n    next(self.gen)\n  File \"/tmp/vllm-cuda-overlay/vllm/v1/engine/utils.py\", line 1351, in launch_core_engines\n    wait_for_engine_startup(\n  File \"/tmp/vllm-cuda-overlay/vllm/v1/engine/utils.py\", line 1431, in wait_for_engine_sta"
+    }
+  }
+}

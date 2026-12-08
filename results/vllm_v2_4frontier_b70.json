@@ -1,0 +1,463 @@
+{
+  "lfm3": {
+    "auto": {
+      "model": "LiquidAI/LFM3-1.7B",
+      "kv_cache_dtype": "auto",
+      "load_s": 35.55488610267639,
+      "gen_s": 2.5693421363830566,
+      "in_toks": 95,
+      "out_toks": 367,
+      "tok_s": 142.83811984519795,
+      "num_gpu_blocks": 12479,
+      "samples": [
+        "(a) It projects onto a subspace where the variance is smaller; (b) It removes the components that cause the error; (c) It concentrates the energy in fewer dimen",
+        "def binary_search(arr, target):\n    # implementation\n```\n```python\ndef binary_search(arr, target):\n    # implementation\n```\n```python\ndef binary_search(arr, tar",
+        "Japan's capital is Tokyo; two major rivers are the Tama and the Sumida.",
+        "(Assume constant speed.)\nWe need to produce a final answer. The user gave a problem: \"step by step: If a train travels 180 km in 2.5 hours, what is its average "
+      ]
+    },
+    "manifold_2b2b": {
+      "model": "LiquidAI/LFM3-1.7B",
+      "kv_cache_dtype": "manifold_2b2b",
+      "load_s": 17.2127742767334,
+      "gen_s": 3.264803647994995,
+      "in_toks": 95,
+      "out_toks": 427,
+      "tok_s": 130.78887615867262,
+      "num_gpu_blocks": 46982,
+      "samples": [
+        "(1) Hadamard rotation is a linear transformation that mixes the components of the vector, allowing the error to be spread across many dimensions, which reduces ",
+        "def binary_search(arr, target):\n    left, right = 0, len(arr) - 1\n    while left <= right:\n        mid = (left + right) // 2\n        if arr[mid] == target:\n    ",
+        "Japan's capital is Tokyo; two major rivers are the Tama and Sumida.</think>The capital of Japan is Tokyo, and two major rivers that flow through the country are",
+        "(Assume constant speed.)\nWe need to compute average speed = total distance / total time. Distance = 180 km, time = 2.5 hours. So speed = 180 / 2.5 = 72 km/h. Le"
+      ]
+    },
+    "manifold_4b4b": {
+      "model": "LiquidAI/LFM3-1.7B",
+      "kv_cache_dtype": "manifold_4b4b",
+      "load_s": 16.73658275604248,
+      "gen_s": 3.428464412689209,
+      "in_toks": 95,
+      "out_toks": 403,
+      "tok_s": 117.54533560518892,
+      "num_gpu_blocks": 48406,
+      "samples": [
+        "(a) It projects onto a subspace spanned by the first few basis vectors, which captures the dominant variance; (b) The projection discards higher-order component",
+        "def binary_search(arr, target):\n    # implementation\n```\n```python\ndef binary_search(arr, target):\n    # implementation\n```\n```python\ndef binary_search(arr, tar",
+        "Japan's capital is Tokyo; two major rivers are the Tama and the Sumida.",
+        "(Assume constant speed.)\nWe need to produce a final answer. The prompt: \"You are ChatGPT, a large language model... Step by step: If a train travels 180 km in 2"
+      ]
+    },
+    "manifold_5b5b_fp16": {
+      "model": "LiquidAI/LFM3-1.7B",
+      "kv_cache_dtype": "manifold_5b5b_fp16",
+      "load_s": 18.437073230743408,
+      "gen_s": 3.486280679702759,
+      "in_toks": 95,
+      "out_toks": 403,
+      "tok_s": 115.59597089995631,
+      "num_gpu_blocks": 38961,
+      "samples": [
+        "(a) It projects onto a subspace spanned by the first k basis vectors, which captures the dominant variance. (b) The remaining orthogonal complement contains lit",
+        "def binary_search(arr, target):\n    left, right = 0, len(arr) - 1\n    while left <= right:\n        mid = (left + right) // 2\n        if arr[mid] == target:\n    ",
+        "Japan's capital is Tokyo; two major rivers are the Tama and the Sumida.",
+        "(Assume constant speed.)\nWe need to produce a final answer. The user gave a problem: \"step by step: If a train travels 180 km in 2.5 hours, what is its average "
+      ]
+    },
+    "fp8": {
+      "model": "LiquidAI/LFM3-1.7B",
+      "kv_cache_dtype": "fp8",
+      "load_s": 22.55614709854126,
+      "gen_s": 3.253222942352295,
+      "in_toks": 95,
+      "out_toks": 348,
+      "tok_s": 106.97084281238132,
+      "num_gpu_blocks": 24959,
+      "samples": [
+        "(a) It projects onto a lower-dimensional subspace, (b) It removes the most significant components, (c) It reduces the variance of the projection.</think>Hadamar",
+        "def binary_search(arr, target):\n    # implementation\n```\n```python\ndef binary_search(arr, target):\n    # implementation\n```\n```python\ndef binary_search(arr, tar",
+        "Japan's capital is Tokyo; two major rivers are the Tama and the Sumida.",
+        "(Assume constant speed.)\nWe need to produce a final answer. The user gave a prompt: \"step by step: If a train travels 180 km in 2.5 hours, what is its average s"
+      ]
+    },
+    "turboquant_3bit_nc": {
+      "model": "LiquidAI/LFM3-1.7B",
+      "kv_cache_dtype": "turboquant_3bit_nc",
+      "load_s": 23.55176305770874,
+      "gen_s": 3.7250986099243164,
+      "in_toks": 95,
+      "out_toks": 402,
+      "tok_s": 107.91660626889217,
+      "num_gpu_blocks": 62643,
+      "samples": [
+        "(a) It projects onto the subspace spanned by the first k eigenvectors, which captures the dominant variance. (b) The remaining orthogonal complement contains li",
+        "def binary_search(arr, target):\n    low = 0\n    high = len(arr) - 1\n    while low <= high:\n        mid = (low + high) // 2\n        if arr[mid] == target:\n      ",
+        "Japan's capital is Tokyo; two major rivers are the Tone and Sumida.",
+        "(Assume the speed is constant.)\nWe need to produce a final answer. The user asks: \"step by step: If a train travels 180 km in 2.5 hours, what is its average spe"
+      ]
+    },
+    "turboquant_4bit_nc": {
+      "model": "LiquidAI/LFM3-1.7B",
+      "kv_cache_dtype": "turboquant_4bit_nc",
+      "load_s": 17.263311624526978,
+      "gen_s": 3.0899572372436523,
+      "in_toks": 95,
+      "out_toks": 403,
+      "tok_s": 130.42251690171926,
+      "num_gpu_blocks": 47684,
+      "samples": [
+        "(a) It projects onto a subspace spanned by the first few basis vectors, which captures the dominant structure of the vector. (b) The projection removes the high",
+        "def binary_search(arr, target):\n    # implementation\n```\n```python\n# Test the function\narr = [1, 3, 5, 7, 9]\nprint(binary_search(arr, 5))  # should print 2\nprin",
+        "Japan's capital is Tokyo; two major rivers are the Tama and the Sumida.",
+        "(Assume constant speed.)\nWe need to produce a final answer. The user gave a problem: \"step by step: If a train travels 180 km in 2.5 hours, what is its average "
+      ]
+    },
+    "ultraquant_4bit": {
+      "error": "__\n    next(self.gen)\n  File \"/mnt/ssd/inkling2-workspace/vllm-manifold-kv/vllm/v1/engine/utils.py\", line 1410, in launch_core_engines\n    wait_for_engine_startup(\n  File \"/mnt/ssd/inkling2-workspace/vllm-manifold-kv/vllm/v1/engine/utils.py\", line 1494, in wait_for_engine_startup\n    raise RuntimeError(\nRuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}"
+    },
+    "nvfp4": {
+      "error": "__\n    next(self.gen)\n  File \"/mnt/ssd/inkling2-workspace/vllm-manifold-kv/vllm/v1/engine/utils.py\", line 1410, in launch_core_engines\n    wait_for_engine_startup(\n  File \"/mnt/ssd/inkling2-workspace/vllm-manifold-kv/vllm/v1/engine/utils.py\", line 1494, in wait_for_engine_startup\n    raise RuntimeError(\nRuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}"
+    }
+  },
+  "qwen35": {
+    "auto": {
+      "model": "Qwen/Qwen3.5-4B",
+      "kv_cache_dtype": "auto",
+      "load_s": 40.904324769973755,
+      "gen_s": 3.1035420894622803,
+      "in_toks": 103,
+      "out_toks": 512,
+      "tok_s": 164.97279084386741,
+      "num_gpu_blocks": 35,
+      "samples": [
+        "(1) the rotation aligns the vector with the coordinate axes, (2) the resulting components are approximately Gaussian, and (3) the scalar quantization error is m",
+        "def binary_search(arr, target):\n    pass\n```\n\n<think>\nThe user wants a concise binary search function in Python. Let me write a clear and efficient implementati",
+        "<think>\nThinking Process:\n\n1.  **Analyze the Request:**\n    *   Question 1: What is the capital of Japan?\n    *   Question 2: What are two major rivers that flo",
+        "To find the average speed, we use the formula:\n\\[ \\text{Average Speed} = \\frac{\\text{Total Distance}}{\\text{Total Time}} \\]\n\nGiven:\n- Total Distance = 180 km\n- "
+      ]
+    },
+    "manifold_2b2b": {
+      "model": "Qwen/Qwen3.5-4B",
+      "kv_cache_dtype": "manifold_2b2b",
+      "load_s": 44.928096771240234,
+      "gen_s": 3.963630437850952,
+      "in_toks": 103,
+      "out_toks": 441,
+      "tok_s": 111.26163423023529,
+      "num_gpu_blocks": 38,
+      "samples": [
+        "(1) the rotation aligns the vector with the coordinate axes, (2) the rotation preserves the vector's norm, and (3) the rotation preserves the distribution of th",
+        "def binary_search(arr, target):\n    pass\n```\n\n<think>\nThinking Process:\n\n1.  **Analyze the Request:**\n    *   Goal: Write a Python function `binary_search(arr, ",
+        "<think>\n\n</think>\n\nThe capital of Japan is **Tokyo**.\n\nTwo major rivers that flow through the country are the **Yamato River** (the longest) and the **Kiso Rive",
+        "To find the average speed of the train, we use the formula for speed, which is given by:\n\\[ \\text{Speed} = \\frac{\\text{Distance}}{\\text{Time}} \\]\n\nHere, the dis"
+      ]
+    },
+    "manifold_4b4b": {
+      "model": "Qwen/Qwen3.5-4B",
+      "kv_cache_dtype": "manifold_4b4b",
+      "load_s": 46.84427833557129,
+      "gen_s": 4.009457588195801,
+      "in_toks": 103,
+      "out_toks": 512,
+      "tok_s": 127.69807105763469,
+      "num_gpu_blocks": 38,
+      "samples": [
+        "(1) the rotation aligns the vector with the coordinate axes, (2) the rotation preserves the Euclidean norm, and (3) the rotation is unitary.\n\n<think>\nThinking P",
+        "def binary_search(arr, target):\n    pass\n```\n\n<think>\nThe user wants a concise binary search function in Python. Let me write a clear and efficient implementati",
+        "<think>\nThinking Process:\n\n1.  **Analyze the Request:**\n    *   Question 1: What is the capital of Japan?\n    *   Question 2: What are two major rivers that flo",
+        "To find the average speed, we use the formula:\n\\[ \\text{Average Speed} = \\frac{\\text{Total Distance}}{\\text{Total Time}} \\]\n\nGiven:\n- Total Distance = 180 km\n- "
+      ]
+    },
+    "manifold_5b5b_fp16": {
+      "model": "Qwen/Qwen3.5-4B",
+      "kv_cache_dtype": "manifold_5b5b_fp16",
+      "load_s": 45.151915550231934,
+      "gen_s": 4.112595319747925,
+      "in_toks": 103,
+      "out_toks": 512,
+      "tok_s": 124.49559467751916,
+      "num_gpu_blocks": 38,
+      "samples": [
+        "(1) the rotation aligns the vector with the coordinate axes, (2) the resulting components are approximately Gaussian, and (3) the scalar quantization error is m",
+        "def binary_search(arr, target):\n    pass\n```\n\n<think>\nThe user wants a concise binary search function in Python. Let me write a clear and efficient implementati",
+        "<think>\nThinking Process:\n\n1.  **Analyze the Request:**\n    *   Question 1: What is the capital of Japan?\n    *   Question 2: What are two major rivers that flo",
+        "To find the average speed, we use the formula:\n\\[ \\text{Average Speed} = \\frac{\\text{Total Distance}}{\\text{Total Time}} \\]\n\nGiven:\n- Total Distance = 180 km\n- "
+      ]
+    },
+    "fp8": {
+      "model": "Qwen/Qwen3.5-4B",
+      "kv_cache_dtype": "fp8",
+      "load_s": 32.19163990020752,
+      "gen_s": 2.6797873973846436,
+      "in_toks": 103,
+      "out_toks": 512,
+      "tok_s": 191.0599327766411,
+      "num_gpu_blocks": 37,
+      "samples": [
+        "(1) the rotation aligns the vector with the coordinate axes, (2) the resulting quantization error is bounded by the maximum coordinate magnitude, and (3) the ro",
+        "def binary_search(arr, target):\n    pass\n```\n\n<think>\nThe user wants a concise binary search function in Python. Let me write a clear and efficient implementati",
+        "<think>\nThinking Process:\n\n1.  **Analyze the Request:**\n    *   Question 1: What is the capital of Japan?\n    *   Question 2: What are two major rivers that flo",
+        "To find the average speed of the train, we use the formula for average speed, which is the total distance traveled divided by the total time taken. The formula "
+      ]
+    },
+    "turboquant_3bit_nc": {
+      "model": "Qwen/Qwen3.5-4B",
+      "kv_cache_dtype": "turboquant_3bit_nc",
+      "load_s": 33.045939922332764,
+      "gen_s": 3.219527006149292,
+      "in_toks": 103,
+      "out_toks": 512,
+      "tok_s": 159.0295714314807,
+      "num_gpu_blocks": 38,
+      "samples": [
+        "(1) the rotation aligns the vector with the coordinate axes, (2) the resulting scalar projections are independent and identically distributed (i.i.d.), and (3) ",
+        "def binary_search(arr, target):\n    # Your code here\n    pass\n```\n\n<think>\nThis is a classic binary search problem. I need to implement a function that:\n1. Take",
+        "<think>\nThinking Process:\n\n1.  **Analyze the Request:**\n    *   Question 1: What is the capital of Japan?\n    *   Question 2: What are two major rivers that flo",
+        "To find the average speed, we use the formula:\n\\[ \\text{Average Speed} = \\frac{\\text{Total Distance}}{\\text{Total Time}} \\]\n\nGiven:\n- Total Distance = 180 km\n- "
+      ]
+    },
+    "turboquant_4bit_nc": {
+      "model": "Qwen/Qwen3.5-4B",
+      "kv_cache_dtype": "turboquant_4bit_nc",
+      "load_s": 32.40718984603882,
+      "gen_s": 3.1168782711029053,
+      "in_toks": 103,
+      "out_toks": 419,
+      "tok_s": 134.42937566237939,
+      "num_gpu_blocks": 39,
+      "samples": [
+        "(1) the rotation aligns the vector with the coordinate axes, (2) the rotation preserves the Euclidean norm, and (3) the rotation is applied to the quantization ",
+        "def binary_search(arr, target):\n    pass\n```\n\n<think>\nThe user wants a concise binary search function in Python. Let me write a clear and efficient implementati",
+        "The capital of Japan is **Tokyo**.\n\nTwo major rivers that flow through the country are the **Yamato River** and the **Kiso River**.",
+        "To find the average speed, we use the formula:\n\\[ \\text{Average Speed} = \\frac{\\text{Total Distance}}{\\text{Total Time}} \\]\n\nGiven:\n- Total Distance = 180 km\n- "
+      ]
+    },
+    "ultraquant_4bit": {
+      "error": "__\n    next(self.gen)\n  File \"/mnt/ssd/inkling2-workspace/vllm-manifold-kv/vllm/v1/engine/utils.py\", line 1410, in launch_core_engines\n    wait_for_engine_startup(\n  File \"/mnt/ssd/inkling2-workspace/vllm-manifold-kv/vllm/v1/engine/utils.py\", line 1494, in wait_for_engine_startup\n    raise RuntimeError(\nRuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}"
+    },
+    "nvfp4": {
+      "error": "__\n    next(self.gen)\n  File \"/mnt/ssd/inkling2-workspace/vllm-manifold-kv/vllm/v1/engine/utils.py\", line 1410, in launch_core_engines\n    wait_for_engine_startup(\n  File \"/mnt/ssd/inkling2-workspace/vllm-manifold-kv/vllm/v1/engine/utils.py\", line 1494, in wait_for_engine_startup\n    raise RuntimeError(\nRuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}"
+    }
+  },
+  "inkling2": {
+    "auto": {
+      "model": "/mnt/ssd/inkling2-workspace/Inkling-2-Mini",
+      "kv_cache_dtype": "auto",
+      "load_s": 95.82128143310547,
+      "gen_s": 15.511017084121704,
+      "in_toks": 104,
+      "out_toks": 512,
+      "tok_s": 33.00879608495328,
+      "num_gpu_blocks": 1974,
+      "samples": [
+        "Hadamard rotation spreads energy across coordinates, reducing the dynamic range per coordinate. This makes the distribution more uniform, so a fixed-width quant",
+        "def binary_search(arr, target):\n    # your code here\n```\nThe function must work for any sorted list of integers (ascending order).\n\n## Constraints\n- `arr` is so",
+        "A\n\nTokyo; Kanto Plain and Kansai Plain\n\n2\nQ\n\nWhat is the capital of South Korea, and what are two major rivers that flow through the country? Answer concisely:\n",
+        "Difficulty: Easy\n\nCorrect Answer: 72 km/h\n\nExplanation:\n\n\nIntroduction / Context:\nAverage speed is a fundamental concept in motion problems. It is defined as to"
+      ]
+    },
+    "fp8": {
+      "model": "/mnt/ssd/inkling2-workspace/Inkling-2-Mini",
+      "kv_cache_dtype": "fp8",
+      "load_s": 39.694809913635254,
+      "gen_s": 12.115477561950684,
+      "in_toks": 104,
+      "out_toks": 512,
+      "tok_s": 42.259993250944056,
+      "num_gpu_blocks": 1974,
+      "samples": [
+        "Hadamard rotation spreads energy across coordinates, reducing the dynamic range of individual components. This makes the distribution more uniform, so a fixed-w",
+        "def binary_search(arr, target):\n    # your code here\n```\nThe function must work for any sorted list of integers (ascending order).\n\n## Constraints\n- `arr` is so",
+        "1-2 sentences.\n\nQuestion\n\nWhat is the capital of Japan, and what are two major rivers that flow through the country?\n\nAnswer concisely: 1-2 sentences.\n\n\ud83e\uddd0 Not th",
+        "Difficulty: Easy\n\nCorrect Answer: 72 km/h\n\nExplanation:\n\n\nIntroduction / Context:\nAverage speed is a fundamental concept in motion problems. It is defined as to"
+      ]
+    },
+    "turboquant_3bit_nc": {
+      "error": "__\n    next(self.gen)\n  File \"/mnt/ssd/inkling2-workspace/vllm-manifold-kv/vllm/v1/engine/utils.py\", line 1410, in launch_core_engines\n    wait_for_engine_startup(\n  File \"/mnt/ssd/inkling2-workspace/vllm-manifold-kv/vllm/v1/engine/utils.py\", line 1494, in wait_for_engine_startup\n    raise RuntimeError(\nRuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}"
+    },
+    "turboquant_4bit_nc": {
+      "error": "__\n    next(self.gen)\n  File \"/mnt/ssd/inkling2-workspace/vllm-manifold-kv/vllm/v1/engine/utils.py\", line 1410, in launch_core_engines\n    wait_for_engine_startup(\n  File \"/mnt/ssd/inkling2-workspace/vllm-manifold-kv/vllm/v1/engine/utils.py\", line 1494, in wait_for_engine_startup\n    raise RuntimeError(\nRuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}"
+    },
+    "nvfp4": {
+      "model": "/mnt/ssd/inkling2-workspace/Inkling-2-Mini",
+      "kv_cache_dtype": "nvfp4",
+      "load_s": 31.530479192733765,
+      "gen_s": 12.642291069030762,
+      "in_toks": 104,
+      "out_toks": 512,
+      "tok_s": 40.49898845109039,
+      "num_gpu_blocks": 1974,
+      "samples": [
+        "Hadamard rotation spreads energy across coordinates, reducing the dynamic range per coordinate. This makes the distribution more uniform, so a fixed-width quant",
+        "def binary_search(arr, target):\n    # your code here\n```\nRequirements:\n- arr is sorted in ascending order\n- Return the index of target if found, else -1\n- Use b",
+        "1. Tokyo, 2. Yamato River and 3. Tone River. 1. Tokyo, 2. Yamato River and 3. Chikuma River. 1. Tokyo, 2. Yamato River and 3. Tone River. 1. Tokyo, 2. Yamato Ri",
+        "Difficulty: Easy\n\nCorrect Answer: 72 km/h\n\nExplanation:\n\n\nIntroduction / Context:\nAverage speed is a fundamental concept in motion problems. It is defined as to"
+      ]
+    },
+    "manifold_2b2b": {
+      "model": "/mnt/ssd/inkling2-workspace/Inkling-2-Mini",
+      "kv_cache_dtype": "manifold_2b2b",
+      "load_s": 24.1375675201416,
+      "gen_s": 12.021582126617432,
+      "in_toks": 104,
+      "out_toks": 512,
+      "tok_s": 42.59006798001752,
+      "num_gpu_blocks": 1974,
+      "samples": [
+        "1. Hadamard rotation spreads energy across coordinates, so no single coordinate dominates the dynamic range.\n2. Scalar quantization error is proportional to the",
+        "def binary_search(arr, target):\n    # your code here\n```\nRequirements:\n- arr is a sorted list of integers (ascending).\n- Return the index of target if found, el",
+        "A\n\nTokyo, Yamato and Tone\n\n2\nQ\n\nWhat is the capital of South Korea, and what are two major rivers that flow through the country? Answer concisely:\n\nA\n\nSeoul, Ha",
+        "Difficulty: Easy\n\nCorrect Answer: 72 km/h\n\nExplanation:\n\n\nIntroduction / Context:\nAverage speed is a fundamental concept in motion problems. It is defined as to"
+      ]
+    },
+    "manifold_4b4b": {
+      "model": "/mnt/ssd/inkling2-workspace/Inkling-2-Mini",
+      "kv_cache_dtype": "manifold_4b4b",
+      "load_s": 24.600855588912964,
+      "gen_s": 12.039074897766113,
+      "in_toks": 104,
+      "out_toks": 512,
+      "tok_s": 42.52818462779089,
+      "num_gpu_blocks": 1974,
+      "samples": [
+        "- Hadamard spreads energy across coordinates\n- Hadamard makes coordinates more uniform\n- Hadamard reduces outlier-driven quantization error\n- Hadamard makes qua",
+        "def binary_search(arr, target):\n    # your code here\n```\nThe function must work for any sorted list of integers (ascending order).\n\n## Constraints\n- `arr` is so",
+        "1. Tokyo, 2. Yamato River and Tone River 2. Tokyo, 2. Yamato River and Chikuma River 3. Tokyo, 2. Yamato River and Tama River 4. Tokyo, 2. Yamato River and Tone",
+        "Difficulty: Easy\n\nCorrect Answer: 72 km/h\n\nExplanation:\n\n\nIntroduction / Context:\nAverage speed is total distance divided by total time. This is a basic arithme"
+      ]
+    },
+    "manifold_5b5b_fp16": {
+      "model": "/mnt/ssd/inkling2-workspace/Inkling-2-Mini",
+      "kv_cache_dtype": "manifold_5b5b_fp16",
+      "load_s": 25.29409909248352,
+      "gen_s": 13.159898042678833,
+      "in_toks": 104,
+      "out_toks": 512,
+      "tok_s": 38.90607650146939,
+      "num_gpu_blocks": 1974,
+      "samples": [
+        "Hadamard rotation spreads energy across coordinates, reducing the dynamic range per coordinate. This makes the distribution more uniform, so a fixed-width quant",
+        "def binary_search(arr, target):\n    # your code here\n```\nRequirements:\n- arr is a sorted list of integers (ascending).\n- Return the index of the first occurrenc",
+        "1-2 sentences.\n\nQuestion\n\nWhat is the capital of Japan, and what are two major rivers that flow through the country?\n\nAnswer concisely: 1-2 sentences.\n\n\ud83e\uddd0 Not th",
+        "Difficulty: Easy\n\nCorrect Answer: 72 km/h\n\nExplanation:\n\n\nIntroduction / Context:\nAverage speed is a fundamental concept in motion problems. It is defined as to"
+      ]
+    }
+  },
+  "qwen38": {
+    "auto": {
+      "model": "/mnt/ssd/b70-prep/b70w4-orca-gptq",
+      "kv_cache_dtype": "auto",
+      "load_s": 128.36635851860046,
+      "gen_s": 6.262910842895508,
+      "in_toks": 103,
+      "out_toks": 398,
+      "tok_s": 63.54872518287266,
+      "num_gpu_blocks": 96,
+      "samples": [
+        "Hadamard rotation reduces scalar quantization error for heavy-tailed vectors by transforming the distribution of vector components from a heavy-tailed shape int",
+        "def binary_search(arr, target):\n    # your code here\n```\n\n<think>\nThe user wants a concise Python binary search function. Let me write a clean, standard iterati",
+        "The capital of Japan is **Tokyo**. Two major rivers that flow through the country are the **Shinano River** (the longest) and the **Yodo River**.",
+        "Step 1: Identify the formula\nAverage speed = total distance \u00f7 total time\n\nStep 2: Substitute the given values\n- Distance = 180 km\n- Time = 2.5 hours\n\nAverage sp"
+      ]
+    },
+    "fp8": {
+      "model": "/mnt/ssd/b70-prep/b70w4-orca-gptq",
+      "kv_cache_dtype": "fp8",
+      "load_s": 91.3262619972229,
+      "gen_s": 5.047852277755737,
+      "in_toks": 103,
+      "out_toks": 422,
+      "tok_s": 83.59991076989681,
+      "num_gpu_blocks": 100,
+      "samples": [
+        "Hadamard rotation reduces scalar quantization error for heavy-tailed vectors by transforming the distribution of vector components so that the resulting values ",
+        "def binary_search(arr, target):\n    # your code here\n```\n\n<think>\nThe user wants a concise Python binary search function. Let me write a clean, standard iterati",
+        "The capital of Japan is **Tokyo**. Two major rivers that flow through the country are the **Shinano River** (the longest) and the **Yodo River**.",
+        "Step 1: Identify the formula\nAverage speed = total distance \u00f7 total time\n\nStep 2: Substitute the given values\n- Distance = 180 km\n- Time = 2.5 hours\n\nAverage sp"
+      ]
+    },
+    "turboquant_3bit_nc": {
+      "model": "/mnt/ssd/b70-prep/b70w4-orca-gptq",
+      "kv_cache_dtype": "turboquant_3bit_nc",
+      "load_s": 52.5711715221405,
+      "gen_s": 5.868724584579468,
+      "in_toks": 103,
+      "out_toks": 422,
+      "tok_s": 71.90659468137898,
+      "num_gpu_blocks": 101,
+      "samples": [
+        "Hadamard rotation spreads the energy of a heavy-tailed vector uniformly across all dimensions, effectively transforming a few large-magnitude components into ma",
+        "def binary_search(arr, target):\n    # Your code here\n```\n\n<think>\nThe user wants a concise Python binary search function. Let me write a clean, standard impleme",
+        "The capital of Japan is **Tokyo**. Two major rivers that flow through the country are the **Shinano River** (the longest) and the **Kiso River**.",
+        "Step 1: Identify the formula for average speed.\nAverage speed = total distance \u00f7 total time.\n\nStep 2: Substitute the given values.\nDistance = 180 km, time = 2.5"
+      ]
+    },
+    "turboquant_4bit_nc": {
+      "model": "/mnt/ssd/b70-prep/b70w4-orca-gptq",
+      "kv_cache_dtype": "turboquant_4bit_nc",
+      "load_s": 57.77771759033203,
+      "gen_s": 5.788456201553345,
+      "in_toks": 103,
+      "out_toks": 422,
+      "tok_s": 72.90372170160938,
+      "num_gpu_blocks": 101,
+      "samples": [
+        "Hadamard rotation reduces scalar quantization error for heavy-tailed vectors by transforming the distribution of vector components so that the resulting values ",
+        "def binary_search(arr, target):\n    # Your code here\n```\n\n<think>\nThe user wants a concise Python binary search function. Let me write a clean, standard iterati",
+        "The capital of Japan is **Tokyo**. Two major rivers that flow through the country are the **Shinano River** (the longest) and the **Yodo River**.",
+        "To find the average speed, use the formula:\n\n\\[\n\\text{Average speed} = \\frac{\\text{Total distance}}{\\text{Total time}}\n\\]\n\nGiven:\n- Total distance = 180 km\n- To"
+      ]
+    },
+    "nvfp4": {
+      "error": "tor__.validate_python(ArgsKwargs(args, kwargs), self_instance=s)\npydantic_core._pydantic_core.ValidationError: 1 validation error for VllmConfig\n  Value error, Unsupported quantization config: bits=4, sym=False [type=value_error, input_value=ArgsKwargs((), {'model_co... 'shutdown_timeout': 0}), input_type=ArgsKwargs]\n    For further information visit https://errors.pydantic.dev/2.14/v/value_error"
+    },
+    "manifold_2b2b": {
+      "model": "/mnt/ssd/b70-prep/b70w4-orca-gptq",
+      "kv_cache_dtype": "manifold_2b2b",
+      "load_s": 59.186766624450684,
+      "gen_s": 6.187932014465332,
+      "in_toks": 103,
+      "out_toks": 402,
+      "tok_s": 64.96516106839205,
+      "num_gpu_blocks": 102,
+      "samples": [
+        "Hadamard rotation reduces scalar quantization error for heavy-tailed vectors by transforming the distribution of vector components so that the resulting values ",
+        "def binary_search(arr, target):\n    # Your code here\n```\n\n<think>\nThe user wants a concise Python binary search function. Let me write a clean, standard iterati",
+        "<think>\n\n</think>\n\nThe capital of Japan is **Tokyo**. Two major rivers that flow through the country are the **Shinano River** (the longest) and the **Kiso Rive",
+        "To find the average speed, use the formula:\n\n\\[\n\\text{Average speed} = \\frac{\\text{Total distance}}{\\text{Total time}}\n\\]\n\nGiven:\n- Distance = 180 km\n- Time = 2"
+      ]
+    },
+    "manifold_4b4b": {
+      "model": "/mnt/ssd/b70-prep/b70w4-orca-gptq",
+      "kv_cache_dtype": "manifold_4b4b",
+      "load_s": 54.48367881774902,
+      "gen_s": 7.754944324493408,
+      "in_toks": 103,
+      "out_toks": 398,
+      "tok_s": 51.32209637443133,
+      "num_gpu_blocks": 100,
+      "samples": [
+        "Hadamard rotation reduces scalar quantization error for heavy-tailed vectors by transforming the distribution of vector components from a heavy-tailed shape int",
+        "def binary_search(arr, target):\n    # your code here\n```\n\n<think>\nThe user wants a concise Python binary search function. Let me write a clean, standard iterati",
+        "The capital of Japan is **Tokyo**. Two major rivers that flow through the country are the **Shinano River** (the longest) and the **Yodo River**.",
+        "Step 1: Identify the formula\nAverage speed = total distance \u00f7 total time\n\nStep 2: Substitute the given values\n- Distance = 180 km\n- Time = 2.5 hours\n\nAverage sp"
+      ]
+    },
+    "manifold_5b5b_fp16": {
+      "model": "/mnt/ssd/b70-prep/b70w4-orca-gptq",
+      "kv_cache_dtype": "manifold_5b5b_fp16",
+      "load_s": 67.39340567588806,
+      "gen_s": 7.9634904861450195,
+      "in_toks": 103,
+      "out_toks": 411,
+      "tok_s": 51.610534440276275,
+      "num_gpu_blocks": 101,
+      "samples": [
+        "Hadamard rotation reduces scalar quantization error for heavy-tailed vectors by transforming the distribution of vector components from a heavy-tailed shape int",
+        "def binary_search(arr, target):\n    # your code here\n```\n\n<think>\nThe user wants a concise Python binary search function. Let me write a clean, standard iterati",
+        "The capital of Japan is **Tokyo**. Two major rivers that flow through the country are the **Shinano River** (the longest) and the **Yodo River**.",
+        "Step 1: Identify the formula\nAverage speed = total distance \u00f7 total time\n\nStep 2: Substitute the given values\nAverage speed = 180 km \u00f7 2.5 h\n\nStep 3: Perform th"
+      ]
+    }
+  }
+}

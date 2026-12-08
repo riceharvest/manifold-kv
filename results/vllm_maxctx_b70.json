@@ -1,0 +1,79 @@
+{
+  "lfm3": {
+    "auto": {
+      "model": "LiquidAI/LFM3-1.7B",
+      "kv_cache_dtype": "auto",
+      "max_model_len": 131072,
+      "prompt_toks": 32768,
+      "num_gpu_blocks": 33823,
+      "block_size": 64,
+      "max_kv_tokens": 2164672,
+      "max_128k_seqs": 16.52,
+      "load_s": 24.6,
+      "ttft_s": 1.177,
+      "tot_s": 2.549,
+      "decode_s": 1.372,
+      "decode_tok_s": 45.91
+    },
+    "fp8": {
+      "model": "LiquidAI/LFM3-1.7B",
+      "kv_cache_dtype": "fp8",
+      "max_model_len": 131072,
+      "prompt_toks": 32768,
+      "num_gpu_blocks": 67647,
+      "block_size": 64,
+      "max_kv_tokens": 4329408,
+      "max_128k_seqs": 33.03,
+      "load_s": 21.79,
+      "ttft_s": 1.325,
+      "tot_s": 2.674,
+      "decode_s": 1.349,
+      "decode_tok_s": 46.7
+    },
+    "turboquant_3bit_nc": {
+      "model": "LiquidAI/LFM3-1.7B",
+      "kv_cache_dtype": "turboquant_3bit_nc",
+      "max_model_len": 131072,
+      "prompt_toks": 32768,
+      "num_gpu_blocks": 169782,
+      "block_size": 64,
+      "max_kv_tokens": 10866048,
+      "max_128k_seqs": 82.9,
+      "load_s": 22.45,
+      "ttft_s": 1.64,
+      "tot_s": 6.582,
+      "decode_s": 4.942,
+      "decode_tok_s": 12.75
+    },
+    "manifold_2b2b": {
+      "model": "LiquidAI/LFM3-1.7B",
+      "kv_cache_dtype": "manifold_2b2b",
+      "max_model_len": 131072,
+      "prompt_toks": 32768,
+      "num_gpu_blocks": 127336,
+      "block_size": 128,
+      "max_kv_tokens": 16299008,
+      "max_128k_seqs": 124.35,
+      "load_s": 15.57,
+      "ttft_s": 12.482,
+      "tot_s": 14.97,
+      "decode_s": 2.488,
+      "decode_tok_s": 25.32
+    },
+    "manifold_4b4b": {
+      "model": "LiquidAI/LFM3-1.7B",
+      "kv_cache_dtype": "manifold_4b4b",
+      "max_model_len": 131072,
+      "prompt_toks": 32768,
+      "num_gpu_blocks": 131195,
+      "block_size": 64,
+      "max_kv_tokens": 8396480,
+      "max_128k_seqs": 64.06,
+      "load_s": 15.73,
+      "ttft_s": 11.592,
+      "tot_s": 14.112,
+      "decode_s": 2.52,
+      "decode_tok_s": 25.0
+    }
+  }
+}

@@ -1,0 +1,227 @@
+{
+  "runs": {
+    "auto": {
+      "script": "/home/dario/manifold-kv/scripts/bench_vllm_v3_kl_capacity.py",
+      "argv": [
+        "--model",
+        "/mnt/ssd/models/Qwen3-4B-Instruct-2507",
+        "--kv-cache-dtype",
+        "auto",
+        "--ref-file",
+        "/tmp/vllm_v2_qwen3_4b_auto_lp.json",
+        "--out",
+        "/home/dario/manifold-kv/results/vllm_v2_full_qwen3_4b_b70.json"
+      ],
+      "git_sha": "b4fe9cea11",
+      "vllm_file": "/mnt/ssd/vllm-manifold-kv/vllm/__init__.py",
+      "model": "/mnt/ssd/models/Qwen3-4B-Instruct-2507",
+      "max_num_batched_tokens": 512,
+      "gpu_memory_utilization": 0.88,
+      "enforce_eager": false,
+      "load_s": 86.5,
+      "capacity": {
+        "block_size": 64,
+        "num_gpu_blocks": 2020,
+        "raw_kv_tokens": 129280,
+        "hybrid_concurrency_32k": 3.9,
+        "hybrid_max_reqs_32k": 3,
+        "hybrid_concurrency_128k": 0.98,
+        "hybrid_max_reqs_128k": 0
+      },
+      "accuracy_quantized_kv": {
+        "scored_tokens_pos_ge_512": 4528,
+        "ppl_pos_ge_512": 9.5413,
+        "delta_ppl_vs_auto": 0.0,
+        "mean_top20_kl_vs_auto": 0.0,
+        "same_top1_pct": 100.0
+      }
+    },
+    "fp8": {
+      "script": "/home/dario/manifold-kv/scripts/bench_vllm_v3_kl_capacity.py",
+      "argv": [
+        "--model",
+        "/mnt/ssd/models/Qwen3-4B-Instruct-2507",
+        "--kv-cache-dtype",
+        "fp8",
+        "--ref-file",
+        "/tmp/vllm_v2_qwen3_4b_auto_lp.json",
+        "--out",
+        "/home/dario/manifold-kv/results/vllm_v2_full_qwen3_4b_b70.json"
+      ],
+      "git_sha": "b4fe9cea11",
+      "vllm_file": "/mnt/ssd/vllm-manifold-kv/vllm/__init__.py",
+      "model": "/mnt/ssd/models/Qwen3-4B-Instruct-2507",
+      "max_num_batched_tokens": 512,
+      "gpu_memory_utilization": 0.88,
+      "enforce_eager": false,
+      "load_s": 97.3,
+      "capacity": {
+        "block_size": 64,
+        "num_gpu_blocks": 4040,
+        "raw_kv_tokens": 258560,
+        "hybrid_concurrency_32k": 7.8,
+        "hybrid_max_reqs_32k": 7,
+        "hybrid_concurrency_128k": 1.97,
+        "hybrid_max_reqs_128k": 1
+      },
+      "accuracy_quantized_kv": {
+        "scored_tokens_pos_ge_512": 4528,
+        "ppl_pos_ge_512": 9.5686,
+        "delta_ppl_vs_auto": 0.0273,
+        "mean_top20_kl_vs_auto": 0.008841,
+        "median_top20_kl_vs_auto": 0.002349,
+        "same_top1_pct": 96.95
+      }
+    },
+    "manifold_2b2b": {
+      "script": "/home/dario/manifold-kv/scripts/bench_vllm_v3_kl_capacity.py",
+      "argv": [
+        "--model",
+        "/mnt/ssd/models/Qwen3-4B-Instruct-2507",
+        "--kv-cache-dtype",
+        "manifold_2b2b",
+        "--ref-file",
+        "/tmp/vllm_v2_qwen3_4b_auto_lp.json",
+        "--out",
+        "/home/dario/manifold-kv/results/vllm_v2_full_qwen3_4b_b70.json"
+      ],
+      "git_sha": "b4fe9cea11",
+      "vllm_file": "/mnt/ssd/vllm-manifold-kv/vllm/__init__.py",
+      "model": "/mnt/ssd/models/Qwen3-4B-Instruct-2507",
+      "max_num_batched_tokens": 512,
+      "gpu_memory_utilization": 0.88,
+      "enforce_eager": false,
+      "load_s": 104.57,
+      "capacity": {
+        "block_size": 64,
+        "num_gpu_blocks": 14162,
+        "raw_kv_tokens": 906368,
+        "hybrid_concurrency_32k": 27.34,
+        "hybrid_max_reqs_32k": 27,
+        "hybrid_concurrency_128k": 6.89,
+        "hybrid_max_reqs_128k": 6
+      },
+      "accuracy_quantized_kv": {
+        "scored_tokens_pos_ge_512": 4528,
+        "ppl_pos_ge_512": 10.7337,
+        "delta_ppl_vs_auto": 1.1924,
+        "mean_top20_kl_vs_auto": 0.219345,
+        "median_top20_kl_vs_auto": 0.069409,
+        "same_top1_pct": 83.04
+      }
+    },
+    "manifold_4b4b": {
+      "script": "/home/dario/manifold-kv/scripts/bench_vllm_v3_kl_capacity.py",
+      "argv": [
+        "--model",
+        "/mnt/ssd/models/Qwen3-4B-Instruct-2507",
+        "--kv-cache-dtype",
+        "manifold_4b4b",
+        "--ref-file",
+        "/tmp/vllm_v2_qwen3_4b_auto_lp.json",
+        "--out",
+        "/home/dario/manifold-kv/results/vllm_v2_full_qwen3_4b_b70.json"
+      ],
+      "git_sha": "b4fe9cea11",
+      "vllm_file": "/mnt/ssd/vllm-manifold-kv/vllm/__init__.py",
+      "model": "/mnt/ssd/models/Qwen3-4B-Instruct-2507",
+      "max_num_batched_tokens": 512,
+      "gpu_memory_utilization": 0.88,
+      "enforce_eager": false,
+      "load_s": 128.54,
+      "capacity": {
+        "block_size": 64,
+        "num_gpu_blocks": 7471,
+        "raw_kv_tokens": 478144,
+        "hybrid_concurrency_32k": 14.42,
+        "hybrid_max_reqs_32k": 14,
+        "hybrid_concurrency_128k": 3.64,
+        "hybrid_max_reqs_128k": 3
+      },
+      "accuracy_quantized_kv": {
+        "scored_tokens_pos_ge_512": 4528,
+        "ppl_pos_ge_512": 9.5958,
+        "delta_ppl_vs_auto": 0.0545,
+        "mean_top20_kl_vs_auto": 0.013609,
+        "median_top20_kl_vs_auto": 0.003583,
+        "same_top1_pct": 95.98
+      }
+    },
+    "manifold_5b5b_fp16": {
+      "script": "/home/dario/manifold-kv/scripts/bench_vllm_v3_kl_capacity.py",
+      "argv": [
+        "--model",
+        "/mnt/ssd/models/Qwen3-4B-Instruct-2507",
+        "--kv-cache-dtype",
+        "manifold_5b5b_fp16",
+        "--ref-file",
+        "/tmp/vllm_v2_qwen3_4b_auto_lp.json",
+        "--out",
+        "/home/dario/manifold-kv/results/vllm_v2_full_qwen3_4b_b70.json"
+      ],
+      "git_sha": "b4fe9cea11",
+      "vllm_file": "/mnt/ssd/vllm-manifold-kv/vllm/__init__.py",
+      "model": "/mnt/ssd/models/Qwen3-4B-Instruct-2507",
+      "max_num_batched_tokens": 512,
+      "gpu_memory_utilization": 0.88,
+      "enforce_eager": false,
+      "load_s": 139.39,
+      "capacity": {
+        "block_size": 64,
+        "num_gpu_blocks": 6048,
+        "raw_kv_tokens": 387072,
+        "hybrid_concurrency_32k": 11.68,
+        "hybrid_max_reqs_32k": 11,
+        "hybrid_concurrency_128k": 2.94,
+        "hybrid_max_reqs_128k": 2
+      },
+      "accuracy_quantized_kv": {
+        "scored_tokens_pos_ge_512": 4528,
+        "ppl_pos_ge_512": 9.5515,
+        "delta_ppl_vs_auto": 0.0102,
+        "mean_top20_kl_vs_auto": 0.005305,
+        "median_top20_kl_vs_auto": 0.001274,
+        "same_top1_pct": 97.7
+      }
+    },
+    "manifold_2b2b_exactchunk": {
+      "script": "/home/dario/manifold-kv/scripts/bench_vllm_v3_kl_capacity.py",
+      "argv": [
+        "--model",
+        "/mnt/ssd/models/Qwen3-4B-Instruct-2507",
+        "--kv-cache-dtype",
+        "manifold_2b2b",
+        "--label",
+        "manifold_2b2b_exactchunk",
+        "--ref-file",
+        "/tmp/vllm_v2_qwen3_4b_auto_lp.json",
+        "--out",
+        "/home/dario/manifold-kv/results/vllm_v2_full_qwen3_4b_b70.json"
+      ],
+      "git_sha": "b4fe9cea11",
+      "vllm_file": "/mnt/ssd/vllm-manifold-kv/vllm/__init__.py",
+      "model": "/mnt/ssd/models/Qwen3-4B-Instruct-2507",
+      "max_num_batched_tokens": 512,
+      "gpu_memory_utilization": 0.88,
+      "enforce_eager": false,
+      "load_s": 78.25,
+      "capacity": {
+        "block_size": 64,
+        "num_gpu_blocks": 14722,
+        "raw_kv_tokens": 942208,
+        "hybrid_concurrency_32k": 28.42,
+        "hybrid_max_reqs_32k": 28,
+        "hybrid_concurrency_128k": 7.17,
+        "hybrid_max_reqs_128k": 7
+      },
+      "accuracy_quantized_kv": {
+        "scored_tokens_pos_ge_512": 4528,
+        "ppl_pos_ge_512": 9.6972,
+        "delta_ppl_vs_auto": 0.1559,
+        "mean_top20_kl_vs_auto": 0.046679,
+        "median_top20_kl_vs_auto": 0.010178,
+        "same_top1_pct": 92.16
+      }
+    }
+  }
+}

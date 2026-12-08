@@ -1,0 +1,740 @@
+{
+  "qwen3_4b": {
+    "auto": {
+      "vllm_file": "/mnt/ssd/vllm-manifold-kv/vllm/__init__.py",
+      "model": "/mnt/ssd/models/Qwen3-4B-Instruct-2507",
+      "kv_cache_dtype": "auto",
+      "max_model_len": 65536,
+      "fallback_note": "OOM at 131072; capped at 65536",
+      "num_gpu_blocks": 1996,
+      "block_size": 64,
+      "max_kv_tokens": 127744,
+      "vllm_kv_cache_size_tokens": 127744,
+      "vllm_kv_cache_max_concurrency": 1.949,
+      "state_pages_per_req": 0,
+      "true_concurrency": {
+        "32k": {
+          "blocks_per_req": 512,
+          "concurrency": 3.9,
+          "max_reqs": 3
+        },
+        "128k": {
+          "blocks_per_req": 2048,
+          "concurrency": 0.97,
+          "max_reqs": 0
+        },
+        "256k": {
+          "blocks_per_req": 4096,
+          "concurrency": 0.49,
+          "max_reqs": 0
+        }
+      },
+      "load_s": 146.43,
+      "tiers": {
+        "32768": {
+          "prompt_toks": 32768,
+          "n_decode": 128,
+          "ttft_s": 5.108,
+          "decode_s": 3.032,
+          "decode_tok_s": 41.89
+        },
+        "128000": {
+          "oom": true
+        }
+      }
+    },
+    "fp8": {
+      "vllm_file": "/mnt/ssd/vllm-manifold-kv/vllm/__init__.py",
+      "model": "/mnt/ssd/models/Qwen3-4B-Instruct-2507",
+      "kv_cache_dtype": "fp8",
+      "max_model_len": 131072,
+      "fallback_note": null,
+      "num_gpu_blocks": 3992,
+      "block_size": 64,
+      "max_kv_tokens": 255488,
+      "vllm_kv_cache_size_tokens": 255488,
+      "vllm_kv_cache_max_concurrency": 1.949,
+      "state_pages_per_req": 0,
+      "true_concurrency": {
+        "32k": {
+          "blocks_per_req": 512,
+          "concurrency": 7.8,
+          "max_reqs": 7
+        },
+        "128k": {
+          "blocks_per_req": 2048,
+          "concurrency": 1.95,
+          "max_reqs": 1
+        },
+        "256k": {
+          "blocks_per_req": 4096,
+          "concurrency": 0.97,
+          "max_reqs": 0
+        }
+      },
+      "load_s": 84.04,
+      "tiers": {
+        "32768": {
+          "prompt_toks": 32768,
+          "n_decode": 128,
+          "ttft_s": 7.052,
+          "decode_s": 2.576,
+          "decode_tok_s": 49.31
+        },
+        "128000": {
+          "prompt_toks": 128000,
+          "n_decode": 128,
+          "ttft_s": 84.615,
+          "decode_s": 4.185,
+          "decode_tok_s": 30.35
+        }
+      }
+    },
+    "manifold_2b2b": {
+      "vllm_file": "/mnt/ssd/vllm-manifold-kv/vllm/__init__.py",
+      "model": "/mnt/ssd/models/Qwen3-4B-Instruct-2507",
+      "kv_cache_dtype": "manifold_2b2b",
+      "max_model_len": 131072,
+      "fallback_note": null,
+      "num_gpu_blocks": 14085,
+      "block_size": 64,
+      "max_kv_tokens": 901440,
+      "vllm_kv_cache_size_tokens": 901440,
+      "vllm_kv_cache_max_concurrency": 6.877,
+      "state_pages_per_req": 0,
+      "true_concurrency": {
+        "32k": {
+          "blocks_per_req": 512,
+          "concurrency": 27.51,
+          "max_reqs": 27
+        },
+        "128k": {
+          "blocks_per_req": 2048,
+          "concurrency": 6.88,
+          "max_reqs": 6
+        },
+        "256k": {
+          "blocks_per_req": 4096,
+          "concurrency": 3.44,
+          "max_reqs": 3
+        }
+      },
+      "load_s": 96.05,
+      "tiers": {
+        "32768": {
+          "prompt_toks": 32768,
+          "n_decode": 128,
+          "ttft_s": 7.201,
+          "decode_s": 5.605,
+          "decode_tok_s": 22.66
+        },
+        "128000": {
+          "prompt_toks": 128000,
+          "n_decode": 128,
+          "ttft_s": 61.12,
+          "decode_s": 13.454,
+          "decode_tok_s": 9.44
+        }
+      }
+    },
+    "manifold_4b4b": {
+      "vllm_file": "/mnt/ssd/vllm-manifold-kv/vllm/__init__.py",
+      "model": "/mnt/ssd/models/Qwen3-4B-Instruct-2507",
+      "kv_cache_dtype": "manifold_4b4b",
+      "max_model_len": 131072,
+      "fallback_note": null,
+      "num_gpu_blocks": 7430,
+      "block_size": 64,
+      "max_kv_tokens": 475520,
+      "vllm_kv_cache_size_tokens": 475520,
+      "vllm_kv_cache_max_concurrency": 3.628,
+      "state_pages_per_req": 0,
+      "true_concurrency": {
+        "32k": {
+          "blocks_per_req": 512,
+          "concurrency": 14.51,
+          "max_reqs": 14
+        },
+        "128k": {
+          "blocks_per_req": 2048,
+          "concurrency": 3.63,
+          "max_reqs": 3
+        },
+        "256k": {
+          "blocks_per_req": 4096,
+          "concurrency": 1.81,
+          "max_reqs": 1
+        }
+      },
+      "load_s": 109.2,
+      "tiers": {
+        "32768": {
+          "prompt_toks": 32768,
+          "n_decode": 128,
+          "ttft_s": 7.058,
+          "decode_s": 12.492,
+          "decode_tok_s": 10.17
+        },
+        "128000": {
+          "prompt_toks": 128000,
+          "n_decode": 128,
+          "ttft_s": 60.292,
+          "decode_s": 42.184,
+          "decode_tok_s": 3.01
+        }
+      }
+    },
+    "manifold_5b5b_fp16": {
+      "vllm_file": "/mnt/ssd/vllm-manifold-kv/vllm/__init__.py",
+      "model": "/mnt/ssd/models/Qwen3-4B-Instruct-2507",
+      "kv_cache_dtype": "manifold_5b5b_fp16",
+      "max_model_len": 131072,
+      "fallback_note": null,
+      "num_gpu_blocks": 5909,
+      "block_size": 64,
+      "max_kv_tokens": 378176,
+      "vllm_kv_cache_size_tokens": 378176,
+      "vllm_kv_cache_max_concurrency": 2.885,
+      "state_pages_per_req": 0,
+      "true_concurrency": {
+        "32k": {
+          "blocks_per_req": 512,
+          "concurrency": 11.54,
+          "max_reqs": 11
+        },
+        "128k": {
+          "blocks_per_req": 2048,
+          "concurrency": 2.89,
+          "max_reqs": 2
+        },
+        "256k": {
+          "blocks_per_req": 4096,
+          "concurrency": 1.44,
+          "max_reqs": 1
+        }
+      },
+      "load_s": 107.3,
+      "tiers": {
+        "32768": {
+          "prompt_toks": 32768,
+          "n_decode": 128,
+          "ttft_s": 6.837,
+          "decode_s": 16.437,
+          "decode_tok_s": 7.73
+        },
+        "128000": {
+          "prompt_toks": 128000,
+          "n_decode": 128,
+          "ttft_s": 60.666,
+          "decode_s": 53.292,
+          "decode_tok_s": 2.38
+        }
+      }
+    }
+  },
+  "qwen35": {
+    "auto": {
+      "vllm_file": "/mnt/ssd/vllm-manifold-kv/vllm/__init__.py",
+      "model": "Qwen/Qwen3.5-4B",
+      "kv_cache_dtype": "auto",
+      "max_model_len": 262144,
+      "fallback_note": null,
+      "num_gpu_blocks": 835,
+      "block_size": 576,
+      "max_kv_tokens": 480960,
+      "vllm_kv_cache_size_tokens": 476885,
+      "vllm_kv_cache_max_concurrency": 1.819,
+      "state_pages_per_req": 3,
+      "true_concurrency": {
+        "32k": {
+          "blocks_per_req": 60,
+          "concurrency": 13.92,
+          "max_reqs": 13
+        },
+        "128k": {
+          "blocks_per_req": 231,
+          "concurrency": 3.61,
+          "max_reqs": 3
+        },
+        "256k": {
+          "blocks_per_req": 459,
+          "concurrency": 1.82,
+          "max_reqs": 1
+        }
+      },
+      "load_s": 117.18,
+      "tiers": {
+        "32768": {
+          "prompt_toks": 32768,
+          "n_decode": 128,
+          "ttft_s": 3.147,
+          "decode_s": 2.283,
+          "decode_tok_s": 55.63
+        },
+        "131072": {
+          "prompt_toks": 131072,
+          "n_decode": 128,
+          "ttft_s": 23.559,
+          "decode_s": 2.966,
+          "decode_tok_s": 42.82
+        },
+        "256000": {
+          "prompt_toks": 256000,
+          "n_decode": 128,
+          "ttft_s": 73.542,
+          "decode_s": 3.834,
+          "decode_tok_s": 33.12
+        }
+      }
+    },
+    "fp8": {
+      "vllm_file": "/mnt/ssd/vllm-manifold-kv/vllm/__init__.py",
+      "model": "Qwen/Qwen3.5-4B",
+      "kv_cache_dtype": "fp8",
+      "max_model_len": 262144,
+      "fallback_note": null,
+      "num_gpu_blocks": 882,
+      "block_size": 1088,
+      "max_kv_tokens": 959616,
+      "vllm_kv_cache_size_tokens": 947586,
+      "vllm_kv_cache_max_concurrency": 3.615,
+      "state_pages_per_req": 3,
+      "true_concurrency": {
+        "32k": {
+          "blocks_per_req": 34,
+          "concurrency": 25.94,
+          "max_reqs": 25
+        },
+        "128k": {
+          "blocks_per_req": 124,
+          "concurrency": 7.11,
+          "max_reqs": 7
+        },
+        "256k": {
+          "blocks_per_req": 244,
+          "concurrency": 3.61,
+          "max_reqs": 3
+        }
+      },
+      "load_s": 112.2,
+      "tiers": {
+        "32768": {
+          "prompt_toks": 32768,
+          "n_decode": 128,
+          "ttft_s": 4.157,
+          "decode_s": 2.281,
+          "decode_tok_s": 55.67
+        },
+        "131072": {
+          "prompt_toks": 131072,
+          "n_decode": 128,
+          "ttft_s": 40.122,
+          "decode_s": 2.832,
+          "decode_tok_s": 44.85
+        },
+        "256000": {
+          "prompt_toks": 256000,
+          "n_decode": 128,
+          "ttft_s": 136.594,
+          "decode_s": 3.546,
+          "decode_tok_s": 35.82
+        }
+      }
+    },
+    "manifold_2b2b": {
+      "vllm_file": "/mnt/ssd/vllm-manifold-kv/vllm/__init__.py",
+      "model": "Qwen/Qwen3.5-4B",
+      "kv_cache_dtype": "manifold_2b2b",
+      "max_model_len": 262144,
+      "fallback_note": null,
+      "num_gpu_blocks": 926,
+      "block_size": 3840,
+      "max_kv_tokens": 3555840,
+      "vllm_kv_cache_size_tokens": 3371463,
+      "vllm_kv_cache_max_concurrency": 12.861,
+      "state_pages_per_req": 3,
+      "true_concurrency": {
+        "32k": {
+          "blocks_per_req": 12,
+          "concurrency": 77.17,
+          "max_reqs": 77
+        },
+        "128k": {
+          "blocks_per_req": 38,
+          "concurrency": 24.37,
+          "max_reqs": 24
+        },
+        "256k": {
+          "blocks_per_req": 72,
+          "concurrency": 12.86,
+          "max_reqs": 12
+        }
+      },
+      "load_s": 120.52,
+      "tiers": {
+        "32768": {
+          "prompt_toks": 32768,
+          "n_decode": 128,
+          "ttft_s": 3.573,
+          "decode_s": 3.693,
+          "decode_tok_s": 34.39
+        },
+        "131072": {
+          "prompt_toks": 131072,
+          "n_decode": 128,
+          "ttft_s": 25.596,
+          "decode_s": 7.891,
+          "decode_tok_s": 16.09
+        },
+        "256000": {
+          "prompt_toks": 256000,
+          "n_decode": 128,
+          "ttft_s": 78.238,
+          "decode_s": 13.255,
+          "decode_tok_s": 9.58
+        }
+      }
+    },
+    "manifold_4b4b": {
+      "vllm_file": "/mnt/ssd/vllm-manifold-kv/vllm/__init__.py",
+      "model": "Qwen/Qwen3.5-4B",
+      "kv_cache_dtype": "manifold_4b4b",
+      "max_model_len": 262144,
+      "fallback_note": null,
+      "num_gpu_blocks": 907,
+      "block_size": 2048,
+      "max_kv_tokens": 1857536,
+      "vllm_kv_cache_size_tokens": 1814997,
+      "vllm_kv_cache_max_concurrency": 6.924,
+      "state_pages_per_req": 3,
+      "true_concurrency": {
+        "32k": {
+          "blocks_per_req": 19,
+          "concurrency": 47.74,
+          "max_reqs": 47
+        },
+        "128k": {
+          "blocks_per_req": 67,
+          "concurrency": 13.54,
+          "max_reqs": 13
+        },
+        "256k": {
+          "blocks_per_req": 131,
+          "concurrency": 6.92,
+          "max_reqs": 6
+        }
+      },
+      "load_s": 143.0,
+      "tiers": {
+        "32768": {
+          "prompt_toks": 32768,
+          "n_decode": 128,
+          "ttft_s": 3.59,
+          "decode_s": 4.912,
+          "decode_tok_s": 25.86
+        },
+        "131072": {
+          "prompt_toks": 131072,
+          "n_decode": 128,
+          "ttft_s": 25.436,
+          "decode_s": 12.55,
+          "decode_tok_s": 10.12
+        },
+        "256000": {
+          "prompt_toks": 256000,
+          "n_decode": 128,
+          "ttft_s": 77.345,
+          "decode_s": 22.082,
+          "decode_tok_s": 5.75
+        }
+      }
+    },
+    "manifold_5b5b_fp16": {
+      "vllm_file": "/mnt/ssd/vllm-manifold-kv/vllm/__init__.py",
+      "model": "Qwen/Qwen3.5-4B",
+      "kv_cache_dtype": "manifold_5b5b_fp16",
+      "max_model_len": 262144,
+      "fallback_note": null,
+      "num_gpu_blocks": 902,
+      "block_size": 1664,
+      "max_kv_tokens": 1500928,
+      "vllm_kv_cache_size_tokens": 1468657,
+      "vllm_kv_cache_max_concurrency": 5.602,
+      "state_pages_per_req": 3,
+      "true_concurrency": {
+        "32k": {
+          "blocks_per_req": 23,
+          "concurrency": 39.22,
+          "max_reqs": 39
+        },
+        "128k": {
+          "blocks_per_req": 82,
+          "concurrency": 11.0,
+          "max_reqs": 11
+        },
+        "256k": {
+          "blocks_per_req": 161,
+          "concurrency": 5.6,
+          "max_reqs": 5
+        }
+      },
+      "load_s": 134.49,
+      "tiers": {
+        "32768": {
+          "prompt_toks": 32768,
+          "n_decode": 128,
+          "ttft_s": 3.6,
+          "decode_s": 6.222,
+          "decode_tok_s": 20.41
+        },
+        "131072": {
+          "prompt_toks": 131072,
+          "n_decode": 128,
+          "ttft_s": 25.671,
+          "decode_s": 17.313,
+          "decode_tok_s": 7.34
+        },
+        "256000": {
+          "prompt_toks": 256000,
+          "n_decode": 128,
+          "ttft_s": 77.907,
+          "decode_s": 31.449,
+          "decode_tok_s": 4.04
+        }
+      }
+    }
+  },
+  "qwen38": {
+    "auto": {
+      "vllm_file": "/mnt/ssd/vllm-manifold-kv/vllm/__init__.py",
+      "model": "/mnt/ssd/b70-prep/b70w4-orca-gptq",
+      "kv_cache_dtype": "auto",
+      "max_model_len": 65536,
+      "fallback_note": "OOM at 131072; capped at 65536",
+      "num_gpu_blocks": 122,
+      "block_size": 832,
+      "max_kv_tokens": 101504,
+      "vllm_kv_cache_size_tokens": 97504,
+      "vllm_kv_cache_max_concurrency": 1.488,
+      "state_pages_per_req": 3,
+      "true_concurrency": {
+        "32k": {
+          "blocks_per_req": 43,
+          "concurrency": 2.84,
+          "max_reqs": 2
+        },
+        "128k": {
+          "blocks_per_req": 161,
+          "concurrency": 0.76,
+          "max_reqs": 0
+        },
+        "256k": {
+          "blocks_per_req": 319,
+          "concurrency": 0.38,
+          "max_reqs": 0
+        }
+      },
+      "load_s": 279.74,
+      "tiers": {
+        "32768": {
+          "prompt_toks": 32768,
+          "n_decode": 128,
+          "ttft_s": 20.027,
+          "decode_s": 4.354,
+          "decode_tok_s": 29.17
+        },
+        "128000": {
+          "oom": true
+        }
+      }
+    },
+    "fp8": {
+      "vllm_file": "/mnt/ssd/vllm-manifold-kv/vllm/__init__.py",
+      "model": "/mnt/ssd/b70-prep/b70w4-orca-gptq",
+      "kv_cache_dtype": "fp8",
+      "max_model_len": 131072,
+      "fallback_note": null,
+      "num_gpu_blocks": 126,
+      "block_size": 1600,
+      "max_kv_tokens": 201600,
+      "vllm_kv_cache_size_tokens": 194294,
+      "vllm_kv_cache_max_concurrency": 1.482,
+      "state_pages_per_req": 3,
+      "true_concurrency": {
+        "32k": {
+          "blocks_per_req": 24,
+          "concurrency": 5.25,
+          "max_reqs": 5
+        },
+        "128k": {
+          "blocks_per_req": 85,
+          "concurrency": 1.48,
+          "max_reqs": 1
+        },
+        "256k": {
+          "blocks_per_req": 167,
+          "concurrency": 0.75,
+          "max_reqs": 0
+        }
+      },
+      "load_s": 152.62,
+      "tiers": {
+        "32768": {
+          "prompt_toks": 32768,
+          "n_decode": 128,
+          "ttft_s": 22.927,
+          "decode_s": 4.344,
+          "decode_tok_s": 29.24
+        },
+        "128000": {
+          "prompt_toks": 128000,
+          "n_decode": 128,
+          "ttft_s": 156.581,
+          "decode_s": 5.43,
+          "decode_tok_s": 23.39
+        }
+      }
+    },
+    "manifold_2b2b": {
+      "vllm_file": "/mnt/ssd/vllm-manifold-kv/vllm/__init__.py",
+      "model": "/mnt/ssd/b70-prep/b70w4-orca-gptq",
+      "kv_cache_dtype": "manifold_2b2b",
+      "max_model_len": 131072,
+      "fallback_note": null,
+      "num_gpu_blocks": 135,
+      "block_size": 5760,
+      "max_kv_tokens": 777600,
+      "vllm_kv_cache_size_tokens": 680566,
+      "vllm_kv_cache_max_concurrency": 5.192,
+      "state_pages_per_req": 3,
+      "true_concurrency": {
+        "32k": {
+          "blocks_per_req": 9,
+          "concurrency": 15.0,
+          "max_reqs": 15
+        },
+        "128k": {
+          "blocks_per_req": 26,
+          "concurrency": 5.19,
+          "max_reqs": 5
+        },
+        "256k": {
+          "blocks_per_req": 49,
+          "concurrency": 2.76,
+          "max_reqs": 2
+        }
+      },
+      "load_s": 156.33,
+      "tiers": {
+        "32768": {
+          "prompt_toks": 32768,
+          "n_decode": 128,
+          "ttft_s": 20.91,
+          "decode_s": 7.278,
+          "decode_tok_s": 17.45
+        },
+        "128000": {
+          "prompt_toks": 128000,
+          "n_decode": 128,
+          "ttft_s": 114.851,
+          "decode_s": 15.899,
+          "decode_tok_s": 7.99
+        }
+      }
+    },
+    "manifold_4b4b": {
+      "vllm_file": "/mnt/ssd/vllm-manifold-kv/vllm/__init__.py",
+      "model": "/mnt/ssd/b70-prep/b70w4-orca-gptq",
+      "kv_cache_dtype": "manifold_4b4b",
+      "max_model_len": 131072,
+      "fallback_note": null,
+      "num_gpu_blocks": 135,
+      "block_size": 3008,
+      "max_kv_tokens": 406080,
+      "vllm_kv_cache_size_tokens": 376483,
+      "vllm_kv_cache_max_concurrency": 2.872,
+      "state_pages_per_req": 3,
+      "true_concurrency": {
+        "32k": {
+          "blocks_per_req": 14,
+          "concurrency": 9.64,
+          "max_reqs": 9
+        },
+        "128k": {
+          "blocks_per_req": 47,
+          "concurrency": 2.87,
+          "max_reqs": 2
+        },
+        "256k": {
+          "blocks_per_req": 91,
+          "concurrency": 1.48,
+          "max_reqs": 1
+        }
+      },
+      "load_s": 161.93,
+      "tiers": {
+        "32768": {
+          "prompt_toks": 32768,
+          "n_decode": 128,
+          "ttft_s": 20.887,
+          "decode_s": 9.595,
+          "decode_tok_s": 13.24
+        },
+        "128000": {
+          "prompt_toks": 128000,
+          "n_decode": 128,
+          "ttft_s": 114.577,
+          "decode_s": 24.579,
+          "decode_tok_s": 5.17
+        }
+      }
+    },
+    "manifold_5b5b_fp16": {
+      "vllm_file": "/mnt/ssd/vllm-manifold-kv/vllm/__init__.py",
+      "model": "/mnt/ssd/b70-prep/b70w4-orca-gptq",
+      "kv_cache_dtype": "manifold_5b5b_fp16",
+      "max_model_len": 131072,
+      "fallback_note": null,
+      "num_gpu_blocks": 134,
+      "block_size": 2432,
+      "max_kv_tokens": 325888,
+      "vllm_kv_cache_size_tokens": 308134,
+      "vllm_kv_cache_max_concurrency": 2.351,
+      "state_pages_per_req": 3,
+      "true_concurrency": {
+        "32k": {
+          "blocks_per_req": 17,
+          "concurrency": 7.88,
+          "max_reqs": 7
+        },
+        "128k": {
+          "blocks_per_req": 57,
+          "concurrency": 2.35,
+          "max_reqs": 2
+        },
+        "256k": {
+          "blocks_per_req": 111,
+          "concurrency": 1.21,
+          "max_reqs": 1
+        }
+      },
+      "load_s": 168.47,
+      "tiers": {
+        "32768": {
+          "prompt_toks": 32768,
+          "n_decode": 128,
+          "ttft_s": 20.929,
+          "decode_s": 12.024,
+          "decode_tok_s": 10.56
+        },
+        "128000": {
+          "prompt_toks": 128000,
+          "n_decode": 128,
+          "ttft_s": 114.941,
+          "decode_s": 33.408,
+          "decode_tok_s": 3.8
+        }
+      }
+    }
+  }
+}

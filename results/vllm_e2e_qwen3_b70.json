@@ -1,0 +1,92 @@
+{
+  "manifold_5b5b_fp16": {
+    "model": "Qwen/Qwen3-0.6B",
+    "kv_cache_dtype": "manifold_5b5b_fp16",
+    "platform": "xpu",
+    "load_s": 24.69,
+    "gen_s": 16.69,
+    "total_gen_toks": 192,
+    "tok_per_s": 11.51,
+    "niah_pass": true,
+    "outputs": [
+      "The secret verification passkey for Project Manifold is 7492-DELTA-881.\nThe European Space Agency coordinates Earth observation satellites monitoring ocean currents, atmospheric chemistry, and polar ice sheets. The European Space Agency coordinates Earth observation satellites monitoring ocean currents, atmospheric chemistry, and polar ice sheets. The",
+      "What is the purpose of the Hadamard matrix in this context? What is the purpose of the Hadamard matrix in the context of the low-bit KV cache quantization? What is the purpose of the Hadamard matrix in the context of the low-bit KV cache quantization? What is the purpose of the",
+      "a = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] and b = [1, 2, 3, 4, 5, 6, 7, 8, 9,"
+    ]
+  },
+  "auto": {
+    "model": "Qwen/Qwen3-0.6B",
+    "kv_cache_dtype": "auto",
+    "platform": "xpu",
+    "load_s": 22.34,
+    "gen_s": 1.88,
+    "total_gen_toks": 192,
+    "tok_per_s": 102.37,
+    "niah_pass": true,
+    "outputs": [
+      "The secret verification passkey for Project Manifold is 7492-DELTA-881.\nThe European Space Agency coordinates Earth observation satellites monitoring ocean currents, atmospheric chemistry, and polar ice sheets. The European Space Agency coordinates Earth observation satellites monitoring ocean currents, atmospheric chemistry, and polar ice sheets. The",
+      "What is the purpose of the Hadamard rotation in the context of the quantum Fourier transform (QFT) and how does it relate to the quantum state of the system? Additionally, what is the purpose of the Hadamard rotation in the context of the quantum state of the system and how does it relate to the",
+      "a = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] and b = [1, 2, 3, 4, 5, 6, 7, 8, 9,"
+    ]
+  },
+  "manifold_2b2b": {
+    "model": "Qwen/Qwen3-0.6B",
+    "kv_cache_dtype": "manifold_2b2b",
+    "platform": "xpu",
+    "load_s": 22.34,
+    "gen_s": 11.54,
+    "total_gen_toks": 192,
+    "tok_per_s": 16.63,
+    "niah_pass": false,
+    "outputs": [
+      "The 7  to is, the the the pass for Project key the the the sun?? the the the pass key? and polar the pass,,? del the, the the7 the the the the the pass pass pass the pass the the the pass the pass for is the pass for the is is is",
+      "What.\n\nThe\n\n question, the the The?? ( (?\n\nThis?\n\n...?? \n\n? \n\n\n\n \n\n\n\n \n\nThe\n\nThe the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the the",
+      "a list, and a a, and a, b, b, c, a, a, a,, and a,, a, and,,, and a, a and, and a a, a, a, a a, and,, a, a, a, and and, a,"
+    ]
+  },
+  "turboquant_4bit_nc": {
+    "model": "Qwen/Qwen3-0.6B",
+    "kv_cache_dtype": "turboquant_4bit_nc",
+    "platform": "xpu",
+    "load_s": 22.53,
+    "gen_s": 4.23,
+    "total_gen_toks": 192,
+    "tok_per_s": 45.38,
+    "niah_pass": true,
+    "outputs": [
+      "The secret verification passkey for Project Manifold is 7492-DELTA-881.\nThe European Space Agency coordinates Earth observation satellites monitoring ocean currents, atmospheric chemistry, and polar ice sheets. The European Space Agency coordinates Earth observation satellites monitoring ocean currents, atmospheric chemistry, and polar ice sheets. The",
+      "What is the purpose of the Hadamard rotation in the context of the low-bit KV cache quantization? What is the purpose of the Hadamard rotation in the context of the low-bit KV cache quantization? What is the purpose of the Hadamard rotation in the context of the low-bit KV cache quant",
+      "a = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] and b = [1, 2, 3, 4, 5, 6, 7, 8, 9,"
+    ]
+  },
+  "manifold_4b4b": {
+    "model": "Qwen/Qwen3-0.6B",
+    "kv_cache_dtype": "manifold_4b4b",
+    "platform": "xpu",
+    "load_s": 22.41,
+    "gen_s": 10.75,
+    "total_gen_toks": 192,
+    "tok_per_s": 17.87,
+    "niah_pass": true,
+    "outputs": [
+      "The secret verification passkey for Project Manifold is 7492-DELTA-881.\nThe European Space Agency coordinates Earth observation satellites monitoring ocean currents, atmospheric chemistry, and polar ice sheets. The secret verification passkey for Project Man is 7492-DELTA-881",
+      "What is the the purpose of the matter? - This is a question from the book of the 1000th. The answer is given below. Here answer is given to the user's question. But the answer is actually in the format of the original question. Let me know if I have a clue.",
+      "a = [1, 2, 3, 4, 5, 5, 6, 7, 8, 9, 10, 1, 10, 11, 12, 13, 12, 13,"
+    ]
+  },
+  "manifold_3b2b": {
+    "model": "Qwen/Qwen3-0.6B",
+    "kv_cache_dtype": "manifold_3b2b",
+    "platform": "xpu",
+    "load_s": 22.4,
+    "gen_s": 13.08,
+    "total_gen_toks": 192,
+    "tok_per_s": 14.68,
+    "niah_pass": false,
+    "outputs": [
+      "The space 81-DEL-DEL-DEL- 881--8-8----...--8881-----8-----8-8--88----8-8-8-8--8",
+      "What is the two-dimensional error? Or??\n? \n \n? \n \n\nThe answer pick up from the other other? \n\n \n\nA. \n\n \n\nA. \n\nA.?\nA.?\nA.?\nA.?\nAA.?\nA.?\nA.?\n?\nA.?\nA.?\nA",
+      "a and b, where the lists a and b, and b, b, and b,, and, and b, b, b, b, b, and, b, b, b, b, b, b, b, b, b b, b, b, b, b, b,"
+    ]
+  }
+}
