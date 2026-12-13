@@ -29,11 +29,14 @@ import torch
 import torch.nn.functional as F
 
 ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "vllm_pr"))
 sys.path.insert(0, str(ROOT / "scripts"))
+sys.path.insert(0, str(ROOT))
 
 import mkv_core as mkv
-from manifold_kv.layout import (
+
+# Reproduces the committed v1 artifacts (BLK=256, FP8 scales) via the frozen v1
+# layout in scripts/mkv_layout_v1.py; the shipped codec is v2 (manifold_kv/codec.py).
+from mkv_layout_v1 import (
     ManifoldKVConfig,
     dequantize_mla_subblocks,
     dequantize_subblocks,
