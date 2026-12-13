@@ -251,7 +251,7 @@ def test_markdown_keeps_every_arm_and_flags_missing():
             for name in H2H.ARM_ORDER:
                 cells[b][name] = {
                     "status": "ok", "kl_mean": 0.01, "kl_lo": 0.009, "kl_hi": 0.011,
-                    "keyrec_mean": 42.0,
+                    "dce_mean": -0.002, "keyrec_mean": 42.0,
                 }
         cells["native"]["sealkv_k2v2"] = {"status": "missing:sink+window(128+256)>=T(192)"}
         models[mid] = {"cells": cells, "domains": ["d"], "kind": "dense", "head_dim": 128,

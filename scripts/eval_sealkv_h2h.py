@@ -983,7 +983,7 @@ def markdown_table(results: dict, budget: str) -> str:
     lines = []
     head = ("| arm | family | B/head/tok | bpw | xBF16 | sink+window (retained) "
             "| eff B/tok | " + " | ".join(f"{m} KL" for m in results["models"]) + " | "
-            + " | ".join(f"{m} KeyRec" for m in results["models"]) + " |")
+            + " | ".join(f"{m} dCE" for m in results["models"]) + " |")
     lines.append(head)
     lines.append("|" + "---|" * (7 + 2 * len(results["models"])))
     T = results["max_tokens"]
@@ -1008,10 +1008,10 @@ def markdown_table(results: dict, budget: str) -> str:
                 row.append(f"{cell['kl_mean']:.5f}  [{cell['kl_lo']:.5f}, {cell['kl_hi']:.5f}]")
         for m in results["models"]:
             cell = results["models"][m]["cells"].get(budget, {}).get(name)
-            if cell is None or cell["status"] != "ok" or cell.get("keyrec_mean") is None:
+            if cell is None or cell["status"] != "ok":
                 row.append("--")
             else:
-                row.append(f"{cell['keyrec_mean']:.1f}%")
+                row.append(f"{cell['dce_mean']:+.5f}")
         lines.append("| " + " | ".join(row) + " |")
     return "\n".join(lines)
 
@@ -1023,8 +1023,9 @@ def render_markdown(results: dict) -> str:
         "One harness, one document set, one attention path. KL is `KL(BF16 || arm)` averaged "
         "over the last "
         f"{results['score_len']} positions of every document; `dCE` is the cross-entropy "
-        "difference to the BF16 reference (negative is better); `KeyRec` is the share of the "
-        "\"the middle matters\" signal recovered. CIs are 95% Student-t over documents.\n"
+        "difference to the BF16 reference (negative is better); CIs are 95% Student-t over "
+        "documents. KeyRec is kept in the JSON but not tabulated: at 512-token documents no "
+        "position crosses the 0.25-nat \"important\" threshold.\n"
     )
     md.append(f"* documents per model: {results['limit']}, "
               f"tokens per document: {results['max_tokens']}, "
