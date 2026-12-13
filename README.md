@@ -111,6 +111,74 @@
 
 ---
 
+## Install & 30-Second Try (stock vLLM, no fork)
+
+`manifold-kv` is a pip-installable package with a vLLM V1 **out-of-tree general plugin**: it
+registers the `manifold_*` KV-cache dtypes on the vLLM you already have, so nothing has to be
+cloned, patched or rebuilt (unlike backends that ship as a vLLM fork).
+
+```bash
+pip install "manifold-kv[vllm]"                                     # torch>=2.3 + stock vLLM >= 0.10
+manifold-kv-serve Qwen/Qwen3-4B-Instruct-2507 --kv-cache-dtype manifold_4b2b
+```
+
+That is the whole setup: the `manifold-kv-serve` console script validates the dtype, exports
+`MANIFOLD_KV=<preset>` and hands every other flag (`--port`, `--tensor-parallel-size`, ...)
+straight to `vllm serve`. `python -m manifold_kv.serve` is the same launcher, and
+`vllm serve ... --kv-cache-dtype manifold_4b2b` works directly once the package is installed,
+because `pyproject.toml` declares it in vLLM's `vllm.general_plugins` entry-point group.
+
+**How to try it**
+
+```bash
+manifold-kv-serve --list-kv-cache-dtypes                                  # 1. byte accounting per preset
+manifold-kv-serve --dry-run Qwen/Qwen3-4B-Instruct-2507 --kv-cache-dtype manifold_4b2b   # 2. exact vllm command
+manifold-kv-serve Qwen/Qwen3-4B-Instruct-2507 --kv-cache-dtype manifold_4b2b             # 3. serve
+```
+
+Shipped presets (`D=128`, `B=64` v2 wire format; K and V bytes per head per token, versus
+512 B/head/token BF16 K+V). Bit widths need not match: `manifold_4b2b` spends 4 bits on Keys
+and 2 on Values.
+
+| `--kv-cache-dtype` | K bits | V bits | B/head/token | vs BF16 | bpw |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| `manifold_1b1b` | 1 | 1 | 44.0 | 11.64× | 1.375 |
+| `manifold_2b1b` | 2 | 1 | 60.0 | 8.53× | 1.875 |
+| `manifold_2b2b` | 2 | 2 | 76.0 | 6.74× | 2.375 |
+| `manifold_3b2b` | 3 | 2 | 92.0 | 5.57× | 2.875 |
+| `manifold_3b3b` | 3 | 3 | 108.0 | 4.74× | 3.375 |
+| **`manifold_4b2b`** | 4 | 2 | **108.0** | **4.74×** | **3.375** |
+| `manifold_4b3b` | 4 | 3 | 124.0 | 4.13× | 3.875 |
+| `manifold_4b4b` | 4 | 4 | 140.0 | 3.66× | 4.375 |
+| `manifold_5b4b_fp16` | 5 | 4 | 156.0 | 3.28× | 4.875 |
+| `manifold_5b5b_fp16` | 5 | 5 | 172.0 | 2.98× | 5.375 |
+
+`manifold_4b2b` is the asymmetric headline: the same 3.375 bit class as a symmetric
+K4V2-style baseline, but it spends the extra K bits where Keys actually need them.
+
+### Using it from Python
+
+```python
+import manifold_kv                      # PRESETS, ManifoldKVConfig, list_dtypes()
+import manifold_kv.plugin as plugin     # safe with no vLLM installed
+
+plugin.handlers()["manifold_4b2b"].bytes_per_head_per_token()   # 108.0
+plugin.page_geometry(num_kv_heads=8, dtype="manifold_4b2b")      # vLLM page layout in bytes
+plugin.register()                                                # what the entry point calls
+```
+
+Without vLLM installed, `import manifold_kv.plugin` and `register()` still succeed: `register()`
+returns a `RegistrationResult(vllm_available=False, registered=(), reason=...)` carrying the
+install hint, and prints it through `logging` instead of raising. With vLLM installed but no
+pluggable `register_kv_cache_dtype` hook, `register()` falls back to teaching vLLM's
+`STR_DTYPE_TO_TORCH_DTYPE` the `manifold_*` names so `--kv-cache-dtype manifold_4b2b` is
+accepted rather than `KeyError`-ing, and says so in `RegistrationResult.hook`.
+
+The package is pure Python plus an optional Triton extra (`pip install "manifold-kv[triton]"`);
+the pure-PyTorch reference path needs neither a GPU nor Triton.
+
+---
+
 ## Quickstart (vLLM v1)
 
 Install or check out the in-tree vLLM v1 PR ([`vllm-project/vllm#72859`](https://github.com/vllm-project/vllm/pull/72859) / [`riceharvest/vllm@feat/manifold-kv`](https://github.com/riceharvest/vllm/tree/feat/manifold-kv)), then pass `--kv-cache-dtype`:
@@ -161,6 +229,15 @@ python scripts/make_figures_v2.py
 
 ```text
 manifold-kv/
+├── pyproject.toml            # distribution `manifold-kv`, console script, vLLM general plugin
+├── manifold_kv/              # pip-installable v2 package (codec, Triton kernels, vLLM plugin)
+│   ├── layout.py             # PRESETS, byte layout / bit packing (v2 B=64 format)
+│   ├── codec.py              # encode / decode / dequant_torch + FP16-DC gate helpers
+│   ├── kernels.py            # portable Triton unpack/decode + pure-PyTorch fallbacks
+│   ├── plugin.py             # registers manifold_* as vLLM kv_cache_dtypes
+│   ├── vllm_backend.py       # vLLM V1 backend scaffolding & page geometry
+│   └── serve.py              # `manifold-kv-serve` launcher
+├── tests/                    # package, codec, Triton-parity and plugin tests
 ├── paper/
 │   ├── main.pdf              # Full 18-page technical paper
 │   ├── main.tex              # LaTeX source

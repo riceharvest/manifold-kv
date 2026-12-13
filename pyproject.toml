@@ -1,0 +1,52 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "manifold-kv"
+version = "2.0.0"
+description = "ManifoldKV: training-free 2-5 bit paged KV-cache compression for vLLM (v2 B=64 wire format, out-of-tree V1 plugin)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+authors = [{ name = "Dario Albers" }]
+keywords = [
+  "kv-cache",
+  "quantization",
+  "vllm",
+  "llm-inference",
+  "memory-efficiency",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: Apache Software License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = ["torch>=2.3"]
+
+[project.optional-dependencies]
+# Portable Triton unpack/decode kernels; the pure-PyTorch reference path works without it.
+triton = ["triton>=3.0"]
+# Enough to run the out-of-tree plugin against stock vLLM (V1) with no fork.
+vllm = ["vllm>=0.10"]
+dev = ["pytest>=8"]
+
+[project.scripts]
+manifold-kv-serve = "manifold_kv.serve:main"
+
+# vLLM loads every entry point in this group at import time (vllm.plugins.load_general_plugins).
+[project.entry-points."vllm.general_plugins"]
+manifold_kv = "manifold_kv.plugin:register"
+
+[tool.setuptools.packages.find]
+include = ["manifold_kv*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["ignore::DeprecationWarning"]
