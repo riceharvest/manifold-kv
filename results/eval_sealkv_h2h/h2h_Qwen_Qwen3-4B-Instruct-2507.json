@@ -1,0 +1,880 @@
+{
+  "summary": {
+    "harness": "scripts/eval_sealkv_h2h.py",
+    "sealkv_root": "/home/dario/.gemini/antigravity-cli/brain/00b26c7d-edce-4377-bd9a-af12622217e4/scratch/sealkv",
+    "sealkv_available": true,
+    "sealkv_error": null,
+    "sealkv_encoder": "fast",
+    "docs_source": "wikitext,local",
+    "limit": 1,
+    "max_tokens": 512,
+    "score_len": 128,
+    "budgets": [
+      "matched",
+      "native"
+    ],
+    "budget_defs": {
+      "matched": {
+        "sealkv": [
+          4,
+          64
+        ],
+        "manifold": [
+          4,
+          64
+        ]
+      },
+      "native": {
+        "sealkv": [
+          128,
+          256
+        ],
+        "manifold": [
+          4,
+          64
+        ]
+      }
+    },
+    "arms": [
+      "bf16",
+      "sealkv_k4v4",
+      "manifold_2b2b",
+      "manifold_4b2b",
+      "manifold_4b4b"
+    ],
+    "manifold_wire": {
+      "blk": 64,
+      "dc": "fp16",
+      "gate": "bit15",
+      "rot": "haar",
+      "k_scale": "proj_exact",
+      "v_scale": "ols"
+    },
+    "accounting": [
+      {
+        "arm": "bf16",
+        "family": "bf16",
+        "k_bits": 0,
+        "v_bits": 0,
+        "blocksize": 1,
+        "bytes_per_head_token": 512.0,
+        "bits_per_value": 16.0,
+        "compression_ratio": 1.0,
+        "effective_bytes_per_token": {
+          "matched": 512.0,
+          "native": 512.0
+        },
+        "retained_tokens": {
+          "matched": 512,
+          "native": 512
+        },
+        "sink_window": {
+          "matched": [
+            4,
+            64
+          ],
+          "native": [
+            4,
+            64
+          ]
+        }
+      },
+      {
+        "arm": "sealkv_k2v2",
+        "family": "sealkv",
+        "k_bits": 2,
+        "v_bits": 2,
+        "blocksize": 16,
+        "bytes_per_head_token": 77.0,
+        "bits_per_value": 2.40625,
+        "compression_ratio": 6.64935064935065,
+        "effective_bytes_per_token": {
+          "matched": 134.7734375,
+          "native": 403.25
+        },
+        "retained_tokens": {
+          "matched": 68,
+          "native": 384
+        },
+        "sink_window": {
+          "matched": [
+            4,
+            64
+          ],
+          "native": [
+            128,
+            256
+          ]
+        }
+      },
+      {
+        "arm": "sealkv_k4v2",
+        "family": "sealkv",
+        "k_bits": 4,
+        "v_bits": 2,
+        "blocksize": 16,
+        "bytes_per_head_token": 109.0,
+        "bits_per_value": 3.40625,
+        "compression_ratio": 4.697247706422019,
+        "effective_bytes_per_token": {
+          "matched": 162.5234375,
+          "native": 411.25
+        },
+        "retained_tokens": {
+          "matched": 68,
+          "native": 384
+        },
+        "sink_window": {
+          "matched": [
+            4,
+            64
+          ],
+          "native": [
+            128,
+            256
+          ]
+        }
+      },
+      {
+        "arm": "sealkv_k4v4",
+        "family": "sealkv",
+        "k_bits": 4,
+        "v_bits": 4,
+        "blocksize": 16,
+        "bytes_per_head_token": 141.0,
+        "bits_per_value": 4.40625,
+        "compression_ratio": 3.631205673758865,
+        "effective_bytes_per_token": {
+          "matched": 190.2734375,
+          "native": 419.25
+        },
+        "retained_tokens": {
+          "matched": 68,
+          "native": 384
+        },
+        "sink_window": {
+          "matched": [
+            4,
+            64
+          ],
+          "native": [
+            128,
+            256
+          ]
+        }
+      },
+      {
+        "arm": "manifold_2b2b",
+        "family": "manifold",
+        "k_bits": 2,
+        "v_bits": 2,
+        "blocksize": 64,
+        "bytes_per_head_token": 76.0,
+        "bits_per_value": 2.375,
+        "compression_ratio": 6.7368421052631575,
+        "effective_bytes_per_token": {
+          "matched": 133.90625,
+          "native": 133.90625
+        },
+        "retained_tokens": {
+          "matched": 68,
+          "native": 68
+        },
+        "sink_window": {
+          "matched": [
+            4,
+            64
+          ],
+          "native": [
+            4,
+            64
+          ]
+        }
+      },
+      {
+        "arm": "manifold_4b2b",
+        "family": "manifold",
+        "k_bits": 4,
+        "v_bits": 2,
+        "blocksize": 64,
+        "bytes_per_head_token": 108.0,
+        "bits_per_value": 3.375,
+        "compression_ratio": 4.7407407407407405,
+        "effective_bytes_per_token": {
+          "matched": 161.65625,
+          "native": 161.65625
+        },
+        "retained_tokens": {
+          "matched": 68,
+          "native": 68
+        },
+        "sink_window": {
+          "matched": [
+            4,
+            64
+          ],
+          "native": [
+            4,
+            64
+          ]
+        }
+      },
+      {
+        "arm": "manifold_4b4b",
+        "family": "manifold",
+        "k_bits": 4,
+        "v_bits": 4,
+        "blocksize": 64,
+        "bytes_per_head_token": 140.0,
+        "bits_per_value": 4.375,
+        "compression_ratio": 3.657142857142857,
+        "effective_bytes_per_token": {
+          "matched": 189.40625,
+          "native": 189.40625
+        },
+        "retained_tokens": {
+          "matched": 68,
+          "native": 68
+        },
+        "sink_window": {
+          "matched": [
+            4,
+            64
+          ],
+          "native": [
+            4,
+            64
+          ]
+        }
+      }
+    ],
+    "models": {
+      "Qwen/Qwen3-4B-Instruct-2507": {
+        "kind": "dense",
+        "note": "",
+        "head_dim": 128,
+        "n_kv_heads": 8,
+        "n_layers": 36,
+        "domains": [
+          "wikitext"
+        ],
+        "doc_tokens": [
+          512
+        ],
+        "cells": {
+          "matched": {
+            "bf16": {
+              "status": "ok",
+              "kl_mean": 0.0,
+              "kl_lo": 0.0,
+              "kl_hi": 0.0,
+              "kl_median": 0.0,
+              "dce_mean": 0.0,
+              "keyrec_mean": 100.0,
+              "bytes_per_head_token": 512.0,
+              "bits_per_value": 16.0,
+              "eff_bytes_per_token": 512.0,
+              "retained_tokens": 512,
+              "per_doc_kl": [
+                0.0
+              ]
+            },
+            "sealkv_k2v2": {
+              "status": "missing:not-selected"
+            },
+            "sealkv_k4v2": {
+              "status": "missing:not-selected"
+            },
+            "sealkv_k4v4": {
+              "status": "ok",
+              "kl_mean": 0.0015880689024925232,
+              "kl_lo": 0.0015880689024925232,
+              "kl_hi": 0.0015880689024925232,
+              "kl_median": 0.0015880689024925232,
+              "dce_mean": 0.005339040420949459,
+              "dce_lo": 0.005339040420949459,
+              "dce_hi": 0.005339040420949459,
+              "keyrec_mean": null,
+              "bytes_per_head_token": 141.0,
+              "bits_per_value": 4.40625,
+              "compression_ratio": 3.631205673758865,
+              "eff_bytes_per_token": 190.2734375,
+              "retained_tokens": 68,
+              "sink_window": [
+                4,
+                64
+              ],
+              "per_doc_kl": [
+                0.0015880689024925232
+              ],
+              "per_doc_dce": [
+                0.005339040420949459
+              ]
+            },
+            "manifold_2b2b": {
+              "status": "ok",
+              "kl_mean": 0.014778065495193005,
+              "kl_lo": 0.014778065495193005,
+              "kl_hi": 0.014778065495193005,
+              "kl_median": 0.014778065495193005,
+              "dce_mean": 0.01824650913476944,
+              "dce_lo": 0.01824650913476944,
+              "dce_hi": 0.01824650913476944,
+              "keyrec_mean": null,
+              "bytes_per_head_token": 76.0,
+              "bits_per_value": 2.375,
+              "compression_ratio": 6.7368421052631575,
+              "eff_bytes_per_token": 133.90625,
+              "retained_tokens": 68,
+              "sink_window": [
+                4,
+                64
+              ],
+              "per_doc_kl": [
+                0.014778065495193005
+              ],
+              "per_doc_dce": [
+                0.01824650913476944
+              ]
+            },
+            "manifold_4b2b": {
+              "status": "ok",
+              "kl_mean": 0.005939874332398176,
+              "kl_lo": 0.005939874332398176,
+              "kl_hi": 0.005939874332398176,
+              "kl_median": 0.005939874332398176,
+              "dce_mean": 0.017100408673286438,
+              "dce_lo": 0.017100408673286438,
+              "dce_hi": 0.017100408673286438,
+              "keyrec_mean": null,
+              "bytes_per_head_token": 108.0,
+              "bits_per_value": 3.375,
+              "compression_ratio": 4.7407407407407405,
+              "eff_bytes_per_token": 161.65625,
+              "retained_tokens": 68,
+              "sink_window": [
+                4,
+                64
+              ],
+              "per_doc_kl": [
+                0.005939874332398176
+              ],
+              "per_doc_dce": [
+                0.017100408673286438
+              ]
+            },
+            "manifold_4b4b": {
+              "status": "ok",
+              "kl_mean": 0.0012875557877123356,
+              "kl_lo": 0.0012875557877123356,
+              "kl_hi": 0.0012875557877123356,
+              "kl_median": 0.0012875557877123356,
+              "dce_mean": 0.004964309744536877,
+              "dce_lo": 0.004964309744536877,
+              "dce_hi": 0.004964309744536877,
+              "keyrec_mean": null,
+              "bytes_per_head_token": 140.0,
+              "bits_per_value": 4.375,
+              "compression_ratio": 3.657142857142857,
+              "eff_bytes_per_token": 189.40625,
+              "retained_tokens": 68,
+              "sink_window": [
+                4,
+                64
+              ],
+              "per_doc_kl": [
+                0.0012875557877123356
+              ],
+              "per_doc_dce": [
+                0.004964309744536877
+              ]
+            }
+          },
+          "native": {
+            "bf16": {
+              "status": "ok",
+              "kl_mean": 0.0,
+              "kl_lo": 0.0,
+              "kl_hi": 0.0,
+              "kl_median": 0.0,
+              "dce_mean": 0.0,
+              "keyrec_mean": 100.0,
+              "bytes_per_head_token": 512.0,
+              "bits_per_value": 16.0,
+              "eff_bytes_per_token": 512.0,
+              "retained_tokens": 512,
+              "per_doc_kl": [
+                0.0
+              ]
+            },
+            "sealkv_k2v2": {
+              "status": "missing:not-selected"
+            },
+            "sealkv_k4v2": {
+              "status": "missing:not-selected"
+            },
+            "sealkv_k4v4": {
+              "status": "ok",
+              "kl_mean": 0.00038403464714065194,
+              "kl_lo": 0.00038403464714065194,
+              "kl_hi": 0.00038403464714065194,
+              "kl_median": 0.00038403464714065194,
+              "dce_mean": -0.0009413560619577765,
+              "dce_lo": -0.0009413560619577765,
+              "dce_hi": -0.0009413560619577765,
+              "keyrec_mean": null,
+              "bytes_per_head_token": 141.0,
+              "bits_per_value": 4.40625,
+              "compression_ratio": 3.631205673758865,
+              "eff_bytes_per_token": 419.25,
+              "retained_tokens": 384,
+              "sink_window": [
+                128,
+                256
+              ],
+              "per_doc_kl": [
+                0.00038403464714065194
+              ],
+              "per_doc_dce": [
+                -0.0009413560619577765
+              ]
+            },
+            "manifold_2b2b": {
+              "status": "ok",
+              "kl_mean": 0.014778065495193005,
+              "kl_lo": 0.014778065495193005,
+              "kl_hi": 0.014778065495193005,
+              "kl_median": 0.014778065495193005,
+              "dce_mean": 0.01824650913476944,
+              "dce_lo": 0.01824650913476944,
+              "dce_hi": 0.01824650913476944,
+              "keyrec_mean": null,
+              "bytes_per_head_token": 76.0,
+              "bits_per_value": 2.375,
+              "compression_ratio": 6.7368421052631575,
+              "eff_bytes_per_token": 133.90625,
+              "retained_tokens": 68,
+              "sink_window": [
+                4,
+                64
+              ],
+              "per_doc_kl": [
+                0.014778065495193005
+              ],
+              "per_doc_dce": [
+                0.01824650913476944
+              ]
+            },
+            "manifold_4b2b": {
+              "status": "ok",
+              "kl_mean": 0.005939874332398176,
+              "kl_lo": 0.005939874332398176,
+              "kl_hi": 0.005939874332398176,
+              "kl_median": 0.005939874332398176,
+              "dce_mean": 0.017100408673286438,
+              "dce_lo": 0.017100408673286438,
+              "dce_hi": 0.017100408673286438,
+              "keyrec_mean": null,
+              "bytes_per_head_token": 108.0,
+              "bits_per_value": 3.375,
+              "compression_ratio": 4.7407407407407405,
+              "eff_bytes_per_token": 161.65625,
+              "retained_tokens": 68,
+              "sink_window": [
+                4,
+                64
+              ],
+              "per_doc_kl": [
+                0.005939874332398176
+              ],
+              "per_doc_dce": [
+                0.017100408673286438
+              ]
+            },
+            "manifold_4b4b": {
+              "status": "ok",
+              "kl_mean": 0.0012875557877123356,
+              "kl_lo": 0.0012875557877123356,
+              "kl_hi": 0.0012875557877123356,
+              "kl_median": 0.0012875557877123356,
+              "dce_mean": 0.004964309744536877,
+              "dce_lo": 0.004964309744536877,
+              "dce_hi": 0.004964309744536877,
+              "keyrec_mean": null,
+              "bytes_per_head_token": 140.0,
+              "bits_per_value": 4.375,
+              "compression_ratio": 3.657142857142857,
+              "eff_bytes_per_token": 189.40625,
+              "retained_tokens": 68,
+              "sink_window": [
+                4,
+                64
+              ],
+              "per_doc_kl": [
+                0.0012875557877123356
+              ],
+              "per_doc_dce": [
+                0.004964309744536877
+              ]
+            }
+          }
+        },
+        "per_doc": {},
+        "paired": {
+          "matched": {
+            "manifold_4b4b_minus_sealkv_k4v4": {
+              "n": 1,
+              "mean_diff": -0.0003005131147801876,
+              "wins_mkv": 1,
+              "wins_sealkv": 0,
+              "ci95": [
+                -0.0003005131147801876,
+                -0.0003005131147801876
+              ]
+            }
+          },
+          "native": {
+            "manifold_4b4b_minus_sealkv_k4v4": {
+              "n": 1,
+              "mean_diff": 0.0009035211405716836,
+              "wins_mkv": 0,
+              "wins_sealkv": 1,
+              "ci95": [
+                0.0009035211405716836,
+                0.0009035211405716836
+              ]
+            }
+          }
+        },
+        "encoder_parity": [
+          {
+            "bits": 4,
+            "role": "k",
+            "rows": 8,
+            "bit_identical": true
+          },
+          {
+            "bits": 4,
+            "role": "v",
+            "rows": 8,
+            "bit_identical": true
+          }
+        ]
+      }
+    },
+    "generated": "2026-12-13T18:09:18Z"
+  },
+  "model": "Qwen/Qwen3-4B-Instruct-2507",
+  "result": {
+    "kind": "dense",
+    "note": "",
+    "head_dim": 128,
+    "n_kv_heads": 8,
+    "n_layers": 36,
+    "domains": [
+      "wikitext"
+    ],
+    "doc_tokens": [
+      512
+    ],
+    "cells": {
+      "matched": {
+        "bf16": {
+          "status": "ok",
+          "kl_mean": 0.0,
+          "kl_lo": 0.0,
+          "kl_hi": 0.0,
+          "kl_median": 0.0,
+          "dce_mean": 0.0,
+          "keyrec_mean": 100.0,
+          "bytes_per_head_token": 512.0,
+          "bits_per_value": 16.0,
+          "eff_bytes_per_token": 512.0,
+          "retained_tokens": 512,
+          "per_doc_kl": [
+            0.0
+          ]
+        },
+        "sealkv_k2v2": {
+          "status": "missing:not-selected"
+        },
+        "sealkv_k4v2": {
+          "status": "missing:not-selected"
+        },
+        "sealkv_k4v4": {
+          "status": "ok",
+          "kl_mean": 0.0015880689024925232,
+          "kl_lo": 0.0015880689024925232,
+          "kl_hi": 0.0015880689024925232,
+          "kl_median": 0.0015880689024925232,
+          "dce_mean": 0.005339040420949459,
+          "dce_lo": 0.005339040420949459,
+          "dce_hi": 0.005339040420949459,
+          "keyrec_mean": null,
+          "bytes_per_head_token": 141.0,
+          "bits_per_value": 4.40625,
+          "compression_ratio": 3.631205673758865,
+          "eff_bytes_per_token": 190.2734375,
+          "retained_tokens": 68,
+          "sink_window": [
+            4,
+            64
+          ],
+          "per_doc_kl": [
+            0.0015880689024925232
+          ],
+          "per_doc_dce": [
+            0.005339040420949459
+          ]
+        },
+        "manifold_2b2b": {
+          "status": "ok",
+          "kl_mean": 0.014778065495193005,
+          "kl_lo": 0.014778065495193005,
+          "kl_hi": 0.014778065495193005,
+          "kl_median": 0.014778065495193005,
+          "dce_mean": 0.01824650913476944,
+          "dce_lo": 0.01824650913476944,
+          "dce_hi": 0.01824650913476944,
+          "keyrec_mean": null,
+          "bytes_per_head_token": 76.0,
+          "bits_per_value": 2.375,
+          "compression_ratio": 6.7368421052631575,
+          "eff_bytes_per_token": 133.90625,
+          "retained_tokens": 68,
+          "sink_window": [
+            4,
+            64
+          ],
+          "per_doc_kl": [
+            0.014778065495193005
+          ],
+          "per_doc_dce": [
+            0.01824650913476944
+          ]
+        },
+        "manifold_4b2b": {
+          "status": "ok",
+          "kl_mean": 0.005939874332398176,
+          "kl_lo": 0.005939874332398176,
+          "kl_hi": 0.005939874332398176,
+          "kl_median": 0.005939874332398176,
+          "dce_mean": 0.017100408673286438,
+          "dce_lo": 0.017100408673286438,
+          "dce_hi": 0.017100408673286438,
+          "keyrec_mean": null,
+          "bytes_per_head_token": 108.0,
+          "bits_per_value": 3.375,
+          "compression_ratio": 4.7407407407407405,
+          "eff_bytes_per_token": 161.65625,
+          "retained_tokens": 68,
+          "sink_window": [
+            4,
+            64
+          ],
+          "per_doc_kl": [
+            0.005939874332398176
+          ],
+          "per_doc_dce": [
+            0.017100408673286438
+          ]
+        },
+        "manifold_4b4b": {
+          "status": "ok",
+          "kl_mean": 0.0012875557877123356,
+          "kl_lo": 0.0012875557877123356,
+          "kl_hi": 0.0012875557877123356,
+          "kl_median": 0.0012875557877123356,
+          "dce_mean": 0.004964309744536877,
+          "dce_lo": 0.004964309744536877,
+          "dce_hi": 0.004964309744536877,
+          "keyrec_mean": null,
+          "bytes_per_head_token": 140.0,
+          "bits_per_value": 4.375,
+          "compression_ratio": 3.657142857142857,
+          "eff_bytes_per_token": 189.40625,
+          "retained_tokens": 68,
+          "sink_window": [
+            4,
+            64
+          ],
+          "per_doc_kl": [
+            0.0012875557877123356
+          ],
+          "per_doc_dce": [
+            0.004964309744536877
+          ]
+        }
+      },
+      "native": {
+        "bf16": {
+          "status": "ok",
+          "kl_mean": 0.0,
+          "kl_lo": 0.0,
+          "kl_hi": 0.0,
+          "kl_median": 0.0,
+          "dce_mean": 0.0,
+          "keyrec_mean": 100.0,
+          "bytes_per_head_token": 512.0,
+          "bits_per_value": 16.0,
+          "eff_bytes_per_token": 512.0,
+          "retained_tokens": 512,
+          "per_doc_kl": [
+            0.0
+          ]
+        },
+        "sealkv_k2v2": {
+          "status": "missing:not-selected"
+        },
+        "sealkv_k4v2": {
+          "status": "missing:not-selected"
+        },
+        "sealkv_k4v4": {
+          "status": "ok",
+          "kl_mean": 0.00038403464714065194,
+          "kl_lo": 0.00038403464714065194,
+          "kl_hi": 0.00038403464714065194,
+          "kl_median": 0.00038403464714065194,
+          "dce_mean": -0.0009413560619577765,
+          "dce_lo": -0.0009413560619577765,
+          "dce_hi": -0.0009413560619577765,
+          "keyrec_mean": null,
+          "bytes_per_head_token": 141.0,
+          "bits_per_value": 4.40625,
+          "compression_ratio": 3.631205673758865,
+          "eff_bytes_per_token": 419.25,
+          "retained_tokens": 384,
+          "sink_window": [
+            128,
+            256
+          ],
+          "per_doc_kl": [
+            0.00038403464714065194
+          ],
+          "per_doc_dce": [
+            -0.0009413560619577765
+          ]
+        },
+        "manifold_2b2b": {
+          "status": "ok",
+          "kl_mean": 0.014778065495193005,
+          "kl_lo": 0.014778065495193005,
+          "kl_hi": 0.014778065495193005,
+          "kl_median": 0.014778065495193005,
+          "dce_mean": 0.01824650913476944,
+          "dce_lo": 0.01824650913476944,
+          "dce_hi": 0.01824650913476944,
+          "keyrec_mean": null,
+          "bytes_per_head_token": 76.0,
+          "bits_per_value": 2.375,
+          "compression_ratio": 6.7368421052631575,
+          "eff_bytes_per_token": 133.90625,
+          "retained_tokens": 68,
+          "sink_window": [
+            4,
+            64
+          ],
+          "per_doc_kl": [
+            0.014778065495193005
+          ],
+          "per_doc_dce": [
+            0.01824650913476944
+          ]
+        },
+        "manifold_4b2b": {
+          "status": "ok",
+          "kl_mean": 0.005939874332398176,
+          "kl_lo": 0.005939874332398176,
+          "kl_hi": 0.005939874332398176,
+          "kl_median": 0.005939874332398176,
+          "dce_mean": 0.017100408673286438,
+          "dce_lo": 0.017100408673286438,
+          "dce_hi": 0.017100408673286438,
+          "keyrec_mean": null,
+          "bytes_per_head_token": 108.0,
+          "bits_per_value": 3.375,
+          "compression_ratio": 4.7407407407407405,
+          "eff_bytes_per_token": 161.65625,
+          "retained_tokens": 68,
+          "sink_window": [
+            4,
+            64
+          ],
+          "per_doc_kl": [
+            0.005939874332398176
+          ],
+          "per_doc_dce": [
+            0.017100408673286438
+          ]
+        },
+        "manifold_4b4b": {
+          "status": "ok",
+          "kl_mean": 0.0012875557877123356,
+          "kl_lo": 0.0012875557877123356,
+          "kl_hi": 0.0012875557877123356,
+          "kl_median": 0.0012875557877123356,
+          "dce_mean": 0.004964309744536877,
+          "dce_lo": 0.004964309744536877,
+          "dce_hi": 0.004964309744536877,
+          "keyrec_mean": null,
+          "bytes_per_head_token": 140.0,
+          "bits_per_value": 4.375,
+          "compression_ratio": 3.657142857142857,
+          "eff_bytes_per_token": 189.40625,
+          "retained_tokens": 68,
+          "sink_window": [
+            4,
+            64
+          ],
+          "per_doc_kl": [
+            0.0012875557877123356
+          ],
+          "per_doc_dce": [
+            0.004964309744536877
+          ]
+        }
+      }
+    },
+    "per_doc": {},
+    "paired": {
+      "matched": {
+        "manifold_4b4b_minus_sealkv_k4v4": {
+          "n": 1,
+          "mean_diff": -0.0003005131147801876,
+          "wins_mkv": 1,
+          "wins_sealkv": 0,
+          "ci95": [
+            -0.0003005131147801876,
+            -0.0003005131147801876
+          ]
+        }
+      },
+      "native": {
+        "manifold_4b4b_minus_sealkv_k4v4": {
+          "n": 1,
+          "mean_diff": 0.0009035211405716836,
+          "wins_mkv": 0,
+          "wins_sealkv": 1,
+          "ci95": [
+            0.0009035211405716836,
+            0.0009035211405716836
+          ]
+        }
+      }
+    },
+    "encoder_parity": [
+      {
+        "bits": 4,
+        "role": "k",
+        "rows": 8,
+        "bit_identical": true
+      },
+      {
+        "bits": 4,
+        "role": "v",
+        "rows": 8,
+        "bit_identical": true
+      }
+    ]
+  }
+}
