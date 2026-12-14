@@ -18,11 +18,16 @@ import torch
 import torch.nn.functional as F
 
 ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "vllm_pr"))
 sys.path.insert(0, str(ROOT / "scripts"))
+sys.path.insert(0, str(ROOT))
 
 import mkv_core as mkv
-from manifold_kv.layout import (
+
+# This harness reproduces the committed v1 artifacts (BLK=256, LAG=128, FP8 scales),
+# so it runs on the frozen v1 layout kept in scripts/mkv_layout_v1.py.  The shipped
+# codec is v2 (sub-block B=64, FP16 DC mean, sign-bit gate) and lives in
+# manifold_kv/layout.py + manifold_kv/codec.py — bench_v2_* cover that one.
+from mkv_layout_v1 import (
     BLK,
     F8,
     ManifoldKVConfig,
@@ -36,7 +41,15 @@ from manifold_kv.layout import (
     subblock_offsets,
     unpack_codes,
 )
-from manifold_kv.kernels import HAVE_TRITON, triton_unpack_2bit, triton_unpack_5bit
+
+try:  # v1 Triton unpack helpers (FP8-scale signature); optional, GPU-only
+    from manifold_kv.kernels import HAVE_TRITON, triton_unpack_2bit, triton_unpack_5bit
+except ImportError:  # pragma: no cover - the v2 kernels do not carry the v1 API
+    HAVE_TRITON = False
+    triton_unpack_2bit = None
+    triton_unpack_5bit = None
+
+HAS_V1_TRITON_UNPACK = triton_unpack_2bit is not None and triton_unpack_5bit is not None
 
 
 def get_device():
@@ -55,8 +68,8 @@ def sync(dev):
 
 
 def test_triton_parity(dev):
-    if not (dev.type == "cuda" and HAVE_TRITON):
-        return {"skipped": f"device={dev.type}, HAVE_TRITON={HAVE_TRITON}"}
+    if not (dev.type == "cuda" and HAS_V1_TRITON_UNPACK):
+        return {"skipped": f"device={dev.type}, HAVE_TRITON={HAVE_TRITON}, v1_unpack={HAS_V1_TRITON_UNPACK}"}
     res = {}
     torch.manual_seed(0)
     for D in (128, 256, 512):
@@ -155,7 +168,7 @@ def bench_gqa_model(name, L_glob, Hq, Hkv, D, qk_norm, rotary_dim, dev):
         sync(dev)
         t0 = time.perf_counter()
         for _ in range(30):
-            if dev.type == "cuda" and HAVE_TRITON:
+            if dev.type == "cuda" and HAS_V1_TRITON_UNPACK:
                 if bits == 2:
                     _ = triton_unpack_2bit(kc_raw, kmu, ksc, cb)
                 else:
