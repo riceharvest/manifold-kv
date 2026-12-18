@@ -1,0 +1,6 @@
+TensorFold kv_manifold.cuh sm_89 benchmark (n_rows=262144, D=256):
+2b       | pay= 64B | enc=1.1108ms | dec_fp8=0.3386ms (247.7 GB/s) | rel_mse=0.131861 (SQNR=8.80 dB)
+s4d_2b   | pay= 64B | enc=1.1312ms | dec_fp8=0.3746ms (224.0 GB/s) | rel_mse=0.112437 (SQNR=9.49 dB)
+3b       | pay= 96B | enc=1.1204ms | dec_fp8=0.3761ms (245.3 GB/s) | rel_mse=0.035247 (SQNR=14.53 dB)
+4b       | pay=128B | enc=1.1561ms | dec_fp8=0.4132ms (243.6 GB/s) | rel_mse=0.009414 (SQNR=20.26 dB)
+5b       | pay=160B | enc=1.2531ms | dec_fp8=0.4490ms (242.9 GB/s) | rel_mse=0.002459 (SQNR=26.09 dB)

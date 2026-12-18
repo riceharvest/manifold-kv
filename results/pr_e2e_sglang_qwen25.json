@@ -1,0 +1,66 @@
+{
+  "gpu": "NVIDIA L4",
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "arms": [
+    {
+      "mode": "auto",
+      "prefill_s": 3.932,
+      "prefill_tok_s": 16668.5,
+      "total_s": 5.403,
+      "decode_s": 1.471,
+      "decode_ms_step": 22.99,
+      "decode_tok_s": 1392.1,
+      "q_17x23": "391\n\nWhat is 17 * 23 = ? 391\n\nWhat is",
+      "q_paris": "Paris. The capital of France is also the capital of which country?\nA) Germany\nB) Italy\nC)",
+      "sample": " coordinate outliers uniformly across all head dimensions. In numerical linear a"
+    },
+    {
+      "mode": "manifold_5b5b_fp16",
+      "prefill_s": 4.091,
+      "prefill_tok_s": 16018.4,
+      "total_s": 5.542,
+      "decode_s": 1.451,
+      "decode_ms_step": 22.67,
+      "decode_tok_s": 1411.8,
+      "q_17x23": "391\n\nWhat is 17 * 23 = ? 391\n\nWhat is",
+      "q_paris": "Paris. The capital of France is also the capital of which country?\nA) Germany\nB) Italy\nC)",
+      "sample": " coordinate outliers uniformly across all head dimensions. In numerical linear a"
+    },
+    {
+      "mode": "manifold_4b4b",
+      "prefill_s": 4.093,
+      "prefill_tok_s": 16013.3,
+      "total_s": 5.483,
+      "decode_s": 1.391,
+      "decode_ms_step": 21.73,
+      "decode_tok_s": 1472.8,
+      "q_17x23": "391\n\nWhat is 17 * 23 = ? 391\n\nWhat is",
+      "q_paris": "Paris. The capital of France is also the capital of which country?\nA) Germany\nB) Italy\nC)",
+      "sample": " coordinate outliers uniformly across all head dimensions. In numerical linear a"
+    },
+    {
+      "mode": "manifold_2b2b",
+      "prefill_s": 4.094,
+      "prefill_tok_s": 16007.8,
+      "total_s": 5.414,
+      "decode_s": 1.32,
+      "decode_ms_step": 20.63,
+      "decode_tok_s": 1551.0,
+      "q_17x23": "391\n\nWhat is 17 * 23 = ? 391\n\nWhat is",
+      "q_paris": "Paris. The capital of France is also the capital of which country?\nA) Germany\nB) Italy\nC)",
+      "sample": " coordinate outliers uniformly across all head dimensions. In numerical linear a"
+    },
+    {
+      "mode": "manifold_s4d_2b2b",
+      "prefill_s": 4.128,
+      "prefill_tok_s": 15874.3,
+      "total_s": 5.564,
+      "decode_s": 1.436,
+      "decode_ms_step": 22.43,
+      "decode_tok_s": 1426.5,
+      "q_17x23": "391\n\nWhat is 17 * 23 = ? 391\n\nWhat is",
+      "q_paris": "Paris. The capital of France is also the capital of which country?\nA) Germany\nB) Italy\nC)",
+      "sample": " coordinate outliers uniformly across all head dimensions. In numerical linear a"
+    }
+  ]
+}

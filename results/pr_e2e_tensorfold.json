@@ -1,0 +1,36 @@
+{
+  "gpu": "NVIDIA L4 (sm_89)",
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "decode_bench": {
+    "WarpLutFp8<2>": {
+      "ms": 0.0391,
+      "eff_bw_gbs": 234.7
+    },
+    "WarpLutS4dFp8 (S4D-2b)": {
+      "ms": 0.0441,
+      "eff_bw_gbs": 208.0
+    },
+    "WarpLutFp8<4>": {
+      "ms": 0.0482,
+      "eff_bw_gbs": 364.3
+    }
+  },
+  "e2e": {
+    "4b": {
+      "kl": 0.009618,
+      "top1_pct": 100.0,
+      "text": "To increase throughput in a large language model (LLM) serving system, using a 2-bit key-value (KV) cache significantly reduces memory bandwidth requirements compared to traditional 8-bit or even"
+    },
+    "2b": {
+      "kl": 0.129223,
+      "top1_pct": 56.25,
+      "text": "To increase throughput in a large-scale language model like GPT-4, using 2-bit quantization for key-value (KV) caches can significantly enhance performance by reducing the amount of data that needs"
+    },
+    "s4d_2b": {
+      "kl": 0.074757,
+      "top1_pct": 75.0,
+      "text": "The use of a 2-bit key-value (KV) cache in modern language model serving systems significantly improves throughput by reducing the amount of data that needs to be processed per step during autoregressive decoding"
+    }
+  },
+  "bf16_text": "To increase throughput in a modern language model serving system with large-scale autoregressive decoding, using a 2-bit key-value (KV) cache significantly reduces memory bandwidth requirements compared to traditional 8-bit"
+}
