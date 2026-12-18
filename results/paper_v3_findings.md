@@ -207,3 +207,29 @@ Raw Blackwell GPU verification JSON: `results/phase5_engine_prs_blackwell_sm120.
 | **xe-serve** (`SergiioB/xe-serve#99`) | `--kv-quant manifold_s4d2b`, **zero-SLM** 16-lane `intel_sub_group_shuffle` BF16 decoders (`1 GRF/lane` for `2b`, `2 GRFs/lane` for `s4d2b` via exact bit-shift sign-OR), 16-lane `sub_group_broadcast` O(1) encoder across all 8 kernels | **Intel Xe2 `ocloc` (`bmg_g21` & `bmg_g31`):** **`43/43` (256-GRF) + `37/43` (128-GRF) kernels compiled with `0` spills**; bit-exact `256/256` byte parity vs. `manifold-kv` BF16 |
 | **TensorFold** (`ashhart/TensorFold#7178`) | `Format.manifold_s4d_2b`, CUDA warp-register `WarpLutFp8<BITS>` & `WarpLutS4dFp8` (`__shfl_sync` 16-lane LUTs), `s4d_encode4`, `decode_row8_s4d_fp8_unscaled`, `pack_scale_with_gate` | **Zig 0.17.0 (`4/4` tests) + `nvcc 12.8` (`sm_89`/`sm_90`/`sm_120`):** **`0` stack/spill bytes**; `WarpLutS4dFp8` uses only **`13/14/18` registers** |
 | **llama.cpp** (`ggml-org/llama.cpp#34119`) | Vectorized `ggml_vec_dot_mkv2_f32` & `ggml_vec_dot_mkv4_f32` across **AVX-512** (`vpermilps`/`vpermps`), **AVX2+FMA** (`vpermilps`/`vpermps`/`vblendvps`), and **ARM64 NEON** (`vqtbl1q_u8`/`vqtbl4q_u8`) — in-register LUTs, zero gathers | **Host x86_64 AVX2+FMA benchmark:** **`10.91×` speedup on `mkv2`** (`1880.7 → 172.4 ns/4096`, diff `6.68e-6`) and **`4.20×` speedup on `mkv4`** (`1868.4 → 445.0 ns/4096`, diff `3.81e-6`); clean compile on AVX2, AVX-512, and scalar |
+
+
+---
+
+### 6C. Live End-to-End PR Verification, Profiling & Optimization Ledger (`sm_89`, Intel Xe2, x86_64 CPU)
+
+Raw JSONs / logs:
+- `results/pr_e2e_vllm_qwen25_opt.json` (`vllm-project/vllm#72859`, commit `17ebccfff8`, `82/82` pytest + 100% bit-exact adversarial subblock checks)
+- `results/pr_e2e_sglang_qwen25.json` (`sgl-project/sglang#56384`, commit `f5c5b67`, `5/5` pytest + full prefill & decode CUDA graphs)
+- `results/pr_e2e_tensorfold_allbits_sm89.txt` & `results/pr_e2e_tensorfold.json` (`ashhart/TensorFold#7178`, commit `d157dc684`)
+
+#### Live `Qwen/Qwen2.5-1.5B-Instruct` (`B=32, L=2048, +64`, Layer-0 `bias=+316`, Prefix/Radix Cache OFF, NVIDIA L4 `sm_89`)
+
+| `kv_cache_dtype` | vLLM KV Pool | vLLM Prefill | vLLM Decode (`32×64`) | vLLM vs BF16 | SGLang KV Pool | SGLang Prefill | SGLang Decode (`32×64`) | SGLang vs FlashInfer |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `auto` (BF16) | `561K` (`1.00×`) | `4.279 s` | `24.24 ms/st` (`1,320 t/s`) | `1.00×` | `539K` (`1.00×`) | `3.932 s` | `22.99 ms/st` (`1,392 t/s`) | `1.00×` |
+| **`manifold_5b5b_fp16`** | **`1.70M` (`3.02×`)** | `4.633 s` | **`23.66 ms/st` (`1,352 t/s`)** | **`+2.4%`** | **`1.59M` (`2.95×`)** | `4.091 s` | **`22.67 ms/st` (`1,412 t/s`)** | **`+1.4%`** |
+| **`manifold_4b4b`** | **`2.08M` (`3.71×`)** | `4.653 s` | **`20.51 ms/st` (`1,560 t/s`)** | **`+18.2%`** | **`1.95M` (`3.62×`)** | `4.093 s` | **`21.73 ms/st` (`1,473 t/s`)** | **`+5.8%`** |
+| **`manifold_2b2b`** | **`3.84M` (`6.84×`)** | `4.633 s` | **`22.79 ms/st` (`1,404 t/s`)** | **`+6.4%`** | **`3.60M` (`6.67×`)** | `4.094 s` | **`20.63 ms/st` (`1,551 t/s`)** | **`+11.4%`** |
+| **`manifold_s4d_2b2b`** | **`3.84M` (`6.84×`)** | `4.600 s` | **`23.77 ms/st` (`1,346 t/s`)** | **`+2.0%`** | **`3.60M` (`6.67×`)** | `4.128 s` | **`22.43 ms/st` (`1,426 t/s`)** | **`+2.4%`** |
+
+- **vLLM profiling wins (`17ebccfff8`):** Fixed `s4d_2b2b` `PACK2: tl.constexpr` Triton compilation crashes in `_quant_pack_1d` and `_unpack_side_to_bf16`; replaced all-or-nothing `contig_hint` with $O(N)$ prefix-sum `find_contiguous_full_subblocks` + `tok_starts_ptr` eliminating `224 → 0` `_compute_full_subblock_dc` fallbacks (`~2.95 s` saved per `32×2048` batch); added weakref-cached `_cast_r_t`. Isolated CUDA-graphed `tail + decode`: `0.0875–0.1157 ms/layer` (`2.34×–3.10×` faster than BF16 SDPA `0.271 ms/layer`; `4b4b` `270 GB/s`, `5b5b` `255 GB/s` on L4).
+- **SGLang fixes (`f5c5b67`):** Implemented `init_cuda_graph_state`, `get_cuda_graph_seq_len_fill_value`, `on_after_cuda_graph_warmup`, eager `_ensure_sink_map` (fixing `HAS_EXACT_SINKS=False` in startup-captured graphs), capture-sized tail slab pre-allocation, and cached `_cast_r_t`.
+- **TensorFold `sm_89` HBM-scale (`262,144 × 256D`, `d157dc684`, `0` spills across all 15 kernels):** `2b` `0.3386 ms` (`247.7 GB/s`, `18 regs`), `s4d_2b` `0.3746 ms` (`224.0 GB/s`, `16 regs`, `1.96×` faster via prepacked `kS4dShapes16Fp8` + 2-op SWAR sign spread, `-14.7%` Gaussian MSE / `-42.1%` live `Qwen2.5` KL vs `2b`), `3b` `0.3761 ms` (`245.3 GB/s`, `24 regs`), `4b` `0.4132 ms` (`243.6 GB/s`, `24 regs`), **`5b` `0.4490 ms` (`242.9 GB/s` — 98% of `2b` HBM bandwidth, `24 regs`, `26.09 dB` SQNR)**.
+- **xe-serve (`a5085e6`):** Clean C++ Release build + `build_all.sh` hard 0-spill CI gate passing **`48/48` (256-GRF)** and **`40/48` (128-GRF)** kernels on both `bmg_g21` and `bmg_g31` + SPIR-V (incl. `k8v4` asymmetric sync and $G$-safe LUT fill).
+- **llama.cpp (`adc0879`):** `test-quantize-fns` pass on `mkv2`/`mkv4`; live CPU `LFM3-1.7B-Q8_0.gguf` (`-fa on`): `mkv4` **`12.40 tok/s`** beats `q8_0` (`12.11 tok/s`) with exact token-for-token `f16` (`12.55 tok/s`) parity; live `Qwen3-4B` `mkv4` matches `f16` token-for-token.
