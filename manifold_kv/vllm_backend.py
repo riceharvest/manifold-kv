@@ -64,8 +64,91 @@ SUB_BLOCKS_PER_PAGE = 4
 #: Exact BF16 tokens at the head of every sequence (positions 0..3).
 DEFAULT_NUM_EXACT_SINKS = 4
 
-#: Tokens at the tail of a sequence that stay exact BF16 rather than packed.
+#: Tokens at the tail of a sequence that stay exact BF16 (or FP8) rather than packed.
 DEFAULT_EXACT_TAIL = 64
+
+#: Supported uncompressed recent-tail dtypes for unified BlockPool tail slots.
+#: `"bf16"` is bit-exact default; `"fp8"` halves `k_tail` on 70B+ at B >= 512 (Theorem 9a).
+SUPPORTED_TAIL_DTYPES: Tuple[str, ...] = ("bf16", "fp8")
+
+#: Environment variable selecting the recent-tail dtype when not passed explicitly.
+TAIL_DTYPE_ENV_VAR = "VLLM_MANIFOLD_TAIL_DTYPE"
+
+
+def resolve_tail_dtype(tail_dtype: Optional[str] = None) -> str:
+    """Resolve recent-tail storage dtype (`"bf16"` default or `"fp8"` for high-batch 70B+)."""
+    import os
+
+    raw = (tail_dtype if tail_dtype is not None else os.environ.get(TAIL_DTYPE_ENV_VAR, "bf16"))
+    norm = raw.strip().lower()
+    if norm not in SUPPORTED_TAIL_DTYPES:
+        raise ValueError(
+            f"unsupported tail_dtype {raw!r}; expected one of {', '.join(SUPPORTED_TAIL_DTYPES)}"
+        )
+    return norm
+
+
+def tail_torch_dtype(tail_dtype: Optional[str] = None) -> torch.dtype:
+    """Map resolved `tail_dtype` (`"bf16"` / `"fp8"`) to its torch dtype."""
+    norm = resolve_tail_dtype(tail_dtype)
+    if norm == "fp8":
+        return getattr(torch, "float8_e4m3fn", torch.uint8)
+    return torch.bfloat16
+
+
+def tail_blocks_per_seq(
+    dtype: str,
+    tail_dtype: Optional[str] = None,
+    head_dim: Optional[int] = None,
+) -> int:
+    """Exact minimum unified-BlockPool blocks (`k_tail`) checked out per active sequence.
+
+    Matches Theorem 9a: each quantized sub-block of `B=64` tokens occupies
+    `B * bytes_per_head_per_token` bytes per head. Storing unsplit recent-tail tokens
+    (`4 * D` B/tok in BF16 vs `2 * D` B/tok in FP8) inside checked-out blocks requires
+    `ceil(exact_tail / floor(block_bytes / tail_tok_bytes))` blocks.
+    """
+    h = handler_for(dtype)
+    cfg = h.cfg
+    D = int(cfg.head_dim) if head_dim is None else int(head_dim)
+    B = _cfg_sub_block(cfg)
+    tail_tokens = _cfg_exact_tail(cfg)
+    norm_tail = resolve_tail_dtype(tail_dtype)
+
+    if D == int(cfg.head_dim):
+        block_bytes_per_head = int(round(h.bytes_per_head_per_token() * B))
+    else:
+        from dataclasses import replace as _replace
+
+        cfg_d = _replace(cfg, head_dim=D)
+        block_bytes_per_head = int(round(cfg_d.bytes_per_head_per_token * B))
+
+    tail_bytes_per_tok = (2 * D) if norm_tail == "fp8" else (4 * D)
+    toks_per_block = block_bytes_per_head // tail_bytes_per_tok
+    if toks_per_block < 1:
+        raise ValueError(
+            f"quantized block ({block_bytes_per_head} B/head) smaller than 1 {norm_tail} token ({tail_bytes_per_tok} B)"
+        )
+    return math.ceil(tail_tokens / toks_per_block)
+
+
+def net_active_tokens(
+    total_blocks: int,
+    active_seqs: int,
+    dtype: str,
+    tail_dtype: Optional[str] = None,
+    head_dim: Optional[int] = None,
+) -> int:
+    """Exact net active KV tokens under unified BlockPool admission (Theorem 9a)."""
+    h = handler_for(dtype)
+    B = _cfg_sub_block(h.cfg)
+    k_tail = tail_blocks_per_seq(dtype, tail_dtype=tail_dtype, head_dim=head_dim)
+    reserved = active_seqs * k_tail
+    if reserved > total_blocks:
+        raise ValueError(
+            f"active_seqs={active_seqs} * k_tail={k_tail} ({reserved}) exceeds total_blocks={total_blocks}"
+        )
+    return (total_blocks - active_seqs * (k_tail - 1)) * B
 
 
 def _cfg_sub_block(cfg: ManifoldKVConfig) -> int:
@@ -191,7 +274,8 @@ def page_geometry(
     dtype: str,
     sub_blocks_per_page: int = SUB_BLOCKS_PER_PAGE,
     num_sinks: Optional[int] = None,
-) -> Dict[str, float]:
+    tail_dtype: Optional[str] = None,
+) -> Dict[str, Any]:
     """Exact page geometry for one ManifoldKV page, in bytes.
 
     One page holds `sub_blocks_per_page` v2 sub-blocks of `cfg.sub_block_size`
@@ -202,6 +286,8 @@ def page_geometry(
     cfg = h.cfg
     sub_block = _cfg_sub_block(cfg)
     sinks = _cfg_exact_sinks(cfg) if num_sinks is None else int(num_sinks)
+    resolved_tail = resolve_tail_dtype(tail_dtype)
+    k_tail = tail_blocks_per_seq(dtype, tail_dtype=resolved_tail)
     tokens_per_page = sub_block * sub_blocks_per_page
     packed_bytes = h.bytes_per_token(num_kv_heads) * tokens_per_page
     sink_bytes = sinks * 2 * num_kv_heads * int(cfg.head_dim) * 2  # K+V in BF16
@@ -214,6 +300,8 @@ def page_geometry(
         "sub_blocks_per_page": int(sub_blocks_per_page),
         "block_size": tokens_per_page,
         "num_exact_sinks": sinks,
+        "tail_dtype": resolved_tail,
+        "tail_blocks_per_seq": k_tail,
         "packed_bytes": packed_bytes,
         "sink_bytes": float(sink_bytes),
         "page_bytes": total,
@@ -228,16 +316,20 @@ if HAVE_VLLM:  # pragma: no cover - requires a vLLM install
         num_kv_heads: int,
         dtype: str,
         exact_block_size: int = 16,
-        exact_dtype: torch.dtype = torch.bfloat16,
+        exact_dtype: Optional[torch.dtype] = None,
+        tail_dtype: Optional[str] = None,
     ) -> Tuple[Any, Any]:
-        """(packed full-attention spec, exact BF16 recent-tail spec) for the V1 cache manager.
+        """(packed full-attention spec, recent-tail spec) for the V1 cache manager.
 
-        The recent 64-token tail and the 4 sinks stay in BF16 so they stay
-        bit-exact; only sub-blocks that are already `>= LAG` tokens old go through
-        the codec.
+        The recent 64-token tail defaults to exact BF16, or FP8 (`tail_dtype="fp8"`)
+        for high-concurrency 70B+ serving (`k_tail` halved, Theorem 9a).
         """
         h = handler_for(dtype)
-        geom = page_geometry(num_kv_heads, dtype)
+        resolved_tail = resolve_tail_dtype(tail_dtype)
+        geom = page_geometry(num_kv_heads, dtype, tail_dtype=resolved_tail)
+        resolved_torch_tail = (
+            tail_torch_dtype(resolved_tail) if exact_dtype is None else exact_dtype
+        )
         packed_spec = FullAttentionSpec(
             block_size=geom["block_size"],
             num_kv_heads=num_kv_heads,
@@ -251,7 +343,7 @@ if HAVE_VLLM:  # pragma: no cover - requires a vLLM install
             num_kv_heads=num_kv_heads,
             head_size=int(h.cfg.head_dim),
             head_size_v=int(h.cfg.head_dim),
-            dtype=exact_dtype,
+            dtype=resolved_torch_tail,
             sliding_window=int(geom["sub_block_size"]) + _cfg_exact_tail(h.cfg) + 256,
         )
         return packed_spec, tail_spec
@@ -269,7 +361,7 @@ if HAVE_VLLM:  # pragma: no cover - requires a vLLM install
 
         @classmethod
         def get_supported_head_sizes(cls) -> List[int]:
-            return [128, 256]
+            return [128, 256, 512]
 
         @staticmethod
         def get_builder_cls() -> Any:
@@ -298,6 +390,12 @@ __all__ = [
     "SUB_BLOCKS_PER_PAGE",
     "DEFAULT_NUM_EXACT_SINKS",
     "DEFAULT_EXACT_TAIL",
+    "SUPPORTED_TAIL_DTYPES",
+    "TAIL_DTYPE_ENV_VAR",
+    "resolve_tail_dtype",
+    "tail_torch_dtype",
+    "tail_blocks_per_seq",
+    "net_active_tokens",
     "ManifoldKVDTypeHandler",
     "handler_for",
     "page_geometry",

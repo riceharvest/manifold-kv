@@ -1,0 +1,242 @@
+{
+  "model": "Qwen/Qwen3-8B",
+  "seq_len": 2048,
+  "score_len": 512,
+  "num_docs": 4,
+  "sub_block": 64,
+  "lag": 64,
+  "nsink": 4,
+  "ref_ce": 2.3143255710601807,
+  "results": [
+    {
+      "arm": "bf16",
+      "family": "ref",
+      "bytes_per_head_per_token": 512.0,
+      "compression_vs_bf16": 1.0,
+      "mean_kl": 0.0,
+      "mean_dce": 0.0,
+      "top1_pct": 100.0,
+      "elapsed_s": 2.94
+    },
+    {
+      "arm": "int8",
+      "family": "hw",
+      "bytes_per_head_per_token": 260.0,
+      "compression_vs_bf16": 1.969,
+      "mean_kl": 0.0009951706015272066,
+      "mean_dce": 0.00313490629196167,
+      "top1_pct": 98.974609375,
+      "elapsed_s": 3.97
+    },
+    {
+      "arm": "fp8",
+      "family": "hw",
+      "bytes_per_head_per_token": 256.0,
+      "compression_vs_bf16": 2.0,
+      "mean_kl": 0.0012642668734770268,
+      "mean_dce": 0.0017653107643127441,
+      "top1_pct": 98.33984375,
+      "elapsed_s": 3.89
+    },
+    {
+      "arm": "tq_k8v4",
+      "family": "tq",
+      "bytes_per_head_per_token": 196.0,
+      "compression_vs_bf16": 2.612,
+      "mean_kl": 0.0011965387384407222,
+      "mean_dce": 0.0003108382225036621,
+      "top1_pct": 98.6328125,
+      "elapsed_s": 4.07
+    },
+    {
+      "arm": "tq_4bit_nc",
+      "family": "tq",
+      "bytes_per_head_per_token": 132.0,
+      "compression_vs_bf16": 3.879,
+      "mean_kl": 0.00346800172701478,
+      "mean_dce": -0.0023494958877563477,
+      "top1_pct": 97.94921875,
+      "elapsed_s": 4.04
+    },
+    {
+      "arm": "tq_k3v4_nc",
+      "family": "tq",
+      "bytes_per_head_per_token": 116.0,
+      "compression_vs_bf16": 4.414,
+      "mean_kl": 0.012246991274878383,
+      "mean_dce": -0.007387042045593262,
+      "top1_pct": 95.3125,
+      "elapsed_s": 4.04
+    },
+    {
+      "arm": "tq_3bit_nc",
+      "family": "tq",
+      "bytes_per_head_per_token": 100.0,
+      "compression_vs_bf16": 5.12,
+      "mean_kl": 0.012312192469835281,
+      "mean_dce": -0.009070038795471191,
+      "top1_pct": 95.556640625,
+      "elapsed_s": 4.04
+    },
+    {
+      "arm": "tq_2bit_nc",
+      "family": "tq",
+      "bytes_per_head_per_token": 68.0,
+      "compression_vs_bf16": 7.529,
+      "mean_kl": 0.15044459886848927,
+      "mean_dce": 0.06964439153671265,
+      "top1_pct": 85.107421875,
+      "elapsed_s": 4.06
+    },
+    {
+      "arm": "manifold_5b5b_fp16",
+      "family": "mkv_v2",
+      "bytes_per_head_per_token": 172.0,
+      "compression_vs_bf16": 2.977,
+      "mean_kl": 0.0011741163616534323,
+      "mean_dce": 0.0018579959869384766,
+      "top1_pct": 98.73046875,
+      "elapsed_s": 4.16
+    },
+    {
+      "arm": "manifold_5b4b_fp16",
+      "family": "mkv_v2",
+      "bytes_per_head_per_token": 156.0,
+      "compression_vs_bf16": 3.282,
+      "mean_kl": 0.001396784296957776,
+      "mean_dce": -0.00025457143783569336,
+      "top1_pct": 98.681640625,
+      "elapsed_s": 4.16
+    },
+    {
+      "arm": "manifold_4b4b",
+      "family": "mkv_v2",
+      "bytes_per_head_per_token": 140.0,
+      "compression_vs_bf16": 3.657,
+      "mean_kl": 0.001934073370648548,
+      "mean_dce": 0.0009875893592834473,
+      "top1_pct": 97.998046875,
+      "elapsed_s": 4.16
+    },
+    {
+      "arm": "manifold_4b3b",
+      "family": "mkv_v2",
+      "bytes_per_head_per_token": 124.0,
+      "compression_vs_bf16": 4.129,
+      "mean_kl": 0.0029166997410357,
+      "mean_dce": 0.0034389495849609375,
+      "top1_pct": 97.55859375,
+      "elapsed_s": 4.17
+    },
+    {
+      "arm": "manifold_4b2b",
+      "family": "mkv_v2",
+      "bytes_per_head_per_token": 108.0,
+      "compression_vs_bf16": 4.741,
+      "mean_kl": 0.010236046044155955,
+      "mean_dce": 0.013500094413757324,
+      "top1_pct": 95.947265625,
+      "elapsed_s": 4.17
+    },
+    {
+      "arm": "manifold_3b3b",
+      "family": "mkv_v2",
+      "bytes_per_head_per_token": 108.0,
+      "compression_vs_bf16": 4.741,
+      "mean_kl": 0.006735106580890715,
+      "mean_dce": -0.0010321736335754395,
+      "top1_pct": 95.849609375,
+      "elapsed_s": 4.18
+    },
+    {
+      "arm": "manifold_3b2b",
+      "family": "mkv_v2",
+      "bytes_per_head_per_token": 92.0,
+      "compression_vs_bf16": 5.565,
+      "mean_kl": 0.014293181709945202,
+      "mean_dce": 0.006415009498596191,
+      "top1_pct": 95.458984375,
+      "elapsed_s": 4.18
+    },
+    {
+      "arm": "manifold_2b2b",
+      "family": "mkv_v2",
+      "bytes_per_head_per_token": 76.0,
+      "compression_vs_bf16": 6.737,
+      "mean_kl": 0.028737892862409353,
+      "mean_dce": 0.03286856412887573,
+      "top1_pct": 92.822265625,
+      "elapsed_s": 4.19
+    },
+    {
+      "arm": "manifold_2b2b_vproj",
+      "family": "mkv_v2",
+      "bytes_per_head_per_token": 76.0,
+      "compression_vs_bf16": 6.737,
+      "mean_kl": 0.027251964434981346,
+      "mean_dce": 0.022303521633148193,
+      "top1_pct": 93.212890625,
+      "elapsed_s": 4.2
+    },
+    {
+      "arm": "manifold_e8_4b4b",
+      "family": "mkv_v3_e8",
+      "bytes_per_head_per_token": 140.0,
+      "compression_vs_bf16": 3.657,
+      "mean_kl": 0.0017728056409396231,
+      "mean_dce": 0.004668891429901123,
+      "top1_pct": 97.998046875,
+      "elapsed_s": 10.97
+    },
+    {
+      "arm": "manifold_e8_4b2b",
+      "family": "mkv_v3_e8",
+      "bytes_per_head_per_token": 108.0,
+      "compression_vs_bf16": 4.741,
+      "mean_kl": 0.0072352379793301225,
+      "mean_dce": 0.010193824768066406,
+      "top1_pct": 96.337890625,
+      "elapsed_s": 10.68
+    },
+    {
+      "arm": "manifold_e8_3b3b",
+      "family": "mkv_v3_e8",
+      "bytes_per_head_per_token": 108.0,
+      "compression_vs_bf16": 4.741,
+      "mean_kl": 0.005828325753100216,
+      "mean_dce": 0.005070328712463379,
+      "top1_pct": 96.875,
+      "elapsed_s": 10.96
+    },
+    {
+      "arm": "manifold_e8_3b2b",
+      "family": "mkv_v3_e8",
+      "bytes_per_head_per_token": 92.0,
+      "compression_vs_bf16": 5.565,
+      "mean_kl": 0.014589437050744891,
+      "mean_dce": 0.017223238945007324,
+      "top1_pct": 95.556640625,
+      "elapsed_s": 10.74
+    },
+    {
+      "arm": "manifold_e8_2b2b",
+      "family": "mkv_v3_e8",
+      "bytes_per_head_per_token": 76.0,
+      "compression_vs_bf16": 6.737,
+      "mean_kl": 0.024051091633737087,
+      "mean_dce": 0.012698888778686523,
+      "top1_pct": 93.408203125,
+      "elapsed_s": 10.52
+    },
+    {
+      "arm": "manifold_e8_2b2b_vproj",
+      "family": "mkv_v3_e8",
+      "bytes_per_head_per_token": 76.0,
+      "compression_vs_bf16": 6.737,
+      "mean_kl": 0.022135131992399693,
+      "mean_dce": 0.007380068302154541,
+      "top1_pct": 94.43359375,
+      "elapsed_s": 10.57
+    }
+  ]
+}

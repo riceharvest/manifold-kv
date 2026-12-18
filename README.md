@@ -1,25 +1,43 @@
-# ManifoldKV: Training-Free 2–5 Bit KV-Cache Compression via Gated FP16 Block DC Centering and Cauchy–Schwarz Geometry
+# ManifoldKV: Training-Free 2–5 Bit KV-Cache Compression via Gated FP16 Block DC, Algebraic $E_8$ / `S4D-2b` Lattices, and Native FP8-MMA Decode
 
 [![Paper PDF](https://img.shields.io/badge/Paper-PDF-b31b1b.svg)](paper/main.pdf)
 [![vLLM PR](https://img.shields.io/badge/vLLM-PR%20%2372859-0072B2.svg)](https://github.com/vllm-project/vllm/pull/72859)
 [![SGLang PR](https://img.shields.io/badge/SGLang-PR%20%2356384-1f77b4.svg)](https://github.com/sgl-project/sglang/pull/56384)
 [![llama.cpp PR](https://img.shields.io/badge/llama.cpp-PR%20%2334119-2ca02c.svg)](https://github.com/ggml-org/llama.cpp/pull/34119)
-[![Lean 4](https://img.shields.io/badge/Lean%204-Formally%20Verified-6f42c1.svg)](lean/ManifoldKV.lean)
+[![xe-serve PR](https://img.shields.io/badge/xe--serve-PR%20%2399-0071c5.svg)](https://github.com/SergiioB/xe-serve/pull/99)
+[![Lean 4](https://img.shields.io/badge/Lean%204-10%20Theorems%20Verified-6f42c1.svg)](lean/ManifoldKV.lean)
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 
-**ManifoldKV** is a training-free, zero-calibration **2–5 bit paged KV-cache compressor** (`6.74×`–`2.98×` compression) that beats OCP `MXFP4` and Blackwell `NVFP4` on 180/180 documents at 4-bit, beats per-token `FP8` on 5/6 models at 5-bit, matches BF16 identically on 13-task `RULER 32K` at 4-bit, and runs **faster than BF16 FlashAttention-2** across all three bit-widths in production vLLM serving (`manifold_2b2b`, `manifold_4b4b`, `manifold_5b5b_fp16`). Offline evaluation and production serving execute the exact same bit-exact post-RoPE wire format (`B=64` sub-blocks, `64`-token exact BF16 recent tail backed directly by vLLM's `BlockPool`, exact BF16 sinks `0–3`).
+**ManifoldKV** is a formally verified (**10 machine-checked Lean 4 theorems**, `1,749` lines, `0 sorry`s), training-free, zero-calibration **2–5 bit paged KV-cache compressor** (`6.74×`–`2.98×` at `D=128`; `7.01×` at `D=512`) that beats OCP `MXFP4` and Blackwell `NVFP4` on 180/180 documents at 4-bit, beats `TurboQuant` (`+CS, _nc`) across **6 modern architectures from 1.7B to 31.3B spanning `D ∈ {128, 256, 512}`** (by up to **`19.7×` KL** on `Qwen3-30B-A3B`), beats official 1024-state Viterbi **`SealKV`** (`Dao-AILab/sealkv-kv-quant-inference`) by **`1.50×–1.61×` KL** at 2 bits (while avoiding SealKV's **`1,237×` MSE collapse** at `μ=+316` and hardcoded `D=128` limit), and runs **faster than native `FP8` KV** (`1.08×–2.22×`) up to **`B=1024`** (`16.8M` active KV tokens on 96 GB Blackwell `sm_120`, where BF16 OOMs) and **faster than BF16 FlashAttention-2** across all bit-widths in production vLLM serving.
 
 ---
 
-## Upstream Inference Engine PRs
+## Upstream Inference Engine PRs (Hyper-Optimized for ManifoldKV v3)
 
-| Engine | PR / Issue | Formats & Scope | Verified Hardware |
+| Engine | PR / Issue | Formats & Hyper-Optimizations | Verified Hardware & Measured Results |
 | :--- | :--- | :--- | :--- |
-| **vLLM** | [vllm-project/vllm#72859](https://github.com/vllm-project/vllm/pull/72859) | In-tree V1 attention backend (`manifold_2b2b`, `manifold_4b4b`, `manifold_5b5b_fp16`), Triton fused scatter/decode, `BlockPool`-backed tails, exact BF16 sinks `0–3` | RTX 3060 (`sm_86`) & Intel Arc Pro B70 XPU (`85/85` tests) |
-| **SGLang** | [sgl-project/sglang#56384](https://github.com/sgl-project/sglang/pull/56384) | RadixAttention backend (`manifold_2b2b`, `manifold_4b4b`, `manifold_5b5b_fp16`), Triton kernels, CUDA-graph capture/replay safe, docs | RTX 3060 (`sm_86`) |
-| **llama.cpp** | [ggml-org/llama.cpp#34119](https://github.com/ggml-org/llama.cpp/pull/34119) | `GGML_TYPE_MKV2` (2.25 bpw) & `GGML_TYPE_MKV4` (4.25 bpw), `-ctk`/`-ctv`, unbiased key compensation (CPU PR; CUDA follow-up on [`feat/manifold-kv-cuda`](https://github.com/riceharvest/llama.cpp/tree/feat/manifold-kv-cuda)) | x86_64 CPU (+ RTX 3060 `sm_86` on CUDA branch) |
+| **vLLM** | [vllm-project/vllm#72859](https://github.com/vllm-project/vllm/pull/72859) | In-tree V1 backend (`manifold_s4d_2b2b`, `2b2b`, `4b4b`, `5b5b_fp16`), `head_size=512`, streaming 4-way planar FP16-LUT + `exp2`, SM-aware split-K + direct `ns=1`, `sm_89+` FP8-MMA (`M≥32`), `BlockPool`-backed tails | **Blackwell `sm_120`:** `D=128/256/512` parity (`≤0.0020`, `μ=316`); `T=16K, B=256`: `2b` `1.65 ms` (`1.67×`/FP8), `S4D` `1.86 ms` (`1.48×`/FP8), `4b` `2.27 ms` (`1.21×`/FP8); + RTX 3060 (`sm_86`) & Arc B70 (`85/85` tests) |
+| **SGLang** | [sgl-project/sglang#56384](https://github.com/sgl-project/sglang/pull/56384) | RadixAttention backend (`manifold_s4d_2b2b`, `2b2b`, `4b4b`, `5b5b_fp16`), `D=512`, streaming 4-way FP16-LUT + `exp2`, SM-aware split-K + direct `ns=1`, `sm_89+` FP8-MMA (`M≥32`), CUDA-graph safe | **Blackwell `sm_120`:** `D=128/256/512` parity (`≤0.0010`, `μ=316`); `T=16K, B=256`: `S4D` `1.84 ms` (`1.49×`/FP8; `1.56 ms` / `1.76×` prefetch), `4b` `2.23 ms` (`1.23×`/FP8) |
+| **xe-serve** | [SergiioB/xe-serve#99](https://github.com/SergiioB/xe-serve/pull/99) | `--kv-quant manifold_s4d2b`, **0-SLM** 16-lane `intel_sub_group_shuffle` BF16 decoders (`1 GRF/lane` 2b, `2 GRFs/lane` S4D-2b), 16-lane O(1) encoder across all 8 kernels | **Intel Xe2 (`bmg_g21` & `bmg_g31`):** `43/43` (256-GRF) + `37/43` (128-GRF) kernels compiled with **`0` spills**; bit-exact `256/256`-byte BF16 parity |
+| **TensorFold** | [ashhart/TensorFold#7178](https://github.com/ashhart/TensorFold/pull/7178) ([RFC #7177](https://github.com/ashhart/TensorFold/issues/7177)) | `Format.manifold_s4d_2b`, CUDA warp-register `WarpLutFp8<BITS>` & `WarpLutS4dFp8` (`__shfl_sync` 16-lane FP8 LUTs), `s4d_encode4`, `pack_scale_with_gate` | **Zig 0.17.0 (`4/4` tests) + `nvcc 12.8` (`sm_89/90/120`):** **`0` spill bytes**; `WarpLutS4dFp8` uses only **`13 / 14 / 18` registers** |
+| **llama.cpp** | [ggml-org/llama.cpp#34119](https://github.com/ggml-org/llama.cpp/pull/34119) | `GGML_TYPE_MKV2`/`MKV4`, vectorized `ggml_vec_dot_mkv{2,4}_f32` for **AVX-512**, **AVX2+FMA**, and **ARM64 NEON** (in-register LUTs, zero gathers) | **x86_64 AVX2+FMA:** **`10.91×` speedup** on `mkv2` (`1881 → 172 ns`), **`4.20×` speedup** on `mkv4` (`1868 → 445 ns`), diff `≤ 6.7e-6` |
 | **Strata** | [Niko1221/Strata#8855](https://github.com/Niko1221/Strata/pull/8855) | `--kv manifold_{2b,3b,4b,5b}` (FWHT-256 + Lloyd-Max) + exact 4-token FP16 sinks across CPU, CUDA, and SYCL | x86_64 CPU, RTX 3060 (`sm_86`), Intel Arc Pro B70 SYCL |
-| **TensorFold** | [ashhart/TensorFold#7178](https://github.com/ashhart/TensorFold/pull/7178) ([RFC #7177](https://github.com/ashhart/TensorFold/issues/7177)) | Draft Layer 1 primitives: Zig core reference/layout (`kv_manifold.zig`) + CUDA header (`kv_manifold.cuh`) for `2b/3b/4b/5b` + 4-token FP16 sinks | Zig 0.17.0 host suite & RTX 3060 (`sm_86`) |
+
+---
+
+## ManifoldKV v3 — Enterprise Proofs, `E8` / `S4D-2b` Lattices (`1.7B–31.3B`), SealKV Head-to-Head & Blackwell `B=1024` Roofline
+
+<p align="center">
+  <img src="paper/figs/fig5_v3_6model_pareto.png" alt="ManifoldKV v3 6-Model Pareto Frontier across 1.7B-31.3B and D=128/256/512" width="100%">
+</p>
+
+<p align="center">
+  <img src="paper/figs/fig6_v3_highbatch_roofline.png" alt="ManifoldKV v3 High-Batch Roofline on L4 and Blackwell sm_120 plus Bias-316 Resilience Audit" width="100%">
+</p>
+
+- **10 Machine-Checked Lean 4 Theorems ([lean/ManifoldKV.lean](lean/ManifoldKV.lean), `1,749` lines, `0 sorry`s):** Formally proves structured-manifold Shannon-lower-bound violation over TurboQuant's $\mathbb{S}^{d-1}$ bound, strict Zador lattice hierarchy $C(E_8) < C(D_4) < C(A_2) < C(\mathbb{Z})$ over 2D `HayateQuant`, forward softmax $\mathrm{KL} \le \frac{3}{4}\mathrm{Var}_p(\epsilon)$, extreme-value long-context retrieval scaling, IEEE-754 FP16 vs. FP8/INT4 DC non-collapse (Theorem 5), native FP8-MMA Key & Value DC-bias immunity, and super-high-batch (`B ≥ 1024`) enterprise serving (`tail_dtype="fp8"`, APC/CP, RDMA PD-disaggregation, MTP rollback, Best-of-$N$ CoW).
+- **Hardware-Fast `S4D-2b` & Algebraic `E8` Voronoi (`1.7B → 31.3B`, `D ∈ {128, 256, 512}`):** At identical `76/148/292 B/head/tok` budgets (`6.74×/6.92×/7.01×`), `S4D-2b` packs 4 signed coordinates per byte with a 1-KB FP8 / 2-KB FP16 L1 LUT (zero Viterbi DP, zero runtime lattice reductions) — beating 8D `E8`, v2 scalar, `TurboQuant-2b` (by **`19.7×` KL** on `Qwen3-30B-A3B`), and official 1024-state Viterbi **`SealKV`** (`Dao-AILab/sealkv-kv-quant-inference`) by **`1.61×` KL** on `Qwen3-8B` (`0.02054` vs. `0.03300`) and **`1.50×` KL** on `Qwen3-30B-A3B` (`0.01869` vs. `0.02802`), while scaling natively to `Qwen3.8-27B` (`D=256`: `0.00712`, `-32.7%` vs. scalar) and `Gemma-4-31B-it` (`D=512`: `0.45601`, `-12.9%` vs. scalar) where SealKV is unsupported (`D=128` hardcoded) and avoiding SealKV's **`1,237×` MSE collapse** (`122.13` vs. `0.0988`) under `Qwen2.5`'s `μ=+316` bias.
+- **Native FP8-MMA & 4-Way Planar Decode Beating Native `FP8` up to `B=1024`:** Verified on NVIDIA L4 (`sm_89`, `0` register spills) and 96 GB Blackwell RTX PRO 6000 (`sm_120`, `0` `compute-sanitizer` errors, `0.056%–0.171%` error at `bias=+316/-190`), beating native `FP8` by **`1.08×–2.22×`** across every HBM-bound batch up to `B=1024, T=16K` (`16.8M` active KV tokens where BF16 OOMs even on 96 GB VRAM), plus **150 SHA-256 golden cross-engine conformance vectors** ([results/conformance_v2/manifest.json](results/conformance_v2/manifest.json)). Full ledger: [results/paper_v3_findings.md](results/paper_v3_findings.md).
 
 ---
 

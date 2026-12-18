@@ -1,0 +1,42 @@
+{
+  "model": "google/gemma-4-31B-it",
+  "seq_len": 2048,
+  "score_len": 512,
+  "num_docs": 3,
+  "sub_block": 64,
+  "lag": 64,
+  "nsink": 4,
+  "ref_ce": 6.3341064453125,
+  "results": [
+    {
+      "arm": "bf16",
+      "family": "ref",
+      "bytes_per_head_per_token": 2048.0,
+      "compression_vs_bf16": 1.0,
+      "mean_kl": 0.0,
+      "mean_dce": 0.0,
+      "top1_pct": 100.0,
+      "elapsed_s": 1.63
+    },
+    {
+      "arm": "manifold_s4d_2b2b",
+      "family": "mkv_v3_s4d",
+      "bytes_per_head_per_token": 292.0,
+      "compression_vs_bf16": 7.014,
+      "mean_kl": 0.5125334312518438,
+      "mean_dce": -0.0336909294128418,
+      "top1_pct": 79.296875,
+      "elapsed_s": 1.8
+    },
+    {
+      "arm": "manifold_s4d_2b2b_vproj",
+      "family": "mkv_v3_s4d",
+      "bytes_per_head_per_token": 292.0,
+      "compression_vs_bf16": 7.014,
+      "mean_kl": 0.45601217448711395,
+      "mean_dce": -0.16343975067138672,
+      "top1_pct": 81.51041666666667,
+      "elapsed_s": 1.78
+    }
+  ]
+}

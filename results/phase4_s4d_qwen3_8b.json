@@ -1,0 +1,82 @@
+{
+  "model": "Qwen/Qwen3-8B",
+  "seq_len": 2048,
+  "score_len": 512,
+  "num_docs": 4,
+  "sub_block": 64,
+  "lag": 64,
+  "nsink": 4,
+  "ref_ce": 2.3691059350967407,
+  "results": [
+    {
+      "arm": "bf16",
+      "family": "ref",
+      "bytes_per_head_per_token": 512.0,
+      "compression_vs_bf16": 1.0,
+      "mean_kl": 0.0,
+      "mean_dce": 0.0,
+      "top1_pct": 100.0,
+      "elapsed_s": 3.3
+    },
+    {
+      "arm": "tq_2bit_nc",
+      "family": "tq",
+      "bytes_per_head_per_token": 68.0,
+      "compression_vs_bf16": 7.529,
+      "mean_kl": 0.17018898203969002,
+      "mean_dce": 0.08253896236419678,
+      "top1_pct": 84.326171875,
+      "elapsed_s": 4.23
+    },
+    {
+      "arm": "manifold_2b2b",
+      "family": "mkv_v2",
+      "bytes_per_head_per_token": 76.0,
+      "compression_vs_bf16": 6.737,
+      "mean_kl": 0.02873297082260251,
+      "mean_dce": 0.025042951107025146,
+      "top1_pct": 92.67578125,
+      "elapsed_s": 4.23
+    },
+    {
+      "arm": "manifold_e8_2b2b",
+      "family": "mkv_v3_e8",
+      "bytes_per_head_per_token": 76.0,
+      "compression_vs_bf16": 6.737,
+      "mean_kl": 0.02583250659517944,
+      "mean_dce": 0.007584095001220703,
+      "top1_pct": 92.822265625,
+      "elapsed_s": 10.57
+    },
+    {
+      "arm": "manifold_e8_2b2b_vproj",
+      "family": "mkv_v3_e8",
+      "bytes_per_head_per_token": 76.0,
+      "compression_vs_bf16": 6.737,
+      "mean_kl": 0.02277353429235518,
+      "mean_dce": 0.00379025936126709,
+      "top1_pct": 93.505859375,
+      "elapsed_s": 10.56
+    },
+    {
+      "arm": "manifold_s4d_2b2b",
+      "family": "mkv_v3_s4d",
+      "bytes_per_head_per_token": 76.0,
+      "compression_vs_bf16": 6.737,
+      "mean_kl": 0.024298404343426228,
+      "mean_dce": 0.013011753559112549,
+      "top1_pct": 93.75,
+      "elapsed_s": 4.77
+    },
+    {
+      "arm": "manifold_s4d_2b2b_vproj",
+      "family": "mkv_v3_s4d",
+      "bytes_per_head_per_token": 76.0,
+      "compression_vs_bf16": 6.737,
+      "mean_kl": 0.023509504506364465,
+      "mean_dce": -0.0004107356071472168,
+      "top1_pct": 93.603515625,
+      "elapsed_s": 4.76
+    }
+  ]
+}

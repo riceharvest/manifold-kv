@@ -46,6 +46,7 @@ __all__ = [
 # pulls in triton (`kernels` probes for it) or vLLM.
 _LAZY = {
     "codec": "manifold_kv.codec",
+    "conformance": "manifold_kv.conformance",
     "kernels": "manifold_kv.kernels",
     "layout": "manifold_kv.layout",
     "plugin": "manifold_kv.plugin",

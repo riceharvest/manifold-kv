@@ -1,0 +1,123 @@
+{
+  "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+  "seq_len": 2048,
+  "score_len": 512,
+  "num_docs": 3,
+  "streaming_budget": {
+    "B_SUB": 64,
+    "LAG": 64,
+    "NSINK": 4
+  },
+  "synthetic_codec_benchmark": {
+    "gaussian_n01": {
+      "sealkv_2b": {
+        "mse": 0.06893362104892731,
+        "encode_ms_1024x4": 0.92,
+        "bytes_per_h_t": 77
+      },
+      "manifold_s4d_2b": {
+        "mse": 0.09855759888887405,
+        "encode_ms_1024x4": 0.82,
+        "bytes_per_h_t": 76
+      },
+      "sealkv_4b": {
+        "mse": 0.004817744251340628,
+        "encode_ms_1024x4": 0.78,
+        "bytes_per_h_t": 141
+      },
+      "manifold_4b": {
+        "mse": 0.009054022841155529,
+        "encode_ms_1024x4": 0.36,
+        "bytes_per_h_t": 140
+      },
+      "s4d_2b_encode_speedup_vs_sealkv_2b": 1.12
+    },
+    "adversarial_dc316": {
+      "sealkv_2b": {
+        "mse": 122.12592315673828,
+        "encode_ms_1024x4": 0.72,
+        "bytes_per_h_t": 77
+      },
+      "manifold_s4d_2b": {
+        "mse": 0.09875553101301193,
+        "encode_ms_1024x4": 0.66,
+        "bytes_per_h_t": 76
+      },
+      "sealkv_4b": {
+        "mse": 7.3240180015563965,
+        "encode_ms_1024x4": 0.66,
+        "bytes_per_h_t": 141
+      },
+      "manifold_4b": {
+        "mse": 0.009031285531818867,
+        "encode_ms_1024x4": 0.41,
+        "bytes_per_h_t": 140
+      },
+      "s4d_2b_encode_speedup_vs_sealkv_2b": 1.09
+    }
+  },
+  "arms": {
+    "bf16": {
+      "kl": 0.0,
+      "d_ce": 0.0,
+      "top1": 1.0,
+      "ce": 2.02056348323822
+    },
+    "sealkv_k2v2": {
+      "kl": 0.028022,
+      "d_ce": 0.016878,
+      "top1": 0.94141,
+      "ce": 2.037441,
+      "elapsed_s": 0.96
+    },
+    "sealkv_k4v2": {
+      "kl": 0.006342,
+      "d_ce": 0.009103,
+      "top1": 0.96549,
+      "ce": 2.029666,
+      "elapsed_s": 0.92
+    },
+    "sealkv_k4v4": {
+      "kl": 0.004181,
+      "d_ce": 0.002547,
+      "top1": 0.97396,
+      "ce": 2.023111,
+      "elapsed_s": 0.92
+    },
+    "manifold_s4d_2b2b": {
+      "kl": 0.019865,
+      "d_ce": 0.019497,
+      "top1": 0.93359,
+      "ce": 2.040061,
+      "elapsed_s": 0.94
+    },
+    "manifold_s4d_2b2b_vproj": {
+      "kl": 0.018692,
+      "d_ce": 0.018691,
+      "top1": 0.94206,
+      "ce": 2.039254,
+      "elapsed_s": 0.93
+    },
+    "manifold_e8_2b2b": {
+      "kl": 0.020818,
+      "d_ce": 0.018642,
+      "top1": 0.94271,
+      "ce": 2.039205,
+      "elapsed_s": 2.33
+    },
+    "manifold_4b2b": {
+      "kl": 0.010578,
+      "d_ce": 0.013939,
+      "top1": 0.96289,
+      "ce": 2.034502,
+      "elapsed_s": 0.86
+    },
+    "manifold_4b4b": {
+      "kl": 0.003737,
+      "d_ce": 0.004006,
+      "top1": 0.97526,
+      "ce": 2.024569,
+      "elapsed_s": 0.86
+    }
+  }
+}

@@ -1,0 +1,1806 @@
+{
+  "schema": "manifoldkv-v2-conformance-v1",
+  "sub_block": 64,
+  "entries": [
+    {
+      "preset": "manifold_1b1b",
+      "head_dim": 128,
+      "case": "standard_anisotropic_dc",
+      "bytes_per_head_per_token": 44.0,
+      "wire_shape": [
+        2,
+        2816
+      ],
+      "sha256": "ccfb9fcf10582c356831e6831b6a0af94d234fbd94a01a1f5094ea532e429668",
+      "file": "manifold_1b1b_D128_standard_anisotropic_dc.bin"
+    },
+    {
+      "preset": "manifold_1b1b",
+      "head_dim": 128,
+      "case": "qwen25_bias_316",
+      "bytes_per_head_per_token": 44.0,
+      "wire_shape": [
+        2,
+        2816
+      ],
+      "sha256": "2d5c6de843d8722f77d7f99c276d6d2103290461dc627feb022e8fcaa3361f71",
+      "file": "manifold_1b1b_D128_qwen25_bias_316.bin"
+    },
+    {
+      "preset": "manifold_1b1b",
+      "head_dim": 128,
+      "case": "all_zeros",
+      "bytes_per_head_per_token": 44.0,
+      "wire_shape": [
+        2,
+        2816
+      ],
+      "sha256": "07fa8a94dd06b17cdd8a23295f9687cd861be80591e8ab912dafabf21117f264",
+      "file": "manifold_1b1b_D128_all_zeros.bin"
+    },
+    {
+      "preset": "manifold_1b1b",
+      "head_dim": 128,
+      "case": "massive_sinks_0_3",
+      "bytes_per_head_per_token": 44.0,
+      "wire_shape": [
+        2,
+        2816
+      ],
+      "sha256": "225ffb3e1559bad031f679ac203061073c40ff40fb9fffbbf5b7b0970a7a15f6",
+      "file": "manifold_1b1b_D128_massive_sinks_0_3.bin"
+    },
+    {
+      "preset": "manifold_1b1b",
+      "head_dim": 128,
+      "case": "needle_dc_gate_flip",
+      "bytes_per_head_per_token": 44.0,
+      "wire_shape": [
+        2,
+        2816
+      ],
+      "sha256": "654222cd059d80ef6c8ac6a9cdbd83a79fe417fbe93582ba5c09c210edce8db9",
+      "file": "manifold_1b1b_D128_needle_dc_gate_flip.bin"
+    },
+    {
+      "preset": "manifold_2b1b",
+      "head_dim": 128,
+      "case": "standard_anisotropic_dc",
+      "bytes_per_head_per_token": 60.0,
+      "wire_shape": [
+        2,
+        3840
+      ],
+      "sha256": "84c88286c234b545af69096173f7d2e809b7619db9ede1ca6e5464a337e77229",
+      "file": "manifold_2b1b_D128_standard_anisotropic_dc.bin"
+    },
+    {
+      "preset": "manifold_2b1b",
+      "head_dim": 128,
+      "case": "qwen25_bias_316",
+      "bytes_per_head_per_token": 60.0,
+      "wire_shape": [
+        2,
+        3840
+      ],
+      "sha256": "2c23383972fceabb9d6304763736f0da584cdc58029b41247c21393bb0a38dbe",
+      "file": "manifold_2b1b_D128_qwen25_bias_316.bin"
+    },
+    {
+      "preset": "manifold_2b1b",
+      "head_dim": 128,
+      "case": "all_zeros",
+      "bytes_per_head_per_token": 60.0,
+      "wire_shape": [
+        2,
+        3840
+      ],
+      "sha256": "0473558c8b730e051c951eed284e631d122f466c78c062b8b1de9bd9133b2b0d",
+      "file": "manifold_2b1b_D128_all_zeros.bin"
+    },
+    {
+      "preset": "manifold_2b1b",
+      "head_dim": 128,
+      "case": "massive_sinks_0_3",
+      "bytes_per_head_per_token": 60.0,
+      "wire_shape": [
+        2,
+        3840
+      ],
+      "sha256": "6da39d75d13f0382d2ef14a8db8ef8247496f44d023daa19af28c33dae0b8419",
+      "file": "manifold_2b1b_D128_massive_sinks_0_3.bin"
+    },
+    {
+      "preset": "manifold_2b1b",
+      "head_dim": 128,
+      "case": "needle_dc_gate_flip",
+      "bytes_per_head_per_token": 60.0,
+      "wire_shape": [
+        2,
+        3840
+      ],
+      "sha256": "84e23650d0855c8627ebb8ff04112a08e1370cee343ee13bb73b1648e779780a",
+      "file": "manifold_2b1b_D128_needle_dc_gate_flip.bin"
+    },
+    {
+      "preset": "manifold_2b2b",
+      "head_dim": 128,
+      "case": "standard_anisotropic_dc",
+      "bytes_per_head_per_token": 76.0,
+      "wire_shape": [
+        2,
+        4864
+      ],
+      "sha256": "1896b5631b3f853dc73af309b9efd4823ba7958f598be09dff23ff10880fb026",
+      "file": "manifold_2b2b_D128_standard_anisotropic_dc.bin"
+    },
+    {
+      "preset": "manifold_2b2b",
+      "head_dim": 128,
+      "case": "qwen25_bias_316",
+      "bytes_per_head_per_token": 76.0,
+      "wire_shape": [
+        2,
+        4864
+      ],
+      "sha256": "99ccb0292e27294666918f87c9124eaaa566ece78c7baeffb880f2569c8cb776",
+      "file": "manifold_2b2b_D128_qwen25_bias_316.bin"
+    },
+    {
+      "preset": "manifold_2b2b",
+      "head_dim": 128,
+      "case": "all_zeros",
+      "bytes_per_head_per_token": 76.0,
+      "wire_shape": [
+        2,
+        4864
+      ],
+      "sha256": "e47cf34c1cfc4e07c3aad741a140a710609a3af61a0e23e2e9e9a816ebbd6740",
+      "file": "manifold_2b2b_D128_all_zeros.bin"
+    },
+    {
+      "preset": "manifold_2b2b",
+      "head_dim": 128,
+      "case": "massive_sinks_0_3",
+      "bytes_per_head_per_token": 76.0,
+      "wire_shape": [
+        2,
+        4864
+      ],
+      "sha256": "dd658f47c28fe840cf5fd51ea7ab6f738c3582c7cc7ef1a02d7541280c355000",
+      "file": "manifold_2b2b_D128_massive_sinks_0_3.bin"
+    },
+    {
+      "preset": "manifold_2b2b",
+      "head_dim": 128,
+      "case": "needle_dc_gate_flip",
+      "bytes_per_head_per_token": 76.0,
+      "wire_shape": [
+        2,
+        4864
+      ],
+      "sha256": "adef534122c1ed4f6e091873e0dac757cb7f4899cc141bb8ceea0040e58fe7b4",
+      "file": "manifold_2b2b_D128_needle_dc_gate_flip.bin"
+    },
+    {
+      "preset": "manifold_3b2b",
+      "head_dim": 128,
+      "case": "standard_anisotropic_dc",
+      "bytes_per_head_per_token": 92.0,
+      "wire_shape": [
+        2,
+        5888
+      ],
+      "sha256": "1cb2af097caa1fc00a5a37e68ba6d3bb65ec7eb1cc3fd86e6fc051e947869dcc",
+      "file": "manifold_3b2b_D128_standard_anisotropic_dc.bin"
+    },
+    {
+      "preset": "manifold_3b2b",
+      "head_dim": 128,
+      "case": "qwen25_bias_316",
+      "bytes_per_head_per_token": 92.0,
+      "wire_shape": [
+        2,
+        5888
+      ],
+      "sha256": "78eff735128d3daa17647ca27d42a5f9ac897156d9585a72cd9dedc7c8aa1e10",
+      "file": "manifold_3b2b_D128_qwen25_bias_316.bin"
+    },
+    {
+      "preset": "manifold_3b2b",
+      "head_dim": 128,
+      "case": "all_zeros",
+      "bytes_per_head_per_token": 92.0,
+      "wire_shape": [
+        2,
+        5888
+      ],
+      "sha256": "7e59f745828e21114ac4d54617b78590ebbb44410ed2be5c27cf331bf7ec552c",
+      "file": "manifold_3b2b_D128_all_zeros.bin"
+    },
+    {
+      "preset": "manifold_3b2b",
+      "head_dim": 128,
+      "case": "massive_sinks_0_3",
+      "bytes_per_head_per_token": 92.0,
+      "wire_shape": [
+        2,
+        5888
+      ],
+      "sha256": "679925b41f44af24248c43b98ea0ae9e0dabcc8bf2e4896a80783f21f4b73d40",
+      "file": "manifold_3b2b_D128_massive_sinks_0_3.bin"
+    },
+    {
+      "preset": "manifold_3b2b",
+      "head_dim": 128,
+      "case": "needle_dc_gate_flip",
+      "bytes_per_head_per_token": 92.0,
+      "wire_shape": [
+        2,
+        5888
+      ],
+      "sha256": "222b9e64354f161403f9e5f33fe86199b2a25cea670fe2ac94ffb2f15e1099df",
+      "file": "manifold_3b2b_D128_needle_dc_gate_flip.bin"
+    },
+    {
+      "preset": "manifold_3b3b",
+      "head_dim": 128,
+      "case": "standard_anisotropic_dc",
+      "bytes_per_head_per_token": 108.0,
+      "wire_shape": [
+        2,
+        6912
+      ],
+      "sha256": "47b87379ca6043f32d4aa53e1d3c10fa872ae7adee2c80d46773b1eba82a6c77",
+      "file": "manifold_3b3b_D128_standard_anisotropic_dc.bin"
+    },
+    {
+      "preset": "manifold_3b3b",
+      "head_dim": 128,
+      "case": "qwen25_bias_316",
+      "bytes_per_head_per_token": 108.0,
+      "wire_shape": [
+        2,
+        6912
+      ],
+      "sha256": "a3e3affdb738e193657ad85a813b502d252f122fdcf726136276c847df2120d7",
+      "file": "manifold_3b3b_D128_qwen25_bias_316.bin"
+    },
+    {
+      "preset": "manifold_3b3b",
+      "head_dim": 128,
+      "case": "all_zeros",
+      "bytes_per_head_per_token": 108.0,
+      "wire_shape": [
+        2,
+        6912
+      ],
+      "sha256": "7d86c36bd5769f3980e9c4bef53f74b00312279683a5c95905ee3dd64d443214",
+      "file": "manifold_3b3b_D128_all_zeros.bin"
+    },
+    {
+      "preset": "manifold_3b3b",
+      "head_dim": 128,
+      "case": "massive_sinks_0_3",
+      "bytes_per_head_per_token": 108.0,
+      "wire_shape": [
+        2,
+        6912
+      ],
+      "sha256": "1cc2f9445a09f3f279392626937e90022e06ca2c86e4c5fa7a04225c48f563e0",
+      "file": "manifold_3b3b_D128_massive_sinks_0_3.bin"
+    },
+    {
+      "preset": "manifold_3b3b",
+      "head_dim": 128,
+      "case": "needle_dc_gate_flip",
+      "bytes_per_head_per_token": 108.0,
+      "wire_shape": [
+        2,
+        6912
+      ],
+      "sha256": "4865b853a048aebe2d89137e09faea15cc5f68f0f4f9c866c377ca270a53ce67",
+      "file": "manifold_3b3b_D128_needle_dc_gate_flip.bin"
+    },
+    {
+      "preset": "manifold_4b2b",
+      "head_dim": 128,
+      "case": "standard_anisotropic_dc",
+      "bytes_per_head_per_token": 108.0,
+      "wire_shape": [
+        2,
+        6912
+      ],
+      "sha256": "73f269a6895a1c6c04ae8828cf75928ddb0925da03207eae489e2c4a718bd9ff",
+      "file": "manifold_4b2b_D128_standard_anisotropic_dc.bin"
+    },
+    {
+      "preset": "manifold_4b2b",
+      "head_dim": 128,
+      "case": "qwen25_bias_316",
+      "bytes_per_head_per_token": 108.0,
+      "wire_shape": [
+        2,
+        6912
+      ],
+      "sha256": "1a8173431ec9c9c8c7b47d0f604a2bf87b828bb8991f3fb9bcbcc1b097b83d96",
+      "file": "manifold_4b2b_D128_qwen25_bias_316.bin"
+    },
+    {
+      "preset": "manifold_4b2b",
+      "head_dim": 128,
+      "case": "all_zeros",
+      "bytes_per_head_per_token": 108.0,
+      "wire_shape": [
+        2,
+        6912
+      ],
+      "sha256": "77329990235c3b1da76d5f7574a3d0867891d9bf27cdc76ebd38ea478111f2bc",
+      "file": "manifold_4b2b_D128_all_zeros.bin"
+    },
+    {
+      "preset": "manifold_4b2b",
+      "head_dim": 128,
+      "case": "massive_sinks_0_3",
+      "bytes_per_head_per_token": 108.0,
+      "wire_shape": [
+        2,
+        6912
+      ],
+      "sha256": "8836a64f057f97c4786ac3d75f4aac49ff73839634e3d5be5d5330cf568f7e96",
+      "file": "manifold_4b2b_D128_massive_sinks_0_3.bin"
+    },
+    {
+      "preset": "manifold_4b2b",
+      "head_dim": 128,
+      "case": "needle_dc_gate_flip",
+      "bytes_per_head_per_token": 108.0,
+      "wire_shape": [
+        2,
+        6912
+      ],
+      "sha256": "1568295bbb32112f06eb48ae3b9319f1a25afb8cf4c77ac3d4f6bd6e1122f70a",
+      "file": "manifold_4b2b_D128_needle_dc_gate_flip.bin"
+    },
+    {
+      "preset": "manifold_4b3b",
+      "head_dim": 128,
+      "case": "standard_anisotropic_dc",
+      "bytes_per_head_per_token": 124.0,
+      "wire_shape": [
+        2,
+        7936
+      ],
+      "sha256": "8e4d514ded438ededae087082873ef1c1337234e0c7679421bc8752715bef7cd",
+      "file": "manifold_4b3b_D128_standard_anisotropic_dc.bin"
+    },
+    {
+      "preset": "manifold_4b3b",
+      "head_dim": 128,
+      "case": "qwen25_bias_316",
+      "bytes_per_head_per_token": 124.0,
+      "wire_shape": [
+        2,
+        7936
+      ],
+      "sha256": "4de91c85184a465d0c891742f26e5de799241595ecca0c638ad120d1c0b03048",
+      "file": "manifold_4b3b_D128_qwen25_bias_316.bin"
+    },
+    {
+      "preset": "manifold_4b3b",
+      "head_dim": 128,
+      "case": "all_zeros",
+      "bytes_per_head_per_token": 124.0,
+      "wire_shape": [
+        2,
+        7936
+      ],
+      "sha256": "ce13109ec790d08a2fc497ba14f422d0fb350dc90df757908c188e4a9571e29b",
+      "file": "manifold_4b3b_D128_all_zeros.bin"
+    },
+    {
+      "preset": "manifold_4b3b",
+      "head_dim": 128,
+      "case": "massive_sinks_0_3",
+      "bytes_per_head_per_token": 124.0,
+      "wire_shape": [
+        2,
+        7936
+      ],
+      "sha256": "1d2de798febddb13efa978392f61d798c16381a36844dba59b08e22093a25e22",
+      "file": "manifold_4b3b_D128_massive_sinks_0_3.bin"
+    },
+    {
+      "preset": "manifold_4b3b",
+      "head_dim": 128,
+      "case": "needle_dc_gate_flip",
+      "bytes_per_head_per_token": 124.0,
+      "wire_shape": [
+        2,
+        7936
+      ],
+      "sha256": "d37f309480516a27acc948b581ecb9d654b7fcf63e3ade08713184d47b63760d",
+      "file": "manifold_4b3b_D128_needle_dc_gate_flip.bin"
+    },
+    {
+      "preset": "manifold_4b4b",
+      "head_dim": 128,
+      "case": "standard_anisotropic_dc",
+      "bytes_per_head_per_token": 140.0,
+      "wire_shape": [
+        2,
+        8960
+      ],
+      "sha256": "c2241490c2bcdac63dadbaa1883f7b0d392b8691539805f5058bfbaef61d79c3",
+      "file": "manifold_4b4b_D128_standard_anisotropic_dc.bin"
+    },
+    {
+      "preset": "manifold_4b4b",
+      "head_dim": 128,
+      "case": "qwen25_bias_316",
+      "bytes_per_head_per_token": 140.0,
+      "wire_shape": [
+        2,
+        8960
+      ],
+      "sha256": "2b6caf362915bddaa1d0501403c00f22168444eecf19b7199e17f6324c5a785e",
+      "file": "manifold_4b4b_D128_qwen25_bias_316.bin"
+    },
+    {
+      "preset": "manifold_4b4b",
+      "head_dim": 128,
+      "case": "all_zeros",
+      "bytes_per_head_per_token": 140.0,
+      "wire_shape": [
+        2,
+        8960
+      ],
+      "sha256": "bbece37473992d8407d543e7fdf1d70409202b3e913bc75c57df72016473abe9",
+      "file": "manifold_4b4b_D128_all_zeros.bin"
+    },
+    {
+      "preset": "manifold_4b4b",
+      "head_dim": 128,
+      "case": "massive_sinks_0_3",
+      "bytes_per_head_per_token": 140.0,
+      "wire_shape": [
+        2,
+        8960
+      ],
+      "sha256": "e130fe5c23e57194e3caa0b3431e11d0c22184cb3ff319aebe9a857e06ab5283",
+      "file": "manifold_4b4b_D128_massive_sinks_0_3.bin"
+    },
+    {
+      "preset": "manifold_4b4b",
+      "head_dim": 128,
+      "case": "needle_dc_gate_flip",
+      "bytes_per_head_per_token": 140.0,
+      "wire_shape": [
+        2,
+        8960
+      ],
+      "sha256": "6790c2ccf1ad6cd2adae3521c7c562b6207d4dda14a01f595742b41a03be7eec",
+      "file": "manifold_4b4b_D128_needle_dc_gate_flip.bin"
+    },
+    {
+      "preset": "manifold_5b4b_fp16",
+      "head_dim": 128,
+      "case": "standard_anisotropic_dc",
+      "bytes_per_head_per_token": 156.0,
+      "wire_shape": [
+        2,
+        9984
+      ],
+      "sha256": "c6ed06c4572fac94e76fef90d9dc739f9145ecb6377bcaeafe40667e5831cdbe",
+      "file": "manifold_5b4b_fp16_D128_standard_anisotropic_dc.bin"
+    },
+    {
+      "preset": "manifold_5b4b_fp16",
+      "head_dim": 128,
+      "case": "qwen25_bias_316",
+      "bytes_per_head_per_token": 156.0,
+      "wire_shape": [
+        2,
+        9984
+      ],
+      "sha256": "1de2607104d8a352ed27486603063e83da9f3f3c350db744f340058bdc377035",
+      "file": "manifold_5b4b_fp16_D128_qwen25_bias_316.bin"
+    },
+    {
+      "preset": "manifold_5b4b_fp16",
+      "head_dim": 128,
+      "case": "all_zeros",
+      "bytes_per_head_per_token": 156.0,
+      "wire_shape": [
+        2,
+        9984
+      ],
+      "sha256": "765ceb356ed17ed08c1cd5c1a8f6e05c3b913c1ab989ae1f59a111d23d0d5594",
+      "file": "manifold_5b4b_fp16_D128_all_zeros.bin"
+    },
+    {
+      "preset": "manifold_5b4b_fp16",
+      "head_dim": 128,
+      "case": "massive_sinks_0_3",
+      "bytes_per_head_per_token": 156.0,
+      "wire_shape": [
+        2,
+        9984
+      ],
+      "sha256": "b04199f06a27415a03a9627f89c633989387c7eeeecde6efd752800d0de92fa6",
+      "file": "manifold_5b4b_fp16_D128_massive_sinks_0_3.bin"
+    },
+    {
+      "preset": "manifold_5b4b_fp16",
+      "head_dim": 128,
+      "case": "needle_dc_gate_flip",
+      "bytes_per_head_per_token": 156.0,
+      "wire_shape": [
+        2,
+        9984
+      ],
+      "sha256": "d80d23278f566c6704a78ad5a51ed601ed5a2fd2a0f277ab07635a731c6b01fa",
+      "file": "manifold_5b4b_fp16_D128_needle_dc_gate_flip.bin"
+    },
+    {
+      "preset": "manifold_5b5b_fp16",
+      "head_dim": 128,
+      "case": "standard_anisotropic_dc",
+      "bytes_per_head_per_token": 172.0,
+      "wire_shape": [
+        2,
+        11008
+      ],
+      "sha256": "c8b61ed3b6c3d4f4d0901a94b8dbc8272ce26a0200646622ba763ee7378950ad",
+      "file": "manifold_5b5b_fp16_D128_standard_anisotropic_dc.bin"
+    },
+    {
+      "preset": "manifold_5b5b_fp16",
+      "head_dim": 128,
+      "case": "qwen25_bias_316",
+      "bytes_per_head_per_token": 172.0,
+      "wire_shape": [
+        2,
+        11008
+      ],
+      "sha256": "26e6b67ff776e40761f8e5951bafd4ab3b8f7c6b69071f9f541f3a89a95ee689",
+      "file": "manifold_5b5b_fp16_D128_qwen25_bias_316.bin"
+    },
+    {
+      "preset": "manifold_5b5b_fp16",
+      "head_dim": 128,
+      "case": "all_zeros",
+      "bytes_per_head_per_token": 172.0,
+      "wire_shape": [
+        2,
+        11008
+      ],
+      "sha256": "93bc81480f4a572ee794491524e6939389f45c612a62c54707df5a1df94f1ba6",
+      "file": "manifold_5b5b_fp16_D128_all_zeros.bin"
+    },
+    {
+      "preset": "manifold_5b5b_fp16",
+      "head_dim": 128,
+      "case": "massive_sinks_0_3",
+      "bytes_per_head_per_token": 172.0,
+      "wire_shape": [
+        2,
+        11008
+      ],
+      "sha256": "47a0a4d27b4cc5c4e842b675dd85cbe864c34f5bb85f01ba7d32f33b82a10bbc",
+      "file": "manifold_5b5b_fp16_D128_massive_sinks_0_3.bin"
+    },
+    {
+      "preset": "manifold_5b5b_fp16",
+      "head_dim": 128,
+      "case": "needle_dc_gate_flip",
+      "bytes_per_head_per_token": 172.0,
+      "wire_shape": [
+        2,
+        11008
+      ],
+      "sha256": "d4e57c3f19fabb5d186e4bd67c12c63bd14b59781574a8806b4193f65fc78580",
+      "file": "manifold_5b5b_fp16_D128_needle_dc_gate_flip.bin"
+    },
+    {
+      "preset": "manifold_1b1b",
+      "head_dim": 256,
+      "case": "standard_anisotropic_dc",
+      "bytes_per_head_per_token": 84.0,
+      "wire_shape": [
+        2,
+        5376
+      ],
+      "sha256": "8edb6ed92e4b013dda9552d2a8c428b2ec2475584aa467f661c535c8db897dc5",
+      "file": "manifold_1b1b_D256_standard_anisotropic_dc.bin"
+    },
+    {
+      "preset": "manifold_1b1b",
+      "head_dim": 256,
+      "case": "qwen25_bias_316",
+      "bytes_per_head_per_token": 84.0,
+      "wire_shape": [
+        2,
+        5376
+      ],
+      "sha256": "94d66fa58381a5dc3fadad2c29db8bcb503bfb967e83f47bdd4842f146b02616",
+      "file": "manifold_1b1b_D256_qwen25_bias_316.bin"
+    },
+    {
+      "preset": "manifold_1b1b",
+      "head_dim": 256,
+      "case": "all_zeros",
+      "bytes_per_head_per_token": 84.0,
+      "wire_shape": [
+        2,
+        5376
+      ],
+      "sha256": "ee0d534dd385f4c26c52ee121654897b783c0754c6512886e53578dce4b24735",
+      "file": "manifold_1b1b_D256_all_zeros.bin"
+    },
+    {
+      "preset": "manifold_1b1b",
+      "head_dim": 256,
+      "case": "massive_sinks_0_3",
+      "bytes_per_head_per_token": 84.0,
+      "wire_shape": [
+        2,
+        5376
+      ],
+      "sha256": "c828a5ca792ed9a4601ff8dca4c833f0f15670b50d220a00830de91f6eee4c32",
+      "file": "manifold_1b1b_D256_massive_sinks_0_3.bin"
+    },
+    {
+      "preset": "manifold_1b1b",
+      "head_dim": 256,
+      "case": "needle_dc_gate_flip",
+      "bytes_per_head_per_token": 84.0,
+      "wire_shape": [
+        2,
+        5376
+      ],
+      "sha256": "e5fec3c293b85070ddb38baa6faf12bfa3c09a452aa4ae6f3f89eb4af14184fb",
+      "file": "manifold_1b1b_D256_needle_dc_gate_flip.bin"
+    },
+    {
+      "preset": "manifold_2b1b",
+      "head_dim": 256,
+      "case": "standard_anisotropic_dc",
+      "bytes_per_head_per_token": 116.0,
+      "wire_shape": [
+        2,
+        7424
+      ],
+      "sha256": "0f6096cd8315259137e305bdb95e49cd015a6033363e7ae3cd1a42f42e7a520c",
+      "file": "manifold_2b1b_D256_standard_anisotropic_dc.bin"
+    },
+    {
+      "preset": "manifold_2b1b",
+      "head_dim": 256,
+      "case": "qwen25_bias_316",
+      "bytes_per_head_per_token": 116.0,
+      "wire_shape": [
+        2,
+        7424
+      ],
+      "sha256": "b561f6dbf57399e52c9f1937dea8bd65d4eb2968d6babfed52c236cb8cf6d9b0",
+      "file": "manifold_2b1b_D256_qwen25_bias_316.bin"
+    },
+    {
+      "preset": "manifold_2b1b",
+      "head_dim": 256,
+      "case": "all_zeros",
+      "bytes_per_head_per_token": 116.0,
+      "wire_shape": [
+        2,
+        7424
+      ],
+      "sha256": "0e67c9464aca8f796e7fa411ef818953865452a1b8bde21f1372f81cad149c55",
+      "file": "manifold_2b1b_D256_all_zeros.bin"
+    },
+    {
+      "preset": "manifold_2b1b",
+      "head_dim": 256,
+      "case": "massive_sinks_0_3",
+      "bytes_per_head_per_token": 116.0,
+      "wire_shape": [
+        2,
+        7424
+      ],
+      "sha256": "e98d271fd2ea794a4ef60d3724b4378adf2fd87a342f9431bf524b74a3acc1d0",
+      "file": "manifold_2b1b_D256_massive_sinks_0_3.bin"
+    },
+    {
+      "preset": "manifold_2b1b",
+      "head_dim": 256,
+      "case": "needle_dc_gate_flip",
+      "bytes_per_head_per_token": 116.0,
+      "wire_shape": [
+        2,
+        7424
+      ],
+      "sha256": "0cd57d2fc35b4af54e58f15fa0f479b56c506db5c248509e159ca7d11c3334de",
+      "file": "manifold_2b1b_D256_needle_dc_gate_flip.bin"
+    },
+    {
+      "preset": "manifold_2b2b",
+      "head_dim": 256,
+      "case": "standard_anisotropic_dc",
+      "bytes_per_head_per_token": 148.0,
+      "wire_shape": [
+        2,
+        9472
+      ],
+      "sha256": "d5cec6d601a1fbc085125487d3df4d252fe6cee4aa21108a1b69ac1fbaf77077",
+      "file": "manifold_2b2b_D256_standard_anisotropic_dc.bin"
+    },
+    {
+      "preset": "manifold_2b2b",
+      "head_dim": 256,
+      "case": "qwen25_bias_316",
+      "bytes_per_head_per_token": 148.0,
+      "wire_shape": [
+        2,
+        9472
+      ],
+      "sha256": "a4b3b08255304512cbef89fdfeea3d25fa58b0befbd8306fafebfbb95dbe73cd",
+      "file": "manifold_2b2b_D256_qwen25_bias_316.bin"
+    },
+    {
+      "preset": "manifold_2b2b",
+      "head_dim": 256,
+      "case": "all_zeros",
+      "bytes_per_head_per_token": 148.0,
+      "wire_shape": [
+        2,
+        9472
+      ],
+      "sha256": "2027f0c858314bac6143be0d6dc661fabd70d21255eb06ebe425d3e18523b49f",
+      "file": "manifold_2b2b_D256_all_zeros.bin"
+    },
+    {
+      "preset": "manifold_2b2b",
+      "head_dim": 256,
+      "case": "massive_sinks_0_3",
+      "bytes_per_head_per_token": 148.0,
+      "wire_shape": [
+        2,
+        9472
+      ],
+      "sha256": "732b43c6e6b57280437b6abf6efe7941c17f1564eafdc5a7986366b47a4bf87a",
+      "file": "manifold_2b2b_D256_massive_sinks_0_3.bin"
+    },
+    {
+      "preset": "manifold_2b2b",
+      "head_dim": 256,
+      "case": "needle_dc_gate_flip",
+      "bytes_per_head_per_token": 148.0,
+      "wire_shape": [
+        2,
+        9472
+      ],
+      "sha256": "9d2afa3659d0ef12be0f8fbddc678bbd80c13af0858fe37b14fdcbd5c65735a7",
+      "file": "manifold_2b2b_D256_needle_dc_gate_flip.bin"
+    },
+    {
+      "preset": "manifold_3b2b",
+      "head_dim": 256,
+      "case": "standard_anisotropic_dc",
+      "bytes_per_head_per_token": 180.0,
+      "wire_shape": [
+        2,
+        11520
+      ],
+      "sha256": "5c14c15af9ce67b0caf1d35a84bd5f783abfb0cb4e20617876a3d71183cb282a",
+      "file": "manifold_3b2b_D256_standard_anisotropic_dc.bin"
+    },
+    {
+      "preset": "manifold_3b2b",
+      "head_dim": 256,
+      "case": "qwen25_bias_316",
+      "bytes_per_head_per_token": 180.0,
+      "wire_shape": [
+        2,
+        11520
+      ],
+      "sha256": "2a187cd6b013cc22c0e970b177e026cfcbe8577819b7cdd6ec7f17c227d088cb",
+      "file": "manifold_3b2b_D256_qwen25_bias_316.bin"
+    },
+    {
+      "preset": "manifold_3b2b",
+      "head_dim": 256,
+      "case": "all_zeros",
+      "bytes_per_head_per_token": 180.0,
+      "wire_shape": [
+        2,
+        11520
+      ],
+      "sha256": "af8728380562fce008f15b9316cc0650d04f469e3b4882adc2b1933e9db926c4",
+      "file": "manifold_3b2b_D256_all_zeros.bin"
+    },
+    {
+      "preset": "manifold_3b2b",
+      "head_dim": 256,
+      "case": "massive_sinks_0_3",
+      "bytes_per_head_per_token": 180.0,
+      "wire_shape": [
+        2,
+        11520
+      ],
+      "sha256": "5fd1a82b2eeaae351b40fbd97d6eb28056ddad8b59f518a246a57cbaf37cb759",
+      "file": "manifold_3b2b_D256_massive_sinks_0_3.bin"
+    },
+    {
+      "preset": "manifold_3b2b",
+      "head_dim": 256,
+      "case": "needle_dc_gate_flip",
+      "bytes_per_head_per_token": 180.0,
+      "wire_shape": [
+        2,
+        11520
+      ],
+      "sha256": "05b3b93eae83a2a7fc84521ef4e3d6be53dbdbe949d1fb3ea4f4ad1291db338f",
+      "file": "manifold_3b2b_D256_needle_dc_gate_flip.bin"
+    },
+    {
+      "preset": "manifold_3b3b",
+      "head_dim": 256,
+      "case": "standard_anisotropic_dc",
+      "bytes_per_head_per_token": 212.0,
+      "wire_shape": [
+        2,
+        13568
+      ],
+      "sha256": "adc3ad0d6455e4465a40fd9c819869c28a744c745a4a4084bbe7a0cf6fa78d88",
+      "file": "manifold_3b3b_D256_standard_anisotropic_dc.bin"
+    },
+    {
+      "preset": "manifold_3b3b",
+      "head_dim": 256,
+      "case": "qwen25_bias_316",
+      "bytes_per_head_per_token": 212.0,
+      "wire_shape": [
+        2,
+        13568
+      ],
+      "sha256": "9ce59080cd9951670b8ce228462f3fb22a4341b9989f27d17166e709143ac71d",
+      "file": "manifold_3b3b_D256_qwen25_bias_316.bin"
+    },
+    {
+      "preset": "manifold_3b3b",
+      "head_dim": 256,
+      "case": "all_zeros",
+      "bytes_per_head_per_token": 212.0,
+      "wire_shape": [
+        2,
+        13568
+      ],
+      "sha256": "842c5ffc3d8e5416e7575b7259f91b7f09a2ba45aef7971d7be79e8868aa3c54",
+      "file": "manifold_3b3b_D256_all_zeros.bin"
+    },
+    {
+      "preset": "manifold_3b3b",
+      "head_dim": 256,
+      "case": "massive_sinks_0_3",
+      "bytes_per_head_per_token": 212.0,
+      "wire_shape": [
+        2,
+        13568
+      ],
+      "sha256": "3a94d58aa15f41d4b03c306c60b904c7e3de22afd7b76bfe61e55659bf72b752",
+      "file": "manifold_3b3b_D256_massive_sinks_0_3.bin"
+    },
+    {
+      "preset": "manifold_3b3b",
+      "head_dim": 256,
+      "case": "needle_dc_gate_flip",
+      "bytes_per_head_per_token": 212.0,
+      "wire_shape": [
+        2,
+        13568
+      ],
+      "sha256": "4f4d1e7765cca15c1d72ed60f890a6f61fe2248a8f5c3ddfb1e4c5a7d8e098c1",
+      "file": "manifold_3b3b_D256_needle_dc_gate_flip.bin"
+    },
+    {
+      "preset": "manifold_4b2b",
+      "head_dim": 256,
+      "case": "standard_anisotropic_dc",
+      "bytes_per_head_per_token": 212.0,
+      "wire_shape": [
+        2,
+        13568
+      ],
+      "sha256": "aa6cda3d468f5f7828d80f1ab92802330d693e71ea6b51edfadcc6f554b06bc8",
+      "file": "manifold_4b2b_D256_standard_anisotropic_dc.bin"
+    },
+    {
+      "preset": "manifold_4b2b",
+      "head_dim": 256,
+      "case": "qwen25_bias_316",
+      "bytes_per_head_per_token": 212.0,
+      "wire_shape": [
+        2,
+        13568
+      ],
+      "sha256": "999589d03629f242e24efbbd7841af466e02e594351be967f0e9d7b4b323b50d",
+      "file": "manifold_4b2b_D256_qwen25_bias_316.bin"
+    },
+    {
+      "preset": "manifold_4b2b",
+      "head_dim": 256,
+      "case": "all_zeros",
+      "bytes_per_head_per_token": 212.0,
+      "wire_shape": [
+        2,
+        13568
+      ],
+      "sha256": "180a83ae113d6779a50554cef3c587a9d0736e23dbc4618d1424aa4a8bcb47bb",
+      "file": "manifold_4b2b_D256_all_zeros.bin"
+    },
+    {
+      "preset": "manifold_4b2b",
+      "head_dim": 256,
+      "case": "massive_sinks_0_3",
+      "bytes_per_head_per_token": 212.0,
+      "wire_shape": [
+        2,
+        13568
+      ],
+      "sha256": "ebd670db1a2d2c1dc16a7d9b2fc1a840a3f4b2dd795fcb672cd545c0c7c94715",
+      "file": "manifold_4b2b_D256_massive_sinks_0_3.bin"
+    },
+    {
+      "preset": "manifold_4b2b",
+      "head_dim": 256,
+      "case": "needle_dc_gate_flip",
+      "bytes_per_head_per_token": 212.0,
+      "wire_shape": [
+        2,
+        13568
+      ],
+      "sha256": "0e5bdc8d633231c2f63ef0168813eb698f4a3732302a27fda373d8d36d5e4679",
+      "file": "manifold_4b2b_D256_needle_dc_gate_flip.bin"
+    },
+    {
+      "preset": "manifold_4b3b",
+      "head_dim": 256,
+      "case": "standard_anisotropic_dc",
+      "bytes_per_head_per_token": 244.0,
+      "wire_shape": [
+        2,
+        15616
+      ],
+      "sha256": "55e4341f61f4d3a8a43bff774ce29637cbbbc4c0e43b9097241ecc15c2696716",
+      "file": "manifold_4b3b_D256_standard_anisotropic_dc.bin"
+    },
+    {
+      "preset": "manifold_4b3b",
+      "head_dim": 256,
+      "case": "qwen25_bias_316",
+      "bytes_per_head_per_token": 244.0,
+      "wire_shape": [
+        2,
+        15616
+      ],
+      "sha256": "aa97abacf1c7a8bd426f0cd712b6a7f24003976c2b39a7b6dd94fd3310e07b46",
+      "file": "manifold_4b3b_D256_qwen25_bias_316.bin"
+    },
+    {
+      "preset": "manifold_4b3b",
+      "head_dim": 256,
+      "case": "all_zeros",
+      "bytes_per_head_per_token": 244.0,
+      "wire_shape": [
+        2,
+        15616
+      ],
+      "sha256": "3c902635cb35f870fb14c094736fe15c44f376fb793c4ba171301eea50f67741",
+      "file": "manifold_4b3b_D256_all_zeros.bin"
+    },
+    {
+      "preset": "manifold_4b3b",
+      "head_dim": 256,
+      "case": "massive_sinks_0_3",
+      "bytes_per_head_per_token": 244.0,
+      "wire_shape": [
+        2,
+        15616
+      ],
+      "sha256": "12b1b1b0a96620af8cd6ea43769a07f3d9b8bdcb62cc1a9c9792a03524b8b5a8",
+      "file": "manifold_4b3b_D256_massive_sinks_0_3.bin"
+    },
+    {
+      "preset": "manifold_4b3b",
+      "head_dim": 256,
+      "case": "needle_dc_gate_flip",
+      "bytes_per_head_per_token": 244.0,
+      "wire_shape": [
+        2,
+        15616
+      ],
+      "sha256": "738135223690352dd27216755cb87246307476c0820064aabe7ca14651d1e272",
+      "file": "manifold_4b3b_D256_needle_dc_gate_flip.bin"
+    },
+    {
+      "preset": "manifold_4b4b",
+      "head_dim": 256,
+      "case": "standard_anisotropic_dc",
+      "bytes_per_head_per_token": 276.0,
+      "wire_shape": [
+        2,
+        17664
+      ],
+      "sha256": "b22bcc0f4c4bddc64bdc42b151e90fefcb4f4e06662f064fff25142f3818abaa",
+      "file": "manifold_4b4b_D256_standard_anisotropic_dc.bin"
+    },
+    {
+      "preset": "manifold_4b4b",
+      "head_dim": 256,
+      "case": "qwen25_bias_316",
+      "bytes_per_head_per_token": 276.0,
+      "wire_shape": [
+        2,
+        17664
+      ],
+      "sha256": "0422cc427b858726165d0b88313b77c6ff26470ae1a0d628ead39fa2f7187c36",
+      "file": "manifold_4b4b_D256_qwen25_bias_316.bin"
+    },
+    {
+      "preset": "manifold_4b4b",
+      "head_dim": 256,
+      "case": "all_zeros",
+      "bytes_per_head_per_token": 276.0,
+      "wire_shape": [
+        2,
+        17664
+      ],
+      "sha256": "4b49b0d770b3eada178bd6306890eaeb79ccaa5a26c35c7a5e216c237dafc6c8",
+      "file": "manifold_4b4b_D256_all_zeros.bin"
+    },
+    {
+      "preset": "manifold_4b4b",
+      "head_dim": 256,
+      "case": "massive_sinks_0_3",
+      "bytes_per_head_per_token": 276.0,
+      "wire_shape": [
+        2,
+        17664
+      ],
+      "sha256": "0f838bf3edf8a0fba2fb4af90d3663a5e44167435da1050bf0715b9922c8318a",
+      "file": "manifold_4b4b_D256_massive_sinks_0_3.bin"
+    },
+    {
+      "preset": "manifold_4b4b",
+      "head_dim": 256,
+      "case": "needle_dc_gate_flip",
+      "bytes_per_head_per_token": 276.0,
+      "wire_shape": [
+        2,
+        17664
+      ],
+      "sha256": "b8dc3cb50affcd0b737fb6db4c40a93b16a1a4d0816fa1a07ba211b3caf93dda",
+      "file": "manifold_4b4b_D256_needle_dc_gate_flip.bin"
+    },
+    {
+      "preset": "manifold_5b4b_fp16",
+      "head_dim": 256,
+      "case": "standard_anisotropic_dc",
+      "bytes_per_head_per_token": 308.0,
+      "wire_shape": [
+        2,
+        19712
+      ],
+      "sha256": "71f840270291b66154df98c7174f4824ff6876ca8c4c4d6af3b0d9dee71c13e6",
+      "file": "manifold_5b4b_fp16_D256_standard_anisotropic_dc.bin"
+    },
+    {
+      "preset": "manifold_5b4b_fp16",
+      "head_dim": 256,
+      "case": "qwen25_bias_316",
+      "bytes_per_head_per_token": 308.0,
+      "wire_shape": [
+        2,
+        19712
+      ],
+      "sha256": "e70db1c56a324ef844f3d14f38270a96a85dc85f5a8b15ef8c515504e6b98154",
+      "file": "manifold_5b4b_fp16_D256_qwen25_bias_316.bin"
+    },
+    {
+      "preset": "manifold_5b4b_fp16",
+      "head_dim": 256,
+      "case": "all_zeros",
+      "bytes_per_head_per_token": 308.0,
+      "wire_shape": [
+        2,
+        19712
+      ],
+      "sha256": "2cd2e1c9b170c792762afdc2ff9adabe7fd301ffb6cee80abd033cafd84d0576",
+      "file": "manifold_5b4b_fp16_D256_all_zeros.bin"
+    },
+    {
+      "preset": "manifold_5b4b_fp16",
+      "head_dim": 256,
+      "case": "massive_sinks_0_3",
+      "bytes_per_head_per_token": 308.0,
+      "wire_shape": [
+        2,
+        19712
+      ],
+      "sha256": "0958c29b992d6d30c0b835dab6517daa37128433de9ba2256fa2f3f47e2c5948",
+      "file": "manifold_5b4b_fp16_D256_massive_sinks_0_3.bin"
+    },
+    {
+      "preset": "manifold_5b4b_fp16",
+      "head_dim": 256,
+      "case": "needle_dc_gate_flip",
+      "bytes_per_head_per_token": 308.0,
+      "wire_shape": [
+        2,
+        19712
+      ],
+      "sha256": "b775fb02c2d40b0d19463d01bcb4a499ada664bdfc87556522bcd9c4c3576782",
+      "file": "manifold_5b4b_fp16_D256_needle_dc_gate_flip.bin"
+    },
+    {
+      "preset": "manifold_5b5b_fp16",
+      "head_dim": 256,
+      "case": "standard_anisotropic_dc",
+      "bytes_per_head_per_token": 340.0,
+      "wire_shape": [
+        2,
+        21760
+      ],
+      "sha256": "4cd84915e6a86d1e7c82403919f5b07a403e68f7659cbbd97116f7ec22ed9a1b",
+      "file": "manifold_5b5b_fp16_D256_standard_anisotropic_dc.bin"
+    },
+    {
+      "preset": "manifold_5b5b_fp16",
+      "head_dim": 256,
+      "case": "qwen25_bias_316",
+      "bytes_per_head_per_token": 340.0,
+      "wire_shape": [
+        2,
+        21760
+      ],
+      "sha256": "520ea4247b10e201895cc1a0c83893dc3b4d6b698f5abf74c2682da0565dd1dc",
+      "file": "manifold_5b5b_fp16_D256_qwen25_bias_316.bin"
+    },
+    {
+      "preset": "manifold_5b5b_fp16",
+      "head_dim": 256,
+      "case": "all_zeros",
+      "bytes_per_head_per_token": 340.0,
+      "wire_shape": [
+        2,
+        21760
+      ],
+      "sha256": "5ea2c5c0c33dfc9334b3d83229548e81110940e44e3c9539605ea1512ecb9139",
+      "file": "manifold_5b5b_fp16_D256_all_zeros.bin"
+    },
+    {
+      "preset": "manifold_5b5b_fp16",
+      "head_dim": 256,
+      "case": "massive_sinks_0_3",
+      "bytes_per_head_per_token": 340.0,
+      "wire_shape": [
+        2,
+        21760
+      ],
+      "sha256": "c5e3ea3c115c08dcee394caad468ff3236173d8d183b5ee901f9ecb734116f42",
+      "file": "manifold_5b5b_fp16_D256_massive_sinks_0_3.bin"
+    },
+    {
+      "preset": "manifold_5b5b_fp16",
+      "head_dim": 256,
+      "case": "needle_dc_gate_flip",
+      "bytes_per_head_per_token": 340.0,
+      "wire_shape": [
+        2,
+        21760
+      ],
+      "sha256": "b0bc4ac9bbe9b6b35dc256da5c65ef1b7604c4072be10930e705316d7aa5cc97",
+      "file": "manifold_5b5b_fp16_D256_needle_dc_gate_flip.bin"
+    },
+    {
+      "preset": "manifold_1b1b",
+      "head_dim": 512,
+      "case": "standard_anisotropic_dc",
+      "bytes_per_head_per_token": 164.0,
+      "wire_shape": [
+        2,
+        10496
+      ],
+      "sha256": "25c06bf3ec79159c4c06b896ecbb535c1a0cb05f654acc01bdd03130809779df",
+      "file": "manifold_1b1b_D512_standard_anisotropic_dc.bin"
+    },
+    {
+      "preset": "manifold_1b1b",
+      "head_dim": 512,
+      "case": "qwen25_bias_316",
+      "bytes_per_head_per_token": 164.0,
+      "wire_shape": [
+        2,
+        10496
+      ],
+      "sha256": "aa8bae85fe65f295da5410da5d1e6321c03e470e7af11b7094bf2201ae61f0d3",
+      "file": "manifold_1b1b_D512_qwen25_bias_316.bin"
+    },
+    {
+      "preset": "manifold_1b1b",
+      "head_dim": 512,
+      "case": "all_zeros",
+      "bytes_per_head_per_token": 164.0,
+      "wire_shape": [
+        2,
+        10496
+      ],
+      "sha256": "9e635f518975d1cfaec0334264395043b7539faab201693bb795de7d24ce929b",
+      "file": "manifold_1b1b_D512_all_zeros.bin"
+    },
+    {
+      "preset": "manifold_1b1b",
+      "head_dim": 512,
+      "case": "massive_sinks_0_3",
+      "bytes_per_head_per_token": 164.0,
+      "wire_shape": [
+        2,
+        10496
+      ],
+      "sha256": "aa44fe88d80d861b097fb01e5e0f5c563312f287933c37ace510f295cfed8a8f",
+      "file": "manifold_1b1b_D512_massive_sinks_0_3.bin"
+    },
+    {
+      "preset": "manifold_1b1b",
+      "head_dim": 512,
+      "case": "needle_dc_gate_flip",
+      "bytes_per_head_per_token": 164.0,
+      "wire_shape": [
+        2,
+        10496
+      ],
+      "sha256": "08c0a4e452f3e2af906ca912de25745cb0e4c799b878cff46bc3447f3c31ac33",
+      "file": "manifold_1b1b_D512_needle_dc_gate_flip.bin"
+    },
+    {
+      "preset": "manifold_2b1b",
+      "head_dim": 512,
+      "case": "standard_anisotropic_dc",
+      "bytes_per_head_per_token": 228.0,
+      "wire_shape": [
+        2,
+        14592
+      ],
+      "sha256": "abc1a6eace7513466cad6d87944f16e8cd065f46716bda4b61ec1bfabbbad3a3",
+      "file": "manifold_2b1b_D512_standard_anisotropic_dc.bin"
+    },
+    {
+      "preset": "manifold_2b1b",
+      "head_dim": 512,
+      "case": "qwen25_bias_316",
+      "bytes_per_head_per_token": 228.0,
+      "wire_shape": [
+        2,
+        14592
+      ],
+      "sha256": "2d6075d530b9b7ab16202ba45aa047a4020b8a11ca358634683a46a5b100c33f",
+      "file": "manifold_2b1b_D512_qwen25_bias_316.bin"
+    },
+    {
+      "preset": "manifold_2b1b",
+      "head_dim": 512,
+      "case": "all_zeros",
+      "bytes_per_head_per_token": 228.0,
+      "wire_shape": [
+        2,
+        14592
+      ],
+      "sha256": "d0038f1086bd3bd7b5bf5f75ab34c40f810e12386dc90593344bca0aa14a3b72",
+      "file": "manifold_2b1b_D512_all_zeros.bin"
+    },
+    {
+      "preset": "manifold_2b1b",
+      "head_dim": 512,
+      "case": "massive_sinks_0_3",
+      "bytes_per_head_per_token": 228.0,
+      "wire_shape": [
+        2,
+        14592
+      ],
+      "sha256": "a94cefaca053f99afbea38fb19eef7572f78bea8c861ded1d04bca81a3edcbfa",
+      "file": "manifold_2b1b_D512_massive_sinks_0_3.bin"
+    },
+    {
+      "preset": "manifold_2b1b",
+      "head_dim": 512,
+      "case": "needle_dc_gate_flip",
+      "bytes_per_head_per_token": 228.0,
+      "wire_shape": [
+        2,
+        14592
+      ],
+      "sha256": "0882a5273e3034c3f9fea8313d8413c8c87ad0d4f662233328dd41661fa16c55",
+      "file": "manifold_2b1b_D512_needle_dc_gate_flip.bin"
+    },
+    {
+      "preset": "manifold_2b2b",
+      "head_dim": 512,
+      "case": "standard_anisotropic_dc",
+      "bytes_per_head_per_token": 292.0,
+      "wire_shape": [
+        2,
+        18688
+      ],
+      "sha256": "d79cbdab0276c228ed2812a90f135478673e048a56f6e90297f601e4985642ed",
+      "file": "manifold_2b2b_D512_standard_anisotropic_dc.bin"
+    },
+    {
+      "preset": "manifold_2b2b",
+      "head_dim": 512,
+      "case": "qwen25_bias_316",
+      "bytes_per_head_per_token": 292.0,
+      "wire_shape": [
+        2,
+        18688
+      ],
+      "sha256": "69c628912d7b15e0cde89393c09583508a6cdac4d6d3ed1fe14cef018c770add",
+      "file": "manifold_2b2b_D512_qwen25_bias_316.bin"
+    },
+    {
+      "preset": "manifold_2b2b",
+      "head_dim": 512,
+      "case": "all_zeros",
+      "bytes_per_head_per_token": 292.0,
+      "wire_shape": [
+        2,
+        18688
+      ],
+      "sha256": "85e118b2313facca4b108513d26c105785ef1617dc5f06e5efc18d7461217879",
+      "file": "manifold_2b2b_D512_all_zeros.bin"
+    },
+    {
+      "preset": "manifold_2b2b",
+      "head_dim": 512,
+      "case": "massive_sinks_0_3",
+      "bytes_per_head_per_token": 292.0,
+      "wire_shape": [
+        2,
+        18688
+      ],
+      "sha256": "3f6f252648a42af51a7ebad02f08d7389771f3c2ca813a2a048cdb081e7699fb",
+      "file": "manifold_2b2b_D512_massive_sinks_0_3.bin"
+    },
+    {
+      "preset": "manifold_2b2b",
+      "head_dim": 512,
+      "case": "needle_dc_gate_flip",
+      "bytes_per_head_per_token": 292.0,
+      "wire_shape": [
+        2,
+        18688
+      ],
+      "sha256": "71e6c48bc19c9b697e6b7e8925f5d49e7286ee4e820638939c988365003da292",
+      "file": "manifold_2b2b_D512_needle_dc_gate_flip.bin"
+    },
+    {
+      "preset": "manifold_3b2b",
+      "head_dim": 512,
+      "case": "standard_anisotropic_dc",
+      "bytes_per_head_per_token": 356.0,
+      "wire_shape": [
+        2,
+        22784
+      ],
+      "sha256": "0fecc5f8db4d9f1dc79d23844975c6f7410540edc24f7a11e6ac2882dfa5bd08",
+      "file": "manifold_3b2b_D512_standard_anisotropic_dc.bin"
+    },
+    {
+      "preset": "manifold_3b2b",
+      "head_dim": 512,
+      "case": "qwen25_bias_316",
+      "bytes_per_head_per_token": 356.0,
+      "wire_shape": [
+        2,
+        22784
+      ],
+      "sha256": "aeade66e1fd03248c19e915ebbc17f5f6428df85265e36b0423963394e2e5b71",
+      "file": "manifold_3b2b_D512_qwen25_bias_316.bin"
+    },
+    {
+      "preset": "manifold_3b2b",
+      "head_dim": 512,
+      "case": "all_zeros",
+      "bytes_per_head_per_token": 356.0,
+      "wire_shape": [
+        2,
+        22784
+      ],
+      "sha256": "0b09cbb12a5023da66532147fceedffd6d05a81152c5e4fa99a1f9765b27182a",
+      "file": "manifold_3b2b_D512_all_zeros.bin"
+    },
+    {
+      "preset": "manifold_3b2b",
+      "head_dim": 512,
+      "case": "massive_sinks_0_3",
+      "bytes_per_head_per_token": 356.0,
+      "wire_shape": [
+        2,
+        22784
+      ],
+      "sha256": "fa326f9118c5c5f5421316b312d03664c4ec6c82c0d575996502f0ac75c38a80",
+      "file": "manifold_3b2b_D512_massive_sinks_0_3.bin"
+    },
+    {
+      "preset": "manifold_3b2b",
+      "head_dim": 512,
+      "case": "needle_dc_gate_flip",
+      "bytes_per_head_per_token": 356.0,
+      "wire_shape": [
+        2,
+        22784
+      ],
+      "sha256": "90212bae46fdca2e8adc069fe7e62e9d8a2aae6a8329cdcc6387f2e2c1c9a2c7",
+      "file": "manifold_3b2b_D512_needle_dc_gate_flip.bin"
+    },
+    {
+      "preset": "manifold_3b3b",
+      "head_dim": 512,
+      "case": "standard_anisotropic_dc",
+      "bytes_per_head_per_token": 420.0,
+      "wire_shape": [
+        2,
+        26880
+      ],
+      "sha256": "ea18e58b36c8f2426962e91d02e358098a8d30638ec2f65a4469a81da8debcb3",
+      "file": "manifold_3b3b_D512_standard_anisotropic_dc.bin"
+    },
+    {
+      "preset": "manifold_3b3b",
+      "head_dim": 512,
+      "case": "qwen25_bias_316",
+      "bytes_per_head_per_token": 420.0,
+      "wire_shape": [
+        2,
+        26880
+      ],
+      "sha256": "9c2f3d1a147963aa13bc0dabe86dc49848b7315c566fb67321d852c06a24e7d7",
+      "file": "manifold_3b3b_D512_qwen25_bias_316.bin"
+    },
+    {
+      "preset": "manifold_3b3b",
+      "head_dim": 512,
+      "case": "all_zeros",
+      "bytes_per_head_per_token": 420.0,
+      "wire_shape": [
+        2,
+        26880
+      ],
+      "sha256": "414628ac616e2137a0caea88e2333862c07c57868c4b3e3cfc675ac80dfbc9f7",
+      "file": "manifold_3b3b_D512_all_zeros.bin"
+    },
+    {
+      "preset": "manifold_3b3b",
+      "head_dim": 512,
+      "case": "massive_sinks_0_3",
+      "bytes_per_head_per_token": 420.0,
+      "wire_shape": [
+        2,
+        26880
+      ],
+      "sha256": "7f6f39927eebbfb6b2cd6417b7134b6ee798145026e91a8e298542bc174c60f3",
+      "file": "manifold_3b3b_D512_massive_sinks_0_3.bin"
+    },
+    {
+      "preset": "manifold_3b3b",
+      "head_dim": 512,
+      "case": "needle_dc_gate_flip",
+      "bytes_per_head_per_token": 420.0,
+      "wire_shape": [
+        2,
+        26880
+      ],
+      "sha256": "69da7e2b41212ebf9970c470df0f667d2858525e22df62e4a1ef73a527691317",
+      "file": "manifold_3b3b_D512_needle_dc_gate_flip.bin"
+    },
+    {
+      "preset": "manifold_4b2b",
+      "head_dim": 512,
+      "case": "standard_anisotropic_dc",
+      "bytes_per_head_per_token": 420.0,
+      "wire_shape": [
+        2,
+        26880
+      ],
+      "sha256": "959287acbc7f52bd78591ad9944ceaa20e8132e6f6fe40ca0981e7d4331a2f2c",
+      "file": "manifold_4b2b_D512_standard_anisotropic_dc.bin"
+    },
+    {
+      "preset": "manifold_4b2b",
+      "head_dim": 512,
+      "case": "qwen25_bias_316",
+      "bytes_per_head_per_token": 420.0,
+      "wire_shape": [
+        2,
+        26880
+      ],
+      "sha256": "31537f845f442e1de5de5cc7e7c9d0ff3f6d87d66f944e61bb33057cc77be539",
+      "file": "manifold_4b2b_D512_qwen25_bias_316.bin"
+    },
+    {
+      "preset": "manifold_4b2b",
+      "head_dim": 512,
+      "case": "all_zeros",
+      "bytes_per_head_per_token": 420.0,
+      "wire_shape": [
+        2,
+        26880
+      ],
+      "sha256": "4bd053871c8365d8d6b34882fc8152f9d86cd0f8c606aa1e7b4859c9285d463c",
+      "file": "manifold_4b2b_D512_all_zeros.bin"
+    },
+    {
+      "preset": "manifold_4b2b",
+      "head_dim": 512,
+      "case": "massive_sinks_0_3",
+      "bytes_per_head_per_token": 420.0,
+      "wire_shape": [
+        2,
+        26880
+      ],
+      "sha256": "0d708155527f8cec034bf4a6308388aff6d353bcf9bda348c03b03c2549db0bc",
+      "file": "manifold_4b2b_D512_massive_sinks_0_3.bin"
+    },
+    {
+      "preset": "manifold_4b2b",
+      "head_dim": 512,
+      "case": "needle_dc_gate_flip",
+      "bytes_per_head_per_token": 420.0,
+      "wire_shape": [
+        2,
+        26880
+      ],
+      "sha256": "20e797e6f57c38cbbe55bf89c90303adb1543b193d8a2e2a436f9d7ab138883c",
+      "file": "manifold_4b2b_D512_needle_dc_gate_flip.bin"
+    },
+    {
+      "preset": "manifold_4b3b",
+      "head_dim": 512,
+      "case": "standard_anisotropic_dc",
+      "bytes_per_head_per_token": 484.0,
+      "wire_shape": [
+        2,
+        30976
+      ],
+      "sha256": "ec3367cfab319b1de4f7ec2c17162f2ab1893139302d0599753ae2ac49ef61a6",
+      "file": "manifold_4b3b_D512_standard_anisotropic_dc.bin"
+    },
+    {
+      "preset": "manifold_4b3b",
+      "head_dim": 512,
+      "case": "qwen25_bias_316",
+      "bytes_per_head_per_token": 484.0,
+      "wire_shape": [
+        2,
+        30976
+      ],
+      "sha256": "45e3046e554f7d6a848e870dc8851bb01686b012d9007d386c1e16434e7888b9",
+      "file": "manifold_4b3b_D512_qwen25_bias_316.bin"
+    },
+    {
+      "preset": "manifold_4b3b",
+      "head_dim": 512,
+      "case": "all_zeros",
+      "bytes_per_head_per_token": 484.0,
+      "wire_shape": [
+        2,
+        30976
+      ],
+      "sha256": "03b9c47b46a0593b1035f49b4cf75d2c06a9efe95222e4d4065aa50cf2e566aa",
+      "file": "manifold_4b3b_D512_all_zeros.bin"
+    },
+    {
+      "preset": "manifold_4b3b",
+      "head_dim": 512,
+      "case": "massive_sinks_0_3",
+      "bytes_per_head_per_token": 484.0,
+      "wire_shape": [
+        2,
+        30976
+      ],
+      "sha256": "4c31cd9dbddad48a6609282f231d867a34b2e8f63bd275fcfa1ae1ffd44b59d5",
+      "file": "manifold_4b3b_D512_massive_sinks_0_3.bin"
+    },
+    {
+      "preset": "manifold_4b3b",
+      "head_dim": 512,
+      "case": "needle_dc_gate_flip",
+      "bytes_per_head_per_token": 484.0,
+      "wire_shape": [
+        2,
+        30976
+      ],
+      "sha256": "3a942d808196fef3a102e1a57993ed646399f92311d1401cada3c5e89b1ae434",
+      "file": "manifold_4b3b_D512_needle_dc_gate_flip.bin"
+    },
+    {
+      "preset": "manifold_4b4b",
+      "head_dim": 512,
+      "case": "standard_anisotropic_dc",
+      "bytes_per_head_per_token": 548.0,
+      "wire_shape": [
+        2,
+        35072
+      ],
+      "sha256": "609a97c44fbbb90052ef1f729b7ab17957cad7c361ca3ea271b8ec8ae53aa83b",
+      "file": "manifold_4b4b_D512_standard_anisotropic_dc.bin"
+    },
+    {
+      "preset": "manifold_4b4b",
+      "head_dim": 512,
+      "case": "qwen25_bias_316",
+      "bytes_per_head_per_token": 548.0,
+      "wire_shape": [
+        2,
+        35072
+      ],
+      "sha256": "91eacb7fc95c588518891aaa8fb4e812436168d92c4d3186976262d515593dbb",
+      "file": "manifold_4b4b_D512_qwen25_bias_316.bin"
+    },
+    {
+      "preset": "manifold_4b4b",
+      "head_dim": 512,
+      "case": "all_zeros",
+      "bytes_per_head_per_token": 548.0,
+      "wire_shape": [
+        2,
+        35072
+      ],
+      "sha256": "779129d645089c469faa8a3e825d0692c422256199353b9a130b7f646f00bdec",
+      "file": "manifold_4b4b_D512_all_zeros.bin"
+    },
+    {
+      "preset": "manifold_4b4b",
+      "head_dim": 512,
+      "case": "massive_sinks_0_3",
+      "bytes_per_head_per_token": 548.0,
+      "wire_shape": [
+        2,
+        35072
+      ],
+      "sha256": "634afdf649fbeb9054a8c551d68fe5d920bf4c9c12315ec0023fd01c48e5aafe",
+      "file": "manifold_4b4b_D512_massive_sinks_0_3.bin"
+    },
+    {
+      "preset": "manifold_4b4b",
+      "head_dim": 512,
+      "case": "needle_dc_gate_flip",
+      "bytes_per_head_per_token": 548.0,
+      "wire_shape": [
+        2,
+        35072
+      ],
+      "sha256": "81d51374968b253e04b9a982b3e3562d7b9cf18d22f47080222f3fc8ba9e4c13",
+      "file": "manifold_4b4b_D512_needle_dc_gate_flip.bin"
+    },
+    {
+      "preset": "manifold_5b4b_fp16",
+      "head_dim": 512,
+      "case": "standard_anisotropic_dc",
+      "bytes_per_head_per_token": 612.0,
+      "wire_shape": [
+        2,
+        39168
+      ],
+      "sha256": "53c49f9ce5188c5257cc8f9d8c7a21ada3815bf7a089c53f3a16d778c1cf0441",
+      "file": "manifold_5b4b_fp16_D512_standard_anisotropic_dc.bin"
+    },
+    {
+      "preset": "manifold_5b4b_fp16",
+      "head_dim": 512,
+      "case": "qwen25_bias_316",
+      "bytes_per_head_per_token": 612.0,
+      "wire_shape": [
+        2,
+        39168
+      ],
+      "sha256": "4c71be176ac30b0a63534b9e5f9c7794c81a006cadcf3a5034ce9817a24251bd",
+      "file": "manifold_5b4b_fp16_D512_qwen25_bias_316.bin"
+    },
+    {
+      "preset": "manifold_5b4b_fp16",
+      "head_dim": 512,
+      "case": "all_zeros",
+      "bytes_per_head_per_token": 612.0,
+      "wire_shape": [
+        2,
+        39168
+      ],
+      "sha256": "8704feb9600dfe3415c4b847aeca6fefe8bc0d4554862e12c690da392fdb3d32",
+      "file": "manifold_5b4b_fp16_D512_all_zeros.bin"
+    },
+    {
+      "preset": "manifold_5b4b_fp16",
+      "head_dim": 512,
+      "case": "massive_sinks_0_3",
+      "bytes_per_head_per_token": 612.0,
+      "wire_shape": [
+        2,
+        39168
+      ],
+      "sha256": "84a33aded531bccf3415887cbc3f869e930fdc372203c0cab50ccef809570a1a",
+      "file": "manifold_5b4b_fp16_D512_massive_sinks_0_3.bin"
+    },
+    {
+      "preset": "manifold_5b4b_fp16",
+      "head_dim": 512,
+      "case": "needle_dc_gate_flip",
+      "bytes_per_head_per_token": 612.0,
+      "wire_shape": [
+        2,
+        39168
+      ],
+      "sha256": "601a24444ed45888e8ef823125d0af7bf15baec02b0cd4d7b72b57214173780b",
+      "file": "manifold_5b4b_fp16_D512_needle_dc_gate_flip.bin"
+    },
+    {
+      "preset": "manifold_5b5b_fp16",
+      "head_dim": 512,
+      "case": "standard_anisotropic_dc",
+      "bytes_per_head_per_token": 676.0,
+      "wire_shape": [
+        2,
+        43264
+      ],
+      "sha256": "e07c690661db90fb251db51bdcab0108c8b1a50e769b4e42c76ab81d606dd5cf",
+      "file": "manifold_5b5b_fp16_D512_standard_anisotropic_dc.bin"
+    },
+    {
+      "preset": "manifold_5b5b_fp16",
+      "head_dim": 512,
+      "case": "qwen25_bias_316",
+      "bytes_per_head_per_token": 676.0,
+      "wire_shape": [
+        2,
+        43264
+      ],
+      "sha256": "e98e62d9a1a72fd56d9f76b1fc498349c7a13d5ae764b96d7a33a0f2771f588a",
+      "file": "manifold_5b5b_fp16_D512_qwen25_bias_316.bin"
+    },
+    {
+      "preset": "manifold_5b5b_fp16",
+      "head_dim": 512,
+      "case": "all_zeros",
+      "bytes_per_head_per_token": 676.0,
+      "wire_shape": [
+        2,
+        43264
+      ],
+      "sha256": "0604222ecf401338bad3b01cc7642e346a740dae79cfe235e2241009684b5450",
+      "file": "manifold_5b5b_fp16_D512_all_zeros.bin"
+    },
+    {
+      "preset": "manifold_5b5b_fp16",
+      "head_dim": 512,
+      "case": "massive_sinks_0_3",
+      "bytes_per_head_per_token": 676.0,
+      "wire_shape": [
+        2,
+        43264
+      ],
+      "sha256": "872c7514212b2fc1cc0c366c51216e9f7cfddd91318c604f39eaf30178f82e23",
+      "file": "manifold_5b5b_fp16_D512_massive_sinks_0_3.bin"
+    },
+    {
+      "preset": "manifold_5b5b_fp16",
+      "head_dim": 512,
+      "case": "needle_dc_gate_flip",
+      "bytes_per_head_per_token": 676.0,
+      "wire_shape": [
+        2,
+        43264
+      ],
+      "sha256": "9c8566e001385892625973171a93c2627d9f73e650728e721a6ce527da66bd34",
+      "file": "manifold_5b5b_fp16_D512_needle_dc_gate_flip.bin"
+    }
+  ]
+}

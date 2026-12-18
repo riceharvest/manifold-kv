@@ -1,0 +1,42 @@
+{
+  "model": "Qwen/Qwen3.8-27B",
+  "seq_len": 2048,
+  "score_len": 512,
+  "num_docs": 3,
+  "sub_block": 64,
+  "lag": 64,
+  "nsink": 4,
+  "ref_ce": 1.7186718781789143,
+  "results": [
+    {
+      "arm": "bf16",
+      "family": "ref",
+      "bytes_per_head_per_token": 1024.0,
+      "compression_vs_bf16": 1.0,
+      "mean_kl": 0.0,
+      "mean_dce": 0.0,
+      "top1_pct": 100.0,
+      "elapsed_s": 1.1
+    },
+    {
+      "arm": "manifold_s4d_2b2b",
+      "family": "mkv_v3_s4d",
+      "bytes_per_head_per_token": 148.0,
+      "compression_vs_bf16": 6.919,
+      "mean_kl": 0.008129549057533344,
+      "mean_dce": 0.006319284439086914,
+      "top1_pct": 96.09375,
+      "elapsed_s": 1.32
+    },
+    {
+      "arm": "manifold_s4d_2b2b_vproj",
+      "family": "mkv_v3_s4d",
+      "bytes_per_head_per_token": 148.0,
+      "compression_vs_bf16": 6.919,
+      "mean_kl": 0.0071180279677112894,
+      "mean_dce": 0.004392703374226888,
+      "top1_pct": 97.00520833333333,
+      "elapsed_s": 1.24
+    }
+  ]
+}
