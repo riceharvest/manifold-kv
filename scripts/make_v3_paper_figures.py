@@ -470,6 +470,346 @@ def make_fig6_roofline():
     print("Wrote paper/figs/fig6_v3_highbatch_roofline.{pdf,png}")
 
 
+def make_fig7_xeserve_batch_scaling():
+    """Live 35B MoE (Qwen4-35B-A3B) empirical multi-slot batch decode scaling
+    at 64K, 128K, and 256K on 1x Intel Arc Pro B70 (30.30 GiB VRAM) in xe-serve.
+    """
+    d = json.loads((RES / "xe_serve_qwen4_kv_batch.json").read_text())
+    modes_data = d["modes"]
+
+    # Style specs (Okabe-Ito + crisp hierarchy: MKV solid, baselines dashed)
+    styles = [
+        ("manifold_2b", "MKV 2b", C_BLUE, "-", "o", 2.1, 4.8),
+        ("manifold_3b", "MKV 3b", C_SKY, "-", "D", 1.8, 4.2),
+        ("manifold_4b", "MKV 4b", C_TEAL, "-", "s", 2.0, 4.6),
+        ("manifold_5b", "MKV 5b", C_PURPLE, "-", "^", 1.8, 4.6),
+        ("int4", "INT4 KV", C_ORANGE, "--", "v", 1.5, 4.3),
+        ("int8", "INT8 KV", C_GRAY, "--", "P", 1.5, 4.3),
+        ("bf16", "BF16 KV", C_RED, ":", "X", 1.7, 5.2),
+    ]
+
+    depths = [
+        ("65536", "(a) 64K Context / User (65,536 tok)", 29, 645),
+        ("131072", "(b) 128K Context / User (131,072 tok)", 20, 520),
+        ("262144", "(c) 256K Context / User (262,144 tok)", 11.4, 385),
+    ]
+
+    fig, axes = plt.subplots(1, 3, figsize=(11.6, 3.85), dpi=300)
+
+    for ax, (depth_key, title, xmax, ymax) in zip(axes, depths):
+        bf16_info = modes_data["bf16"][depth_key]
+        bf16_peak = max(p["agg_tok_s"] for p in bf16_info["points"])
+        bf16_bmax = bf16_info["B_max"]
+
+        # Shaded VRAM-exceeded zone beyond BF16 B_max
+        ax.axvspan(bf16_bmax + 0.35, xmax, color="#f4f8fc", alpha=0.85, zorder=0)
+        ax.axvline(bf16_bmax, color=C_RED, ls=":", lw=1.0, alpha=0.65, zorder=1)
+
+        for key, label, col, ls, mk, lw, ms in styles:
+            if key not in modes_data or depth_key not in modes_data[key]:
+                continue
+            pts = modes_data[key][depth_key]["points"]
+            xs = [p["B"] for p in pts]
+            ys = [p["agg_tok_s"] for p in pts]
+            ax.plot(
+                xs,
+                ys,
+                linestyle=ls,
+                marker=mk,
+                color=col,
+                lw=lw,
+                ms=ms,
+                label=label,
+                zorder=5 if key.startswith("manifold") else 3,
+            )
+
+        # Clean callouts per panel
+        m2_pts = modes_data["manifold_2b"][depth_key]["points"]
+        m2_peak = max(m2_pts, key=lambda p: p["agg_tok_s"])
+        m2_bmax = modes_data["manifold_2b"][depth_key]["B_max"]
+        m4_pts = modes_data["manifold_4b"][depth_key]["points"]
+        m4_peak = max(m4_pts, key=lambda p: p["agg_tok_s"])
+        m4_bmax = modes_data["manifold_4b"][depth_key]["B_max"]
+
+        if depth_key == "65536":
+            ax.annotate(
+                f"BF16 wall\nB={bf16_bmax} ({bf16_peak:.0f} t/s)",
+                xy=(bf16_bmax, bf16_peak),
+                xytext=(bf16_bmax + 1.4, bf16_peak - 95),
+                fontsize=6.7,
+                fontweight="bold",
+                color=C_RED,
+                arrowprops=dict(arrowstyle="->", color=C_RED, lw=0.85),
+            )
+            ax.annotate(
+                f"MKV 2b: {m2_peak['agg_tok_s']:.0f} t/s\n({m2_peak['agg_tok_s']/bf16_peak:.2f}×, B={m2_bmax})",
+                xy=(m2_peak["B"], m2_peak["agg_tok_s"]),
+                xytext=(13.5, 565),
+                fontsize=6.9,
+                fontweight="bold",
+                color=C_BLUE,
+                arrowprops=dict(arrowstyle="->", color=C_BLUE, lw=0.9),
+            )
+            ax.annotate(
+                f"MKV 4b: {m4_peak['agg_tok_s']:.0f} t/s\n({m4_peak['agg_tok_s']/bf16_peak:.2f}×, B={m4_bmax})",
+                xy=(m4_peak["B"], m4_peak["agg_tok_s"]),
+                xytext=(19.2, 260),
+                fontsize=6.7,
+                fontweight="bold",
+                color=C_TEAL,
+                arrowprops=dict(arrowstyle="->", color=C_TEAL, lw=0.85),
+            )
+        elif depth_key == "131072":
+            ax.annotate(
+                f"BF16 wall\nB={bf16_bmax} ({bf16_peak:.0f} t/s)",
+                xy=(bf16_bmax, bf16_peak),
+                xytext=(bf16_bmax + 1.5, 85),
+                fontsize=6.7,
+                fontweight="bold",
+                color=C_RED,
+                arrowprops=dict(arrowstyle="->", color=C_RED, lw=0.85),
+            )
+            ax.annotate(
+                f"MKV 2b: {m2_peak['agg_tok_s']:.0f} t/s\n({m2_peak['agg_tok_s']/bf16_peak:.2f}×, $B_{{\\max}}$={m2_bmax})",
+                xy=(m2_peak["B"], m2_peak["agg_tok_s"]),
+                xytext=(6.2, 452),
+                fontsize=6.9,
+                fontweight="bold",
+                color=C_BLUE,
+                arrowprops=dict(arrowstyle="->", color=C_BLUE, lw=0.9),
+            )
+            ax.annotate(
+                f"MKV 4b: {m4_peak['agg_tok_s']:.0f} t/s\n(B={m4_bmax})",
+                xy=(m4_peak["B"], m4_peak["agg_tok_s"]),
+                xytext=(12.2, 195),
+                fontsize=6.7,
+                fontweight="bold",
+                color=C_TEAL,
+                arrowprops=dict(arrowstyle="->", color=C_TEAL, lw=0.85),
+            )
+        else:  # 262144
+            ax.annotate(
+                f"BF16 wall\nB=1 ({bf16_peak:.1f} t/s)",
+                xy=(1, bf16_peak),
+                xytext=(2.6, 42),
+                fontsize=6.7,
+                fontweight="bold",
+                color=C_RED,
+                arrowprops=dict(arrowstyle="->", color=C_RED, lw=0.85),
+            )
+            ax.annotate(
+                f"MKV 2b: {m2_peak['agg_tok_s']:.1f} t/s\n({m2_peak['agg_tok_s']/bf16_peak:.1f}× BF16, $B_{{\\max}}$={m2_bmax})",
+                xy=(m2_peak["B"], m2_peak["agg_tok_s"]),
+                xytext=(1.55, 344),
+                fontsize=6.8,
+                fontweight="bold",
+                color=C_BLUE,
+                arrowprops=dict(arrowstyle="->", color=C_BLUE, lw=0.9),
+            )
+            ax.annotate(
+                f"MKV 4b: {m4_peak['agg_tok_s']:.0f} t/s\n({m4_peak['agg_tok_s']/bf16_peak:.1f}×, B={m4_bmax})",
+                xy=(m4_peak["B"], m4_peak["agg_tok_s"]),
+                xytext=(6.6, 148),
+                fontsize=6.7,
+                fontweight="bold",
+                color=C_TEAL,
+                arrowprops=dict(arrowstyle="->", color=C_TEAL, lw=0.85),
+            )
+
+        ax.set_xlim(0.5, xmax)
+        ax.set_ylim(0, ymax + (15 if depth_key == "262144" else 0))
+        ax.set_xlabel("Concurrent Batch Size B (up to real 30.3 GiB $B_{\\max}$)")
+        if ax is axes[0]:
+            ax.set_ylabel("Aggregate Decode Throughput (tok/s)")
+        ax.set_title(title, pad=6)
+        ax.grid(True, ls=":", lw=0.45, alpha=0.55)
+
+    handles, labels = axes[0].get_legend_handles_labels()
+    fig.legend(
+        handles,
+        labels,
+        loc="upper center",
+        ncol=7,
+        frameon=True,
+        framealpha=0.96,
+        edgecolor="#cccccc",
+        bbox_to_anchor=(0.5, 0.995),
+    )
+    fig.tight_layout(rect=[0, 0, 1, 0.89])
+    for ext in ("pdf", "png"):
+        fig.savefig(FIGS / f"fig7_v3_batch_scaling_xeserve.{ext}", dpi=300)
+    plt.close(fig)
+    print("Wrote paper/figs/fig7_v3_batch_scaling_xeserve.{pdf,png}")
+
+
+def make_fig8_live_engines_e2e():
+    """3-panel cross-engine production verification & scaling figure:
+      (a) Live vLLM v1 (#72859) & SGLang 1.0 (#56384) E2E serving on L4 (sm_89)
+          across all 4 modes (5b5b, 4b4b, 2b2b, s4d_2b2b) vs BF16
+      (b) Blackwell sm_120 (96 GB) T=16K high-batch speedup vs Native FP8
+          across B=32, 128, 256 for vLLM & SGLang PR kernels
+      (c) TensorFold (#7178) sm_89 all-bit-width (2b, s4d_2b, 3b, 4b, 5b)
+          HBM decode bandwidth (GB/s) & SQNR (dB) at 262K x 256D (0 spills).
+    """
+    vllm_live = json.loads((RES / "pr_e2e_vllm_qwen25_opt.json").read_text())
+    sgl_live = json.loads((RES / "pr_e2e_sglang_qwen25.json").read_text())["arms"]
+    bw = json.loads((RES / "phase3_fp8mma_e8_blackwell_sm120.json").read_text())
+    eng = json.loads((RES / "phase5_engine_prs_blackwell_sm120.json").read_text())
+
+    vmap = {r["mode"]: r["decode_tok_s"] for r in vllm_live}
+    smap = {r["mode"]: r["decode_tok_s"] for r in sgl_live}
+
+    fig, axes = plt.subplots(1, 3, figsize=(11.8, 3.85), dpi=300)
+
+    # ── Panel (a): Live vLLM & SGLang E2E serving (Qwen2.5-1.5B, B=32, L=2048) ──
+    ax = axes[0]
+    modes = [
+        ("auto", "BF16\n(1.0× pool)"),
+        ("manifold_5b5b_fp16", "MKV 5b\n(3.0×)"),
+        ("manifold_4b4b", "MKV 4b\n(3.7×)"),
+        ("manifold_2b2b", "MKV 2b\n(6.8×)"),
+        ("manifold_s4d_2b2b", "S4D-2b\n(6.8×)"),
+    ]
+    x = np.arange(len(modes))
+    w = 0.36
+    v_vals = [vmap[m[0]] for m in modes]
+    s_vals = [smap[m[0]] for m in modes]
+
+    b1 = ax.bar(x - w / 2, v_vals, width=w, color=C_BLUE, edgecolor="black", lw=0.55, label="vLLM v1 (#72859)")
+    b2 = ax.bar(x + w / 2, s_vals, width=w, color=C_TEAL, edgecolor="black", lw=0.55, label="SGLang 1.0 (#56384)")
+
+    ax.axhline(v_vals[0], color=C_BLUE, ls="--", lw=0.85, alpha=0.55)
+    ax.axhline(s_vals[0], color=C_TEAL, ls=":", lw=0.95, alpha=0.65)
+
+    for i in range(1, len(modes)):
+        vp = (v_vals[i] / v_vals[0] - 1.0) * 100.0
+        sp = (s_vals[i] / s_vals[0] - 1.0) * 100.0
+        ax.text(
+            x[i] - w / 2 - 0.04,
+            v_vals[i] + 15,
+            f"+{vp:.1f}%",
+            ha="center",
+            va="bottom",
+            fontsize=6.1,
+            fontweight="bold",
+            color=C_BLUE,
+            bbox=dict(boxstyle="round,pad=0.10", fc="white", ec="none", alpha=0.80),
+        )
+        ax.text(
+            x[i] + w / 2 + 0.04,
+            s_vals[i] + 15,
+            f"+{sp:.1f}%",
+            ha="center",
+            va="bottom",
+            fontsize=6.1,
+            fontweight="bold",
+            color=C_TEAL,
+            bbox=dict(boxstyle="round,pad=0.10", fc="white", ec="none", alpha=0.80),
+        )
+
+    ax.text(x[0] - w / 2, v_vals[0] + 14, f"{v_vals[0]:.0f}", ha="center", va="bottom", fontsize=6.1, color="#333333")
+    ax.text(x[0] + w / 2, s_vals[0] + 14, f"{s_vals[0]:.0f}", ha="center", va="bottom", fontsize=6.1, color="#333333")
+
+    ax.set_xticks(x)
+    ax.set_xticklabels([m[1] for m in modes], fontsize=6.8)
+    ax.set_ylim(1000, 1740)
+    ax.set_ylabel("Live Decode Throughput (tok/s)")
+    ax.set_title("(a) Live E2E Serving (L4, B=32, L=2K)", pad=6)
+    ax.grid(True, axis="y", ls=":", lw=0.45, alpha=0.55)
+    ax.legend(loc="upper left", frameon=True, framealpha=0.93, fontsize=6.8)
+
+    # ── Panel (b): Blackwell sm_120 T=16K High-Batch Speedup vs Native FP8 ──
+    ax = axes[1]
+    fp8_by_b = {r["B"]: r["fp8_ms"] for r in bw["benchmarks"] if r["T"] == 16384}
+    bf16_by_b = {r["B"]: r["bf16_ms"] for r in bw["benchmarks"] if r["T"] == 16384}
+    v_by_b = {r["B"]: r for r in eng["vllm"]["benchmarks"] if r["T"] == 16384}
+    s_by_b = {r["B"]: r for r in eng["sglang"]["benchmarks"] if r["T"] == 16384}
+
+    bs = [32, 128, 256]
+    xb = np.arange(len(bs))
+    wb = 0.20
+
+    sp_v2b = [fp8_by_b[b] / v_by_b[b]["manifold_2b2b_auto_ms"] for b in bs]
+    sp_vs4d = [fp8_by_b[b] / v_by_b[b]["manifold_s4d_2b2b_auto_ms"] for b in bs]
+    sp_ss4d = [fp8_by_b[b] / s_by_b[b]["manifold_s4d_2b2b_new_auto_ms"] for b in bs]
+    sp_v4b = [fp8_by_b[b] / v_by_b[b]["manifold_4b4b_auto_ms"] for b in bs]
+
+    series = [
+        (-1.5 * wb, sp_v2b, C_BLUE, "vLLM 2b2b"),
+        (-0.5 * wb, sp_vs4d, C_TEAL, "vLLM S4D-2b"),
+        (0.5 * wb, sp_ss4d, C_SKY, "SGLang S4D-2b"),
+        (1.5 * wb, sp_v4b, C_PURPLE, "vLLM 4b4b"),
+    ]
+    for off, vals, col, lbl in series:
+        ax.bar(xb + off, vals, width=wb, color=col, edgecolor="black", lw=0.5, label=lbl)
+        for xi, v in zip(xb, vals):
+            ax.text(xi + off, v + 0.03, f"{v:.2f}×", ha="center", va="bottom", fontsize=5.8, fontweight="bold", rotation=90)
+
+    ax.axhline(1.0, color=C_GRAY, ls="--", lw=1.1, label="Native FP8 (1.00×)")
+    ax.set_xticks(xb)
+    ax.set_xticklabels([f"B={b}\n({b*16//1000 if b*16>=1000 else b*16}{'M' if b*16>=1000 else 'K'} KV)" if b < 100 else f"B={b}\n({b*16/1000:.1f}M KV)" for b in bs], fontsize=6.9)
+    ax.set_ylim(0, 2.25)
+    ax.set_ylabel("Decode Speedup vs. Native FP8 (×)")
+    ax.set_title("(b) Blackwell sm_120 PR Kernels (T=16K)", pad=6)
+    ax.grid(True, axis="y", ls=":", lw=0.45, alpha=0.55)
+    ax.legend(loc="upper right", ncol=2, frameon=True, framealpha=0.93, fontsize=6.2)
+
+    # ── Panel (c): TensorFold (#7178) sm_89 All-Bit-Width HBM Bandwidth & SQNR ──
+    ax = axes[2]
+    tf_labels = ["2b\n(64B)", "S4D-2b\n(64B)", "3b\n(96B)", "4b\n(128B)", "5b\n(160B)"]
+    tf_bw = [247.7, 224.0, 245.3, 243.6, 242.9]
+    tf_sqnr = [8.80, 9.49, 14.53, 20.26, 26.09]
+    tf_cols = [C_SKY, C_TEAL, C_BLUE, C_ORANGE, C_PURPLE]
+    xt = np.arange(len(tf_labels))
+
+    bars = ax.bar(xt, tf_bw, width=0.56, color=tf_cols, alpha=0.88, edgecolor="black", lw=0.55, label="HBM Decode BW (GB/s)")
+    for xi, v in zip(xt, tf_bw):
+        y_lbl = v - 14 if xi < 3 else (v - 14 if xi == 3 else 198)
+        ax.text(xi, y_lbl, f"{v:.0f}", ha="center", va="top", fontsize=6.6, fontweight="bold", color="white")
+    ax.set_ylim(0, 318)
+    ax.set_xticks(xt)
+    ax.set_xticklabels(tf_labels, fontsize=6.8)
+    ax.set_ylabel("Sustained HBM Bandwidth (GB/s)")
+    ax.set_title("(c) TensorFold sm_89 (262K×256D, 0 Spills)", pad=6)
+    ax.grid(True, axis="y", ls=":", lw=0.45, alpha=0.55)
+
+    ax2 = ax.twinx()
+    ax2.spines["top"].set_visible(False)
+    ax2.spines["right"].set_visible(True)
+    ax2.plot(xt, tf_sqnr, "-o", color=C_RED, lw=2.0, ms=5.2, zorder=6, label="SQNR (dB)")
+    for xi, sq in zip(xt, tf_sqnr):
+        dy = 1.45 if xi != 3 else -2.35
+        va = "bottom" if dy > 0 else "top"
+        ax2.text(
+            xi,
+            sq + dy,
+            f"{sq:.1f} dB",
+            ha="center",
+            va=va,
+            fontsize=6.3,
+            fontweight="bold",
+            color=C_RED,
+            zorder=7,
+            bbox=dict(boxstyle="round,pad=0.14", fc="white", ec="none", alpha=0.86),
+        )
+    ax2.set_ylim(0, 33.5)
+    ax2.set_ylabel("Reconstruction SQNR (dB)", color=C_RED)
+    ax2.tick_params(axis="y", labelcolor=C_RED)
+
+    # Combined legend for dual-axis panel (c)
+    h1, l1 = ax.get_legend_handles_labels()
+    h2, l2 = ax2.get_legend_handles_labels()
+    ax.legend(h1 + h2, l1 + l2, loc="upper left", frameon=True, framealpha=0.93, fontsize=6.4)
+
+    fig.tight_layout()
+    for ext in ("pdf", "png"):
+        fig.savefig(FIGS / f"fig8_v3_live_engines_e2e.{ext}", dpi=300)
+    plt.close(fig)
+    print("Wrote paper/figs/fig8_v3_live_engines_e2e.{pdf,png}")
+
+
 if __name__ == "__main__":
     make_fig5_pareto()
     make_fig6_roofline()
+    make_fig7_xeserve_batch_scaling()
+    make_fig8_live_engines_e2e()

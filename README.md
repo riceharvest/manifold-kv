@@ -18,7 +18,7 @@
 | :--- | :--- | :--- | :--- |
 | **vLLM** | [vllm-project/vllm#72859](https://github.com/vllm-project/vllm/pull/72859) | In-tree V1 backend (`manifold_s4d_2b2b`, `2b2b`, `4b4b`, `5b5b_fp16`), `head_size=512`, $O(N)$ prefix-sum subblock planner (`0` DC fallbacks), cached `R_v^T`, streaming 4-way planar FP16-LUT + `exp2`, SM-aware split-K, `sm_89+` FP8-MMA (`M≥32`), `BlockPool` tails | **Live L4 (`sm_89`, `Qwen2.5-1.5B` `B=32, L=2048`):** **all 4 modes beat BF16 FA2** (`+2.0%`–`+18.2%` decode, `3.02×`–`6.84×` pool, **`82/82` tests**); **Blackwell `sm_120`:** `T=16K, B=256`: `2b` `1.65 ms` (`1.67×`/FP8), `S4D` `1.86 ms` (`1.48×`), `4b` `2.27 ms` |
 | **SGLang** | [sgl-project/sglang#56384](https://github.com/sgl-project/sglang/pull/56384) | RadixAttention backend (`manifold_s4d_2b2b`, `2b2b`, `4b4b`, `5b5b_fp16`), `D=512`, full prefill+decode CUDA graphs + eager sink map, cached `R_v^T`, streaming 4-way FP16-LUT + `exp2`, SM-aware split-K, `sm_89+` FP8-MMA | **Live L4 (`sm_89`, `Qwen2.5-1.5B` `B=32, L=2048`):** **all 4 modes beat BF16 FlashInfer** (`+1.4%`–`+11.4%` decode, `2.95×`–`6.67×` pool, **`5/5` tests**); **Blackwell `sm_120`:** `S4D` `1.84 ms` (`1.49×`/FP8; `1.56 ms` prefetch), `4b` `2.23 ms` |
-| **xe-serve** | [SergiioB/xe-serve#99](https://github.com/SergiioB/xe-serve/pull/99) | `--kv-quant manifold_s4d2b`, **0-SLM** 16-lane `intel_sub_group_shuffle` BF16 decoders (`1 GRF/lane` 2b, `2 GRFs/lane` S4D-2b), $G$-safe packed-BF16 SLM LUTs (`3b..5b`), `k8v4` sync | **Intel Xe2 (`bmg_g21` & `bmg_g31` + SPIR-V):** **`48/48` (256-GRF) + `40/48` (128-GRF)** kernels pass hard **`0`-spill** CI gate; clean C++ Release build; bit-exact `256/256`-byte parity |
+| **xe-serve** | [SergiioB/xe-serve#99](https://github.com/SergiioB/xe-serve/pull/99) | `--kv-quant manifold_s4d2b`, **0-SLM** 16-lane `intel_sub_group_shuffle` BF16 decoders (`1 GRF/lane` 2b, `2 GRFs/lane` S4D-2b), $G$-safe packed-BF16 SLM LUTs (`3b..5b`), `k8v4` sync | **Intel Xe2 (`bmg_g21` & `bmg_g31` + SPIR-V):** **`48/48` (256-GRF) + `40/48` (128-GRF)** `0`-spill CI gate; **live `Qwen4-35B-A3B` 256K batch scaling:** `manifold_2b` **`336.8 tok/s` (`11.2×` BF16, `B_max=10`)**, `4b` **`250.9 tok/s` (`8.3×`)**, `5b` **`213.3 tok/s`** |
 | **TensorFold** | [ashhart/TensorFold#7178](https://github.com/ashhart/TensorFold/pull/7178) ([RFC #7177](https://github.com/ashhart/TensorFold/issues/7177)) | `Format.manifold_s4d_2b`, prepacked `kS4dShapes16Fp8` + 2-op SWAR sign spread (`1.96×` speedup), CUDA warp-register `WarpLutFp8<2..5>` & `WarpLutS4dFp8` (`16–24` regs) | **`nvcc` `sm_89` (`0` spills, 15 kernels, `262K×256D` HBM):** `2b` `247.7`, `s4d_2b` `224.0`, `3b` `245.3`, `4b` `243.6`, **`5b` `242.9 GB/s`** (`26.09 dB` SQNR); `Qwen2.5` `s4d_2b` `-42.1%` KL vs `2b` |
 | **llama.cpp** | [ggml-org/llama.cpp#34119](https://github.com/ggml-org/llama.cpp/pull/34119) | `GGML_TYPE_MKV2`/`MKV4`, vectorized `ggml_vec_dot_mkv{2,4}_f32` for **AVX-512**, **AVX2+FMA**, and **ARM64 NEON** (in-register LUTs, zero gathers) | **x86_64 AVX2+FMA:** **`10.91×`** `mkv2` / **`4.20×`** `mkv4` (`≤6.7e-6`); **live CPU `LFM3-1.7B`:** `mkv4` `12.40 tok/s` (`>` `q8_0` `12.11 tok/s`, exact `f16` token match); `Qwen3-4B` exact `f16` match |
 | **Strata** | [Niko1221/Strata#8855](https://github.com/Niko1221/Strata/pull/8855) | `--kv manifold_{2b,3b,4b,5b}` (FWHT-256 + Lloyd-Max) + exact 4-token FP16 sinks across CPU, CUDA, and SYCL | x86_64 CPU, RTX 3060 (`sm_86`), Intel Arc Pro B70 SYCL |
@@ -39,15 +39,35 @@
 - **Hardware-Fast `S4D-2b` & Algebraic `E8` Voronoi (`1.7B → 31.3B`, `D ∈ {128, 256, 512}`):** At identical `76/148/292 B/head/tok` budgets (`6.74×/6.92×/7.01×`), `S4D-2b` packs 4 signed coordinates per byte with a 1-KB FP8 / 2-KB FP16 L1 LUT (zero Viterbi DP, zero runtime lattice reductions) — beating 8D `E8`, v2 scalar, `TurboQuant-2b` (by **`19.7×` KL** on `Qwen3-30B-A3B`), and official 1024-state Viterbi **`SealKV`** (`Dao-AILab/sealkv-kv-quant-inference`) by **`1.61×` KL** on `Qwen3-8B` (`0.02054` vs. `0.03300`) and **`1.50×` KL** on `Qwen3-30B-A3B` (`0.01869` vs. `0.02802`), while scaling natively to `Qwen3.8-27B` (`D=256`: `0.00712`, `-32.7%` vs. scalar) and `Gemma-4-31B-it` (`D=512`: `0.45601`, `-12.9%` vs. scalar) where SealKV is unsupported (`D=128` hardcoded) and avoiding SealKV's **`1,237×` MSE collapse** (`122.13` vs. `0.0988`) under `Qwen2.5`'s `μ=+316` bias.
 - **Native FP8-MMA & 4-Way Planar Decode Beating Native `FP8` up to `B=1024`:** Verified on NVIDIA L4 (`sm_89`, `0` register spills) and 96 GB Blackwell RTX PRO 6000 (`sm_120`, `0` `compute-sanitizer` errors, `0.056%–0.171%` error at `bias=+316/-190`), beating native `FP8` by **`1.08×–2.22×`** across every HBM-bound batch up to `B=1024, T=16K` (`16.8M` active KV tokens where BF16 OOMs even on 96 GB VRAM), plus **150 SHA-256 golden cross-engine conformance vectors** ([results/conformance_v2/manifest.json](results/conformance_v2/manifest.json)). Full ledger: [results/paper_v3_findings.md](results/paper_v3_findings.md).
 
-### Live End-to-End Serving Across Production vLLM v1 & SGLang 1.0 (`Qwen/Qwen2.5-1.5B-Instruct`, `B=32, L=2048, +64`, Prefix/Radix Cache OFF, NVIDIA L4 `sm_89`)
+### Live End-to-End Serving & Cross-Engine Batch Scaling (`vLLM#72859`, `SGLang#56384`, `TensorFold#7178`, `xe-serve#99`)
 
-| `kv_cache_dtype` | vLLM KV Pool | vLLM Decode (`32×64`) | vLLM vs BF16 FA2 | SGLang KV Pool | SGLang Decode (`32×64`) | SGLang vs FlashInfer | Greedy `17*23` |
+<p align="center">
+  <img src="paper/figs/fig8_v3_live_engines_e2e.png" alt="Live Cross-Engine Serving (vLLM & SGLang), Blackwell sm_120 PR Scaling vs Native FP8, and TensorFold All-Bit-Width HBM Bandwidth" width="100%">
+</p>
+
+| `kv_cache_dtype` (`Qwen2.5-1.5B`, `B=32, L=2048, +64`, L4) | vLLM KV Pool | vLLM Decode (`32×64`) | vLLM vs BF16 FA2 | SGLang KV Pool | SGLang Decode (`32×64`) | SGLang vs FlashInfer | Greedy `17*23` |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | `auto` (BF16) | `561K` (`1.00×`) | `24.24 ms/st` (`1,320 t/s`) | `1.00×` | `539K` (`1.00×`) | `22.99 ms/st` (`1,392 t/s`) | `1.00×` | `391` |
 | **`manifold_5b5b_fp16`** | **`1.70M` (`3.02×`)** | **`23.66 ms/st` (`1,352 t/s`)** | **`+2.4%`** | **`1.59M` (`2.95×`)** | **`22.67 ms/st` (`1,412 t/s`)** | **`+1.4%`** | Exact match |
 | **`manifold_4b4b`** | **`2.08M` (`3.71×`)** | **`20.51 ms/st` (`1,560 t/s`)** | **`+18.2%`** | **`1.95M` (`3.62×`)** | **`21.73 ms/st` (`1,473 t/s`)** | **`+5.8%`** | Exact match |
 | **`manifold_2b2b`** | **`3.84M` (`6.84×`)** | **`22.79 ms/st` (`1,404 t/s`)** | **`+6.4%`** | **`3.60M` (`6.67×`)** | **`20.63 ms/st` (`1,551 t/s`)** | **`+11.4%`** | Exact match |
-| **`manifold_s4d_2b2b`** | **`3.84M` (`6.84×`)** | **`23.77 ms/st` (`1,346 t/s`)** | **`+2.0%`** | **`3.60M` (`6.67×`)** | **`22.43 ms/st` (`1,426 t/s`)** | **`+2.4%`** | Exact match |
+| **`manifold_s4d_2b2b`** | **`3.84M` (`6.84×`)** | **`23.77 ms/st` (`1,346 t/s`)** | **`+2.0%`** | **`3.60M` (`6.67×`)** | **`22.43 ms/st` (`1,426 t/s`)** | **`+2.5%`** | Exact match |
+
+### Live 35B MoE Multi-Slot Long-Context Batch Scaling (`Qwen4-35B-A3B` in `xe-serve`, 64K / 128K / 256K on Single 30.3 GiB Arc Pro B70)
+
+<p align="center">
+  <img src="paper/figs/fig7_v3_batch_scaling_xeserve.png" alt="Empirical Multi-Slot Batch Decode Scaling on Qwen4-35B-A3B across 64K, 128K, and 256K Contexts" width="100%">
+</p>
+
+| KV Quant Mode | 64K $B_{\max}$ | 64K Peak (`tok/s`) | 128K $B_{\max}$ | 128K Peak (`tok/s`) | 256K $B_{\max}$ | 256K Peak (`tok/s`) | 256K vs BF16 |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `bf16` | `7` | `208.8` | `3` | `161.8` | `1` | `30.1` | `1.0×` |
+| `int8` | `12` | `424.6` | `6` | `296.8` | `3` | `210.9` | `7.0×` |
+| `int4` | `18` | `343.1` | `10` | `290.0` | `5` | `199.6` | `6.6×` |
+| **`manifold_5b`** | **`16`** | **`384.9`** | **`9`** | **`305.3`** | **`5`** | **`213.3`** | **`7.1×`** (beats `int8`/`int4`) |
+| **`manifold_4b`** | **`19`** | **`418.4`** | **`11`** | **`327.6`** | **`6`** | **`250.9`** | **`8.3×`** |
+| **`manifold_3b`** | **`22`** | **`406.0`** | **`14`** | **`338.3`** | **`7`** | **`273.9`** | **`9.1×`** |
+| **`manifold_2b`** | **`27`** | **`579.8`** | **`18`** | **`465.3`** | **`10`** | **`336.8`** | **`11.2×`** (`10×` concurrency) |
 
 ---
 

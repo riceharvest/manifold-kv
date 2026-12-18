@@ -1,0 +1,1257 @@
+{
+  "depths": [
+    262144,
+    131072,
+    65536
+  ],
+  "max_seq": 262400,
+  "modes": {
+    "bf16": {
+      "262144": {
+        "B_max": 1,
+        "kv_gib_at_bmax": 5.21,
+        "total_vram_gib_at_bmax": 24.5,
+        "points": [
+          {
+            "B": 1,
+            "agg_tok_s": 30.08,
+            "user_tok_s": 30.08,
+            "step_ms": 33.25
+          }
+        ]
+      },
+      "131072": {
+        "B_max": 3,
+        "kv_gib_at_bmax": 7.91,
+        "total_vram_gib_at_bmax": 27.33,
+        "points": [
+          {
+            "B": 1,
+            "agg_tok_s": 30.92,
+            "user_tok_s": 30.92,
+            "step_ms": 32.34
+          },
+          {
+            "B": 2,
+            "agg_tok_s": 54.25,
+            "user_tok_s": 27.12,
+            "step_ms": 36.87
+          },
+          {
+            "B": 3,
+            "agg_tok_s": 161.8,
+            "user_tok_s": 53.93,
+            "step_ms": 18.54
+          }
+        ]
+      },
+      "65536": {
+        "B_max": 7,
+        "kv_gib_at_bmax": 9.43,
+        "total_vram_gib_at_bmax": 29.14,
+        "points": [
+          {
+            "B": 1,
+            "agg_tok_s": 28.24,
+            "user_tok_s": 28.24,
+            "step_ms": 35.41
+          },
+          {
+            "B": 2,
+            "agg_tok_s": 75.88,
+            "user_tok_s": 37.94,
+            "step_ms": 26.36
+          },
+          {
+            "B": 3,
+            "agg_tok_s": 65.95,
+            "user_tok_s": 21.98,
+            "step_ms": 45.49
+          },
+          {
+            "B": 4,
+            "agg_tok_s": 79.78,
+            "user_tok_s": 19.94,
+            "step_ms": 50.14
+          },
+          {
+            "B": 5,
+            "agg_tok_s": 156.57,
+            "user_tok_s": 31.31,
+            "step_ms": 31.94
+          },
+          {
+            "B": 6,
+            "agg_tok_s": 193.57,
+            "user_tok_s": 32.26,
+            "step_ms": 31.0
+          },
+          {
+            "B": 7,
+            "agg_tok_s": 208.83,
+            "user_tok_s": 29.83,
+            "step_ms": 33.52
+          }
+        ]
+      }
+    },
+    "int8": {
+      "262144": {
+        "B_max": 3,
+        "kv_gib_at_bmax": 8.38,
+        "total_vram_gib_at_bmax": 27.8,
+        "points": [
+          {
+            "B": 1,
+            "agg_tok_s": 83.85,
+            "user_tok_s": 83.85,
+            "step_ms": 11.93
+          },
+          {
+            "B": 2,
+            "agg_tok_s": 152.96,
+            "user_tok_s": 76.48,
+            "step_ms": 13.08
+          },
+          {
+            "B": 3,
+            "agg_tok_s": 210.94,
+            "user_tok_s": 70.31,
+            "step_ms": 14.22
+          }
+        ]
+      },
+      "131072": {
+        "B_max": 6,
+        "kv_gib_at_bmax": 8.55,
+        "total_vram_gib_at_bmax": 28.19,
+        "points": [
+          {
+            "B": 1,
+            "agg_tok_s": 110.57,
+            "user_tok_s": 110.57,
+            "step_ms": 9.04
+          },
+          {
+            "B": 2,
+            "agg_tok_s": 90.03,
+            "user_tok_s": 45.01,
+            "step_ms": 22.22
+          },
+          {
+            "B": 3,
+            "agg_tok_s": 193.85,
+            "user_tok_s": 64.62,
+            "step_ms": 15.48
+          },
+          {
+            "B": 4,
+            "agg_tok_s": 205.21,
+            "user_tok_s": 51.3,
+            "step_ms": 19.49
+          },
+          {
+            "B": 5,
+            "agg_tok_s": 257.79,
+            "user_tok_s": 51.56,
+            "step_ms": 19.4
+          },
+          {
+            "B": 6,
+            "agg_tok_s": 296.82,
+            "user_tok_s": 49.47,
+            "step_ms": 20.21
+          }
+        ]
+      },
+      "65536": {
+        "B_max": 12,
+        "kv_gib_at_bmax": 9.14,
+        "total_vram_gib_at_bmax": 29.2,
+        "points": [
+          {
+            "B": 1,
+            "agg_tok_s": 110.22,
+            "user_tok_s": 110.22,
+            "step_ms": 9.07
+          },
+          {
+            "B": 2,
+            "agg_tok_s": 140.86,
+            "user_tok_s": 70.43,
+            "step_ms": 14.2
+          },
+          {
+            "B": 3,
+            "agg_tok_s": 199.79,
+            "user_tok_s": 66.6,
+            "step_ms": 15.02
+          },
+          {
+            "B": 4,
+            "agg_tok_s": 267.45,
+            "user_tok_s": 66.86,
+            "step_ms": 14.96
+          },
+          {
+            "B": 5,
+            "agg_tok_s": 268.67,
+            "user_tok_s": 53.73,
+            "step_ms": 18.61
+          },
+          {
+            "B": 6,
+            "agg_tok_s": 295.92,
+            "user_tok_s": 49.32,
+            "step_ms": 20.28
+          },
+          {
+            "B": 7,
+            "agg_tok_s": 315.69,
+            "user_tok_s": 45.1,
+            "step_ms": 22.17
+          },
+          {
+            "B": 8,
+            "agg_tok_s": 376.4,
+            "user_tok_s": 47.05,
+            "step_ms": 21.25
+          },
+          {
+            "B": 10,
+            "agg_tok_s": 424.6,
+            "user_tok_s": 42.46,
+            "step_ms": 23.55
+          },
+          {
+            "B": 12,
+            "agg_tok_s": 409.94,
+            "user_tok_s": 34.16,
+            "step_ms": 29.27
+          }
+        ]
+      }
+    },
+    "manifold_5b": {
+      "262144": {
+        "B_max": 5,
+        "kv_gib_at_bmax": 9.28,
+        "total_vram_gib_at_bmax": 28.84,
+        "points": [
+          {
+            "B": 1,
+            "agg_tok_s": 84.77,
+            "user_tok_s": 84.77,
+            "step_ms": 11.8
+          },
+          {
+            "B": 2,
+            "agg_tok_s": 139.04,
+            "user_tok_s": 69.52,
+            "step_ms": 14.38
+          },
+          {
+            "B": 3,
+            "agg_tok_s": 184.46,
+            "user_tok_s": 61.49,
+            "step_ms": 16.26
+          },
+          {
+            "B": 4,
+            "agg_tok_s": 205.83,
+            "user_tok_s": 51.46,
+            "step_ms": 19.43
+          },
+          {
+            "B": 5,
+            "agg_tok_s": 213.35,
+            "user_tok_s": 42.67,
+            "step_ms": 23.44
+          }
+        ]
+      },
+      "131072": {
+        "B_max": 9,
+        "kv_gib_at_bmax": 8.61,
+        "total_vram_gib_at_bmax": 28.46,
+        "points": [
+          {
+            "B": 1,
+            "agg_tok_s": 88.61,
+            "user_tok_s": 88.61,
+            "step_ms": 11.29
+          },
+          {
+            "B": 2,
+            "agg_tok_s": 146.42,
+            "user_tok_s": 73.21,
+            "step_ms": 13.66
+          },
+          {
+            "B": 3,
+            "agg_tok_s": 191.95,
+            "user_tok_s": 63.98,
+            "step_ms": 15.63
+          },
+          {
+            "B": 4,
+            "agg_tok_s": 228.72,
+            "user_tok_s": 57.18,
+            "step_ms": 17.49
+          },
+          {
+            "B": 5,
+            "agg_tok_s": 235.25,
+            "user_tok_s": 47.05,
+            "step_ms": 21.25
+          },
+          {
+            "B": 6,
+            "agg_tok_s": 251.16,
+            "user_tok_s": 41.86,
+            "step_ms": 23.89
+          },
+          {
+            "B": 7,
+            "agg_tok_s": 300.01,
+            "user_tok_s": 42.86,
+            "step_ms": 23.33
+          },
+          {
+            "B": 8,
+            "agg_tok_s": 305.33,
+            "user_tok_s": 38.17,
+            "step_ms": 26.2
+          },
+          {
+            "B": 9,
+            "agg_tok_s": 259.3,
+            "user_tok_s": 28.81,
+            "step_ms": 34.71
+          }
+        ]
+      },
+      "65536": {
+        "B_max": 16,
+        "kv_gib_at_bmax": 8.44,
+        "total_vram_gib_at_bmax": 28.78,
+        "points": [
+          {
+            "B": 1,
+            "agg_tok_s": 90.68,
+            "user_tok_s": 90.68,
+            "step_ms": 11.03
+          },
+          {
+            "B": 2,
+            "agg_tok_s": 152.15,
+            "user_tok_s": 76.08,
+            "step_ms": 13.14
+          },
+          {
+            "B": 3,
+            "agg_tok_s": 192.13,
+            "user_tok_s": 64.04,
+            "step_ms": 15.61
+          },
+          {
+            "B": 4,
+            "agg_tok_s": 229.98,
+            "user_tok_s": 57.49,
+            "step_ms": 17.39
+          },
+          {
+            "B": 5,
+            "agg_tok_s": 229.12,
+            "user_tok_s": 45.82,
+            "step_ms": 21.82
+          },
+          {
+            "B": 6,
+            "agg_tok_s": 275.15,
+            "user_tok_s": 45.86,
+            "step_ms": 21.81
+          },
+          {
+            "B": 7,
+            "agg_tok_s": 299.41,
+            "user_tok_s": 42.77,
+            "step_ms": 23.38
+          },
+          {
+            "B": 8,
+            "agg_tok_s": 318.11,
+            "user_tok_s": 39.76,
+            "step_ms": 25.15
+          },
+          {
+            "B": 10,
+            "agg_tok_s": 311.21,
+            "user_tok_s": 31.12,
+            "step_ms": 32.13
+          },
+          {
+            "B": 12,
+            "agg_tok_s": 331.42,
+            "user_tok_s": 27.62,
+            "step_ms": 36.21
+          },
+          {
+            "B": 14,
+            "agg_tok_s": 324.24,
+            "user_tok_s": 23.16,
+            "step_ms": 43.18
+          },
+          {
+            "B": 16,
+            "agg_tok_s": 384.93,
+            "user_tok_s": 24.06,
+            "step_ms": 41.57
+          }
+        ]
+      }
+    },
+    "int4": {
+      "262144": {
+        "B_max": 5,
+        "kv_gib_at_bmax": 8.3,
+        "total_vram_gib_at_bmax": 27.87,
+        "points": [
+          {
+            "B": 1,
+            "agg_tok_s": 101.54,
+            "user_tok_s": 101.54,
+            "step_ms": 9.85
+          },
+          {
+            "B": 2,
+            "agg_tok_s": 136.48,
+            "user_tok_s": 68.24,
+            "step_ms": 14.65
+          },
+          {
+            "B": 3,
+            "agg_tok_s": 162.78,
+            "user_tok_s": 54.26,
+            "step_ms": 18.43
+          },
+          {
+            "B": 4,
+            "agg_tok_s": 184.14,
+            "user_tok_s": 46.04,
+            "step_ms": 21.72
+          },
+          {
+            "B": 5,
+            "agg_tok_s": 199.55,
+            "user_tok_s": 39.91,
+            "step_ms": 25.06
+          }
+        ]
+      },
+      "131072": {
+        "B_max": 10,
+        "kv_gib_at_bmax": 8.79,
+        "total_vram_gib_at_bmax": 28.71,
+        "points": [
+          {
+            "B": 1,
+            "agg_tok_s": 113.06,
+            "user_tok_s": 113.06,
+            "step_ms": 8.84
+          },
+          {
+            "B": 2,
+            "agg_tok_s": 143.43,
+            "user_tok_s": 71.72,
+            "step_ms": 13.94
+          },
+          {
+            "B": 3,
+            "agg_tok_s": 194.31,
+            "user_tok_s": 64.77,
+            "step_ms": 15.44
+          },
+          {
+            "B": 4,
+            "agg_tok_s": 222.26,
+            "user_tok_s": 55.57,
+            "step_ms": 18.0
+          },
+          {
+            "B": 5,
+            "agg_tok_s": 244.15,
+            "user_tok_s": 48.83,
+            "step_ms": 20.48
+          },
+          {
+            "B": 6,
+            "agg_tok_s": 252.99,
+            "user_tok_s": 42.17,
+            "step_ms": 23.72
+          },
+          {
+            "B": 7,
+            "agg_tok_s": 267.45,
+            "user_tok_s": 38.21,
+            "step_ms": 26.17
+          },
+          {
+            "B": 8,
+            "agg_tok_s": 290.03,
+            "user_tok_s": 36.25,
+            "step_ms": 27.58
+          },
+          {
+            "B": 10,
+            "agg_tok_s": 266.23,
+            "user_tok_s": 26.62,
+            "step_ms": 37.56
+          }
+        ]
+      },
+      "65536": {
+        "B_max": 18,
+        "kv_gib_at_bmax": 8.79,
+        "total_vram_gib_at_bmax": 29.27,
+        "points": [
+          {
+            "B": 1,
+            "agg_tok_s": 101.98,
+            "user_tok_s": 101.98,
+            "step_ms": 9.81
+          },
+          {
+            "B": 2,
+            "agg_tok_s": 153.71,
+            "user_tok_s": 76.86,
+            "step_ms": 13.01
+          },
+          {
+            "B": 3,
+            "agg_tok_s": 203.72,
+            "user_tok_s": 67.91,
+            "step_ms": 14.73
+          },
+          {
+            "B": 4,
+            "agg_tok_s": 214.93,
+            "user_tok_s": 53.73,
+            "step_ms": 18.61
+          },
+          {
+            "B": 5,
+            "agg_tok_s": 252.94,
+            "user_tok_s": 50.59,
+            "step_ms": 19.77
+          },
+          {
+            "B": 6,
+            "agg_tok_s": 263.56,
+            "user_tok_s": 43.93,
+            "step_ms": 22.77
+          },
+          {
+            "B": 7,
+            "agg_tok_s": 297.79,
+            "user_tok_s": 42.54,
+            "step_ms": 23.51
+          },
+          {
+            "B": 8,
+            "agg_tok_s": 292.5,
+            "user_tok_s": 36.56,
+            "step_ms": 27.35
+          },
+          {
+            "B": 10,
+            "agg_tok_s": 282.03,
+            "user_tok_s": 28.2,
+            "step_ms": 35.46
+          },
+          {
+            "B": 12,
+            "agg_tok_s": 283.21,
+            "user_tok_s": 23.6,
+            "step_ms": 42.37
+          },
+          {
+            "B": 14,
+            "agg_tok_s": 313.33,
+            "user_tok_s": 22.38,
+            "step_ms": 44.68
+          },
+          {
+            "B": 16,
+            "agg_tok_s": 343.15,
+            "user_tok_s": 21.45,
+            "step_ms": 46.63
+          },
+          {
+            "B": 18,
+            "agg_tok_s": 342.79,
+            "user_tok_s": 19.04,
+            "step_ms": 52.51
+          }
+        ]
+      }
+    },
+    "manifold_4b": {
+      "262144": {
+        "B_max": 6,
+        "kv_gib_at_bmax": 9.26,
+        "total_vram_gib_at_bmax": 28.89,
+        "points": [
+          {
+            "B": 1,
+            "agg_tok_s": 92.79,
+            "user_tok_s": 92.79,
+            "step_ms": 10.78
+          },
+          {
+            "B": 2,
+            "agg_tok_s": 146.61,
+            "user_tok_s": 73.31,
+            "step_ms": 13.64
+          },
+          {
+            "B": 3,
+            "agg_tok_s": 190.76,
+            "user_tok_s": 63.59,
+            "step_ms": 15.73
+          },
+          {
+            "B": 4,
+            "agg_tok_s": 208.63,
+            "user_tok_s": 52.16,
+            "step_ms": 19.17
+          },
+          {
+            "B": 5,
+            "agg_tok_s": 216.69,
+            "user_tok_s": 43.34,
+            "step_ms": 23.07
+          },
+          {
+            "B": 6,
+            "agg_tok_s": 250.87,
+            "user_tok_s": 41.81,
+            "step_ms": 23.92
+          }
+        ]
+      },
+      "131072": {
+        "B_max": 11,
+        "kv_gib_at_bmax": 8.81,
+        "total_vram_gib_at_bmax": 28.8,
+        "points": [
+          {
+            "B": 1,
+            "agg_tok_s": 98.22,
+            "user_tok_s": 98.22,
+            "step_ms": 10.18
+          },
+          {
+            "B": 2,
+            "agg_tok_s": 154.46,
+            "user_tok_s": 77.23,
+            "step_ms": 12.95
+          },
+          {
+            "B": 3,
+            "agg_tok_s": 208.8,
+            "user_tok_s": 69.6,
+            "step_ms": 14.37
+          },
+          {
+            "B": 4,
+            "agg_tok_s": 236.41,
+            "user_tok_s": 59.1,
+            "step_ms": 16.92
+          },
+          {
+            "B": 5,
+            "agg_tok_s": 257.39,
+            "user_tok_s": 51.48,
+            "step_ms": 19.43
+          },
+          {
+            "B": 6,
+            "agg_tok_s": 291.57,
+            "user_tok_s": 48.6,
+            "step_ms": 20.58
+          },
+          {
+            "B": 7,
+            "agg_tok_s": 310.16,
+            "user_tok_s": 44.31,
+            "step_ms": 22.57
+          },
+          {
+            "B": 8,
+            "agg_tok_s": 326.09,
+            "user_tok_s": 40.76,
+            "step_ms": 24.53
+          },
+          {
+            "B": 10,
+            "agg_tok_s": 299.64,
+            "user_tok_s": 29.96,
+            "step_ms": 33.37
+          },
+          {
+            "B": 11,
+            "agg_tok_s": 327.64,
+            "user_tok_s": 29.79,
+            "step_ms": 33.57
+          }
+        ]
+      },
+      "65536": {
+        "B_max": 19,
+        "kv_gib_at_bmax": 8.54,
+        "total_vram_gib_at_bmax": 29.09,
+        "points": [
+          {
+            "B": 1,
+            "agg_tok_s": 98.48,
+            "user_tok_s": 98.48,
+            "step_ms": 10.15
+          },
+          {
+            "B": 2,
+            "agg_tok_s": 167.45,
+            "user_tok_s": 83.73,
+            "step_ms": 11.94
+          },
+          {
+            "B": 3,
+            "agg_tok_s": 207.32,
+            "user_tok_s": 69.11,
+            "step_ms": 14.47
+          },
+          {
+            "B": 4,
+            "agg_tok_s": 237.5,
+            "user_tok_s": 59.38,
+            "step_ms": 16.84
+          },
+          {
+            "B": 5,
+            "agg_tok_s": 253.61,
+            "user_tok_s": 50.72,
+            "step_ms": 19.72
+          },
+          {
+            "B": 6,
+            "agg_tok_s": 293.31,
+            "user_tok_s": 48.89,
+            "step_ms": 20.46
+          },
+          {
+            "B": 7,
+            "agg_tok_s": 310.09,
+            "user_tok_s": 44.3,
+            "step_ms": 22.57
+          },
+          {
+            "B": 8,
+            "agg_tok_s": 338.46,
+            "user_tok_s": 42.31,
+            "step_ms": 23.64
+          },
+          {
+            "B": 10,
+            "agg_tok_s": 315.98,
+            "user_tok_s": 31.6,
+            "step_ms": 31.65
+          },
+          {
+            "B": 12,
+            "agg_tok_s": 327.33,
+            "user_tok_s": 27.28,
+            "step_ms": 36.66
+          },
+          {
+            "B": 14,
+            "agg_tok_s": 357.2,
+            "user_tok_s": 25.51,
+            "step_ms": 39.19
+          },
+          {
+            "B": 16,
+            "agg_tok_s": 391.85,
+            "user_tok_s": 24.49,
+            "step_ms": 40.83
+          },
+          {
+            "B": 19,
+            "agg_tok_s": 418.38,
+            "user_tok_s": 22.02,
+            "step_ms": 45.41
+          }
+        ]
+      }
+    },
+    "manifold_3b": {
+      "262144": {
+        "B_max": 7,
+        "kv_gib_at_bmax": 8.61,
+        "total_vram_gib_at_bmax": 28.32,
+        "points": [
+          {
+            "B": 1,
+            "agg_tok_s": 88.42,
+            "user_tok_s": 88.42,
+            "step_ms": 11.31
+          },
+          {
+            "B": 2,
+            "agg_tok_s": 140.5,
+            "user_tok_s": 70.25,
+            "step_ms": 14.24
+          },
+          {
+            "B": 3,
+            "agg_tok_s": 179.63,
+            "user_tok_s": 59.88,
+            "step_ms": 16.7
+          },
+          {
+            "B": 4,
+            "agg_tok_s": 214.5,
+            "user_tok_s": 53.63,
+            "step_ms": 18.65
+          },
+          {
+            "B": 5,
+            "agg_tok_s": 207.48,
+            "user_tok_s": 41.5,
+            "step_ms": 24.1
+          },
+          {
+            "B": 6,
+            "agg_tok_s": 233.96,
+            "user_tok_s": 38.99,
+            "step_ms": 25.65
+          },
+          {
+            "B": 7,
+            "agg_tok_s": 273.93,
+            "user_tok_s": 39.13,
+            "step_ms": 25.55
+          }
+        ]
+      },
+      "131072": {
+        "B_max": 14,
+        "kv_gib_at_bmax": 9.02,
+        "total_vram_gib_at_bmax": 29.22,
+        "points": [
+          {
+            "B": 1,
+            "agg_tok_s": 96.85,
+            "user_tok_s": 96.85,
+            "step_ms": 10.33
+          },
+          {
+            "B": 2,
+            "agg_tok_s": 166.96,
+            "user_tok_s": 83.48,
+            "step_ms": 11.98
+          },
+          {
+            "B": 3,
+            "agg_tok_s": 200.44,
+            "user_tok_s": 66.81,
+            "step_ms": 14.97
+          },
+          {
+            "B": 4,
+            "agg_tok_s": 225.17,
+            "user_tok_s": 56.29,
+            "step_ms": 17.76
+          },
+          {
+            "B": 5,
+            "agg_tok_s": 225.81,
+            "user_tok_s": 45.16,
+            "step_ms": 22.14
+          },
+          {
+            "B": 6,
+            "agg_tok_s": 276.24,
+            "user_tok_s": 46.04,
+            "step_ms": 21.72
+          },
+          {
+            "B": 7,
+            "agg_tok_s": 278.74,
+            "user_tok_s": 39.82,
+            "step_ms": 25.11
+          },
+          {
+            "B": 8,
+            "agg_tok_s": 329.54,
+            "user_tok_s": 41.19,
+            "step_ms": 24.28
+          },
+          {
+            "B": 10,
+            "agg_tok_s": 290.05,
+            "user_tok_s": 29.0,
+            "step_ms": 34.48
+          },
+          {
+            "B": 12,
+            "agg_tok_s": 338.33,
+            "user_tok_s": 28.19,
+            "step_ms": 35.47
+          },
+          {
+            "B": 14,
+            "agg_tok_s": 337.89,
+            "user_tok_s": 24.14,
+            "step_ms": 41.43
+          }
+        ]
+      },
+      "65536": {
+        "B_max": 22,
+        "kv_gib_at_bmax": 8.17,
+        "total_vram_gib_at_bmax": 28.93,
+        "points": [
+          {
+            "B": 1,
+            "agg_tok_s": 98.78,
+            "user_tok_s": 98.78,
+            "step_ms": 10.12
+          },
+          {
+            "B": 2,
+            "agg_tok_s": 159.83,
+            "user_tok_s": 79.92,
+            "step_ms": 12.51
+          },
+          {
+            "B": 3,
+            "agg_tok_s": 196.25,
+            "user_tok_s": 65.42,
+            "step_ms": 15.29
+          },
+          {
+            "B": 4,
+            "agg_tok_s": 243.22,
+            "user_tok_s": 60.81,
+            "step_ms": 16.45
+          },
+          {
+            "B": 5,
+            "agg_tok_s": 247.5,
+            "user_tok_s": 49.5,
+            "step_ms": 20.2
+          },
+          {
+            "B": 6,
+            "agg_tok_s": 283.46,
+            "user_tok_s": 47.24,
+            "step_ms": 21.17
+          },
+          {
+            "B": 7,
+            "agg_tok_s": 314.11,
+            "user_tok_s": 44.87,
+            "step_ms": 22.29
+          },
+          {
+            "B": 8,
+            "agg_tok_s": 322.61,
+            "user_tok_s": 40.33,
+            "step_ms": 24.8
+          },
+          {
+            "B": 10,
+            "agg_tok_s": 307.7,
+            "user_tok_s": 30.77,
+            "step_ms": 32.5
+          },
+          {
+            "B": 12,
+            "agg_tok_s": 333.24,
+            "user_tok_s": 27.77,
+            "step_ms": 36.01
+          },
+          {
+            "B": 14,
+            "agg_tok_s": 357.32,
+            "user_tok_s": 25.52,
+            "step_ms": 39.18
+          },
+          {
+            "B": 16,
+            "agg_tok_s": 389.39,
+            "user_tok_s": 24.34,
+            "step_ms": 41.09
+          },
+          {
+            "B": 20,
+            "agg_tok_s": 402.93,
+            "user_tok_s": 20.15,
+            "step_ms": 49.64
+          },
+          {
+            "B": 22,
+            "agg_tok_s": 406.0,
+            "user_tok_s": 18.45,
+            "step_ms": 54.19
+          }
+        ]
+      }
+    },
+    "manifold_2b": {
+      "262144": {
+        "B_max": 10,
+        "kv_gib_at_bmax": 9.18,
+        "total_vram_gib_at_bmax": 29.1,
+        "points": [
+          {
+            "B": 1,
+            "agg_tok_s": 88.46,
+            "user_tok_s": 88.46,
+            "step_ms": 11.3
+          },
+          {
+            "B": 2,
+            "agg_tok_s": 150.51,
+            "user_tok_s": 75.25,
+            "step_ms": 13.29
+          },
+          {
+            "B": 3,
+            "agg_tok_s": 195.35,
+            "user_tok_s": 65.12,
+            "step_ms": 15.36
+          },
+          {
+            "B": 4,
+            "agg_tok_s": 228.44,
+            "user_tok_s": 57.11,
+            "step_ms": 17.51
+          },
+          {
+            "B": 5,
+            "agg_tok_s": 285.99,
+            "user_tok_s": 57.2,
+            "step_ms": 17.48
+          },
+          {
+            "B": 6,
+            "agg_tok_s": 336.84,
+            "user_tok_s": 56.14,
+            "step_ms": 17.81
+          },
+          {
+            "B": 7,
+            "agg_tok_s": 324.72,
+            "user_tok_s": 46.39,
+            "step_ms": 21.56
+          },
+          {
+            "B": 8,
+            "agg_tok_s": 325.26,
+            "user_tok_s": 40.66,
+            "step_ms": 24.6
+          },
+          {
+            "B": 10,
+            "agg_tok_s": 317.91,
+            "user_tok_s": 31.79,
+            "step_ms": 31.46
+          }
+        ]
+      },
+      "131072": {
+        "B_max": 18,
+        "kv_gib_at_bmax": 8.79,
+        "total_vram_gib_at_bmax": 29.27,
+        "points": [
+          {
+            "B": 1,
+            "agg_tok_s": 103.46,
+            "user_tok_s": 103.46,
+            "step_ms": 9.67
+          },
+          {
+            "B": 2,
+            "agg_tok_s": 161.77,
+            "user_tok_s": 80.88,
+            "step_ms": 12.36
+          },
+          {
+            "B": 3,
+            "agg_tok_s": 192.11,
+            "user_tok_s": 64.04,
+            "step_ms": 15.62
+          },
+          {
+            "B": 4,
+            "agg_tok_s": 239.11,
+            "user_tok_s": 59.78,
+            "step_ms": 16.73
+          },
+          {
+            "B": 5,
+            "agg_tok_s": 262.67,
+            "user_tok_s": 52.53,
+            "step_ms": 19.04
+          },
+          {
+            "B": 6,
+            "agg_tok_s": 307.53,
+            "user_tok_s": 51.26,
+            "step_ms": 19.51
+          },
+          {
+            "B": 7,
+            "agg_tok_s": 319.94,
+            "user_tok_s": 45.71,
+            "step_ms": 21.88
+          },
+          {
+            "B": 8,
+            "agg_tok_s": 369.9,
+            "user_tok_s": 46.24,
+            "step_ms": 21.63
+          },
+          {
+            "B": 10,
+            "agg_tok_s": 352.88,
+            "user_tok_s": 35.29,
+            "step_ms": 28.34
+          },
+          {
+            "B": 12,
+            "agg_tok_s": 398.16,
+            "user_tok_s": 33.18,
+            "step_ms": 30.14
+          },
+          {
+            "B": 14,
+            "agg_tok_s": 410.69,
+            "user_tok_s": 29.34,
+            "step_ms": 34.09
+          },
+          {
+            "B": 16,
+            "agg_tok_s": 465.31,
+            "user_tok_s": 29.08,
+            "step_ms": 34.39
+          },
+          {
+            "B": 18,
+            "agg_tok_s": 435.77,
+            "user_tok_s": 24.21,
+            "step_ms": 41.31
+          }
+        ]
+      },
+      "65536": {
+        "B_max": 27,
+        "kv_gib_at_bmax": 7.91,
+        "total_vram_gib_at_bmax": 29.02,
+        "points": [
+          {
+            "B": 1,
+            "agg_tok_s": 109.61,
+            "user_tok_s": 109.61,
+            "step_ms": 9.12
+          },
+          {
+            "B": 2,
+            "agg_tok_s": 175.6,
+            "user_tok_s": 87.8,
+            "step_ms": 11.39
+          },
+          {
+            "B": 3,
+            "agg_tok_s": 213.51,
+            "user_tok_s": 71.17,
+            "step_ms": 14.05
+          },
+          {
+            "B": 4,
+            "agg_tok_s": 284.95,
+            "user_tok_s": 71.24,
+            "step_ms": 14.04
+          },
+          {
+            "B": 5,
+            "agg_tok_s": 306.45,
+            "user_tok_s": 61.29,
+            "step_ms": 16.32
+          },
+          {
+            "B": 6,
+            "agg_tok_s": 346.73,
+            "user_tok_s": 57.79,
+            "step_ms": 17.3
+          },
+          {
+            "B": 7,
+            "agg_tok_s": 376.16,
+            "user_tok_s": 53.74,
+            "step_ms": 18.61
+          },
+          {
+            "B": 8,
+            "agg_tok_s": 392.98,
+            "user_tok_s": 49.12,
+            "step_ms": 20.36
+          },
+          {
+            "B": 10,
+            "agg_tok_s": 399.91,
+            "user_tok_s": 39.99,
+            "step_ms": 25.01
+          },
+          {
+            "B": 12,
+            "agg_tok_s": 417.19,
+            "user_tok_s": 34.77,
+            "step_ms": 28.76
+          },
+          {
+            "B": 14,
+            "agg_tok_s": 459.9,
+            "user_tok_s": 32.85,
+            "step_ms": 30.44
+          },
+          {
+            "B": 16,
+            "agg_tok_s": 471.5,
+            "user_tok_s": 29.47,
+            "step_ms": 33.93
+          },
+          {
+            "B": 20,
+            "agg_tok_s": 506.57,
+            "user_tok_s": 25.33,
+            "step_ms": 39.48
+          },
+          {
+            "B": 24,
+            "agg_tok_s": 571.04,
+            "user_tok_s": 23.79,
+            "step_ms": 42.03
+          },
+          {
+            "B": 27,
+            "agg_tok_s": 579.84,
+            "user_tok_s": 21.48,
+            "step_ms": 46.56
+          }
+        ]
+      }
+    }
+  }
+}
